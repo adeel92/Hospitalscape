@@ -259,7 +259,7 @@ namespace Isometric.UI
             DataManager.SaveData();
 
             UIManager.SetRewardCollectionPopupMessage("Tap to Collect!", RewardCollectionTextPoistion.FarDownMiddle);
-            UIManager.OpenRewardCollectionPopup(m_Offer1TotalCoinValue, null, null, null, null, null, null, () =>
+            UIManager.OpenRewardCollectionPopup(m_Offer2TotalCoinValue, null, null, null, null, null, null, () =>
             {
                 SoundManager.PlaySound(SoundType.MediumReward);
             }, null);

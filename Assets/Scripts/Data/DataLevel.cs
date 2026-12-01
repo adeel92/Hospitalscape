@@ -33,7 +33,9 @@ namespace Isometric.Data
 
         [Header("---Parameter---")]
         [SerializeField] int m_LevelDifficulty;
+        [SerializeField] LevelDifficulty m_LevelDifficultyType;
         public int LevelDifficulty => m_LevelDifficulty;
+        public LevelDifficulty LevelDifficultyType => m_LevelDifficultyType;
 
         [Header("---Customer Unlocking---")]
         [SerializeField] bool m_HasNewCustomer;
@@ -60,6 +62,16 @@ namespace Isometric.Data
         public List<PatienceWeatherData> PatienceWeatherData => m_PatienceWeatherData;
 
     }
+
+    #region Level Difficulty
+    public enum LevelDifficulty
+    {
+        None,
+        Easy,
+        Normal,
+        Hard,
+    }
+    #endregion
 
     #region Level Goal
     public enum LevelGoalType

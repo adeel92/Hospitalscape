@@ -122,6 +122,8 @@ namespace Isometric.UI
     public enum CustomerAchievementPanelType
     {
         HeaderNameText, 
+        PreviewImage,
+        AtLevelUnlockBar, 
         AtLevelUnlockText, 
         CoinRewardHolder, 
         CoinRewardText, 

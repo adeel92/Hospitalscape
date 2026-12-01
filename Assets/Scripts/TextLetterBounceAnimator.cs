@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using DG.Tweening;
+using Arc;
 
 public class TextLetterBounceAnimator : MonoBehaviour
 {
@@ -15,7 +16,9 @@ public class TextLetterBounceAnimator : MonoBehaviour
     [Header("---Playback Settings---")]
     [SerializeField] bool m_PlayOnEnable = true;
     [SerializeField] bool m_Loop = true;
-    [SerializeField, Min(0f)] float m_LoopDelay = 1.5f;
+    [SerializeField, Min(0f)/* , ShowIf(nameof(m_Loop)) */] float m_LoopDelay = 1.5f;
+    [SerializeField] bool m_DelayOnStart = false;
+    [SerializeField, Min(0f)/* , ShowIf(nameof(m_DelayOnStart)) */] float m_StartDelay = 0.5f;
     [SerializeField] bool m_IgnoreTimeScale = true;
 
     private Sequence m_Sequence;
@@ -62,6 +65,11 @@ public class TextLetterBounceAnimator : MonoBehaviour
             (visibleCount + 2) * m_PhaseDuration;
 
         m_Sequence = DOTween.Sequence().SetUpdate(UpdateType.Normal, m_IgnoreTimeScale);
+
+        if (m_DelayOnStart)
+        {
+            m_Sequence.SetDelay(m_StartDelay, false);
+        }
 
         // Single tween controlling all characters.
         m_Sequence.Append(

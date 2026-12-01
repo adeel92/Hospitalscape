@@ -53,9 +53,10 @@ namespace Isometric.UI
             public GameObject Key2TargetMarkOn;
 
             [Header("---Constraint---")]
+            public Image ConstraintFillBar;
+            [Space]
             public GameObject TimeConstraintHolder;
             public TextMeshProUGUI TimeConstraintText;
-            public Image TimeConstraintFillBar;
             public float TimeConstraintFillBarAlarmingValue;
             public float TimeConstraintFillBarCriticalValue;
             public Color TimeConstraintFillBarNormalColor;
@@ -67,6 +68,7 @@ namespace Isometric.UI
             public Animator CustomerConstraintHolderAnimator;
             public string CustomerConstraintHolderActiveState, CustomerConstraintHolderInactiveState;
             public TextMeshProUGUI CustomerConstraintText;
+            public int TotalCustomersConstraint;
             public Image CustomerAvailableIcon;
             public Sprite CustomerAvailableSprite, CustomerUnavailableSprite;
             [Space]
@@ -197,14 +199,13 @@ namespace Isometric.UI
                     {
                         m_GameplayGoalInfo.TimeConstraintHolder.SetActive(true);
                         m_GameplayGoalInfo.TimeConstraintText.text = levelConstraintInfo.TimeConstraints.FormatTimeMSS();
-                        m_GameplayGoalInfo.TimeConstraintFillBar.fillAmount = 1;
-                        m_GameplayGoalInfo.TimeConstraintFillBar.color = m_GameplayGoalInfo.TimeConstraintFillBarNormalColor;
                     }
                     else if (levelConstraintInfo.ConstraintType == LevelConstraintType.NumberOfCustomers
                         && m_GameplayGoalInfo.CustomerConstraintHolder.activeSelf == false)
                     {
                         m_GameplayGoalInfo.CustomerConstraintHolder.SetActive(true);
                         m_GameplayGoalInfo.CustomerAvailableIcon.sprite = m_GameplayGoalInfo.CustomerAvailableSprite;
+                        m_GameplayGoalInfo.TotalCustomersConstraint = levelConstraintInfo.NumberOfCustomers;
                         m_GameplayGoalInfo.CustomerConstraintText.text = levelConstraintInfo.NumberOfCustomers.FormatNumberMB();
                         m_GameplayGoalInfo.CustomerConstraintHolderAnimator.SetTrigger(m_GameplayGoalInfo.CustomerConstraintHolderActiveState);
                     }
@@ -214,6 +215,8 @@ namespace Isometric.UI
                         m_GameplayGoalInfo.DontLostCustomerConstraintHolder.SetActive(true);
                     }
                 }
+                m_GameplayGoalInfo.ConstraintFillBar.fillAmount = 1;
+                m_GameplayGoalInfo.ConstraintFillBar.color = m_GameplayGoalInfo.TimeConstraintFillBarNormalColor;
 
                 if (KeyRewardManager.IsUsingKeyReward())
                 {
@@ -394,15 +397,15 @@ namespace Isometric.UI
         private void OnTimeConstraintValueUpdate(float timeConstraintCurrentValue, int timeConstraintValue)
         {
             float fillAmount = timeConstraintCurrentValue / (float) timeConstraintValue;
-            if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue)
+            /* if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue)
             {
                 m_GameplayGoalInfo.TimeConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarCriticalColor, m_GameplayGoalInfo.ColorChangeDuration);
             }
             else if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarAlarmingValue)
             {
                 m_GameplayGoalInfo.TimeConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarAlarmingColor, m_GameplayGoalInfo.ColorChangeDuration);
-            }
-            m_GameplayGoalInfo.TimeConstraintFillBar.fillAmount = fillAmount;
+            } */
+            m_GameplayGoalInfo.ConstraintFillBar.fillAmount = fillAmount;
             
             int timeConstraint = Mathf.RoundToInt(timeConstraintCurrentValue);
             m_GameplayGoalInfo.TimeConstraintText.text = timeConstraint.FormatTimeMSS();
@@ -410,6 +413,8 @@ namespace Isometric.UI
 
         private void OnCustomerConstraintValueUpdate(int customerConstraintValue)
         {
+            float fillAmount = customerConstraintValue / (float) m_GameplayGoalInfo.TotalCustomersConstraint;
+            m_GameplayGoalInfo.ConstraintFillBar.fillAmount = fillAmount;
             m_GameplayGoalInfo.CustomerConstraintText.text = customerConstraintValue.ToString();
             if(customerConstraintValue == 0)
             {

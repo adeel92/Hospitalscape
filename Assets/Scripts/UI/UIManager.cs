@@ -31,8 +31,11 @@ namespace Isometric.UI
         private StarItemInfo m_StarItemRewardInfo = null;
         private GameplayUnlockableItemInfo m_GameplayItemRewardInfo = null;
 
-        private Queue<bool> m_MenuStamps = new Queue<bool>();
-        private Queue<bool> m_CameraInteractionStamps = new Queue<bool>();
+        private Stack<bool> m_MenuStamps = new Stack<bool>();
+        private Stack<bool> m_CameraInteractionStamps = new Stack<bool>();
+
+        // private Queue<bool> m_MenuStamps = new Queue<bool>();
+        // private Queue<bool> m_CameraInteractionStamps = new Queue<bool>();
 
         public Action OnMenuShownAfterUpdatables;
 
@@ -1216,8 +1219,8 @@ namespace Isometric.UI
             T targetPopup = s_Instance.m_Popups.Find(popup => popup is T) as T;
             if (targetPopup != null)
             {
-                s_Instance.m_MenuStamps.Enqueue(hideMenu);
-                s_Instance.m_CameraInteractionStamps.Enqueue(lockCameraInteraction);
+                s_Instance.m_MenuStamps.Push(hideMenu);
+                s_Instance.m_CameraInteractionStamps.Push(lockCameraInteraction);
                 if (lockCameraInteraction)
                 {
                     CameraInteractionOff();
@@ -1261,10 +1264,10 @@ namespace Isometric.UI
             T targetPopup = s_Instance.m_Popups.Find(popup => popup is T) as T;
             if (targetPopup != null)
             {
-                bool showMenu = s_Instance.m_MenuStamps.Dequeue();
+                bool showMenu = s_Instance.m_MenuStamps.Pop();
                 bool isMenuLastStamp = s_Instance.m_MenuStamps.Count == 0;
 
-                bool unlockCameraInteraction = s_Instance.m_CameraInteractionStamps.Dequeue();
+                bool unlockCameraInteraction = s_Instance.m_CameraInteractionStamps.Pop();
                 bool isCameraLastStamp = s_Instance.m_CameraInteractionStamps.Count == 0;
 
                 UIInteractionOff();

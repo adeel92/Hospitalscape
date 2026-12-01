@@ -15,62 +15,74 @@ MonoBehaviour:
   m_CustomerAchievementPanelPrefab: {fileID: 7084180505893881840, guid: 8d97af3c3b8079840b02cf047190f6a7, type: 3}
   m_CustomersAchievementInfo:
   - CustomerId: 0
-    UnlockAtLevel: 0
+    UnlockAtLevel: 1
     HasCoinReward: 1
     CoinReward: 200
     HasGemReward: 0
     GemReward: 0
-    CustomerName: Jake
+    CustomerName: Henry
+    CharacterLockedPreview: {fileID: 21300000, guid: 511cec823c5bf014e93a45f691d03eae, type: 3}
+    CharacterUnlockedPreview: {fileID: 21300000, guid: 829b8e05eba8d904091f869fa05d4477, type: 3}
     CharacterNotAvailablePrefab: {fileID: 6649851144306953404, guid: 2ffbe142d06380947857205a26795be4, type: 3}
     CharacterAvailablePrefab: {fileID: 6649851144306953404, guid: 4dd96085504f4214cb9cda65cbf0ab88, type: 3}
     NotifationSeenKey: Notification_Achievement_Customer_0
   - CustomerId: 1
-    UnlockAtLevel: 0
+    UnlockAtLevel: 1
     HasCoinReward: 1
     CoinReward: 200
     HasGemReward: 1
     GemReward: 7
     CustomerName: Elle
+    CharacterLockedPreview: {fileID: 21300000, guid: bed3d0ed2a3898848939eadb1074050e, type: 3}
+    CharacterUnlockedPreview: {fileID: 21300000, guid: 7f168df8964e09c4b8acb34d5acebd50, type: 3}
     CharacterNotAvailablePrefab: {fileID: 6649851144306953404, guid: 10f1c12890806624296d1c3d5f3f2d13, type: 3}
     CharacterAvailablePrefab: {fileID: 884368455260481002, guid: 4c8ae8fc86eab594f82a44ba2f62abf2, type: 3}
     NotifationSeenKey: Notification_Achievement_Customer_1
   - CustomerId: 2
-    UnlockAtLevel: 0
+    UnlockAtLevel: 4
     HasCoinReward: 1
     CoinReward: 300
     HasGemReward: 0
     GemReward: 0
-    CustomerName: Wendi
+    CustomerName: Jade
+    CharacterLockedPreview: {fileID: 21300000, guid: d6152b88909a943418d088b7b094e401, type: 3}
+    CharacterUnlockedPreview: {fileID: 21300000, guid: e43b50622830f8a46a1f38bc139fb155, type: 3}
     CharacterNotAvailablePrefab: {fileID: 6649851144306953404, guid: 2ffbe142d06380947857205a26795be4, type: 3}
     CharacterAvailablePrefab: {fileID: 8287287838683106859, guid: e9192d69e5a7fbf4f85abd1bdc40312a, type: 3}
     NotifationSeenKey: Notification_Achievement_Customer_2
   - CustomerId: 3
-    UnlockAtLevel: 0
+    UnlockAtLevel: 11
     HasCoinReward: 1
     CoinReward: 20
     HasGemReward: 1
     GemReward: 4
     CustomerName: Lucus
+    CharacterLockedPreview: {fileID: 21300000, guid: f4a42ff4cdade2942abbb3975a79c043, type: 3}
+    CharacterUnlockedPreview: {fileID: 21300000, guid: 72c41e23fae92714587349e0efbd2c89, type: 3}
     CharacterNotAvailablePrefab: {fileID: 6649851144306953404, guid: 2ffbe142d06380947857205a26795be4, type: 3}
     CharacterAvailablePrefab: {fileID: 1681606878197706085, guid: 303e8249df0a4684192efaac66002b3f, type: 3}
     NotifationSeenKey: Notification_Achievement_Customer_3
   - CustomerId: 5
-    UnlockAtLevel: 0
+    UnlockAtLevel: 15
     HasCoinReward: 1
     CoinReward: 100
     HasGemReward: 1
     GemReward: 7
-    CustomerName: Jade
+    CustomerName: Wendi
+    CharacterLockedPreview: {fileID: 21300000, guid: e15c4b55c37c06245925d18f07db0207, type: 3}
+    CharacterUnlockedPreview: {fileID: 21300000, guid: 2ce3ef0cc61793f47a1602cb08e28aed, type: 3}
     CharacterNotAvailablePrefab: {fileID: 6649851144306953404, guid: 10f1c12890806624296d1c3d5f3f2d13, type: 3}
     CharacterAvailablePrefab: {fileID: 5709258538686463148, guid: 53d42999e0c967647bfd1023901614c3, type: 3}
     NotifationSeenKey: Notification_Achievement_Customer_4
   - CustomerId: 4
-    UnlockAtLevel: 0
+    UnlockAtLevel: 22
     HasCoinReward: 1
     CoinReward: 100
     HasGemReward: 1
     GemReward: 4
     CustomerName: Sophia
+    CharacterLockedPreview: {fileID: 21300000, guid: 2ae857b163387ae4fa2d09e2b84cc03d, type: 3}
+    CharacterUnlockedPreview: {fileID: 21300000, guid: 6818fe1eb175bb34081dcbeb5d8a9eb5, type: 3}
     CharacterNotAvailablePrefab: {fileID: 6649851144306953404, guid: 10f1c12890806624296d1c3d5f3f2d13, type: 3}
     CharacterAvailablePrefab: {fileID: 6038650308513925469, guid: 711f9bca7a974a14f9dad7378d417d58, type: 3}
     NotifationSeenKey: Notification_Achievement_Customer_5
@@ -79,14 +91,14 @@ MonoBehaviour:
   - Achievement: 0
     CollectionRecordKey: Map1-Achievement1RecordKey
     CollectionKey: Map1-Achievement1CollectionKey
-    Target: 7
+    Target: 6
     HasCoinReward: 0
     CoinReward: 0
     HasGemReward: 1
     GemReward: 20
-    PreviewSprite: {fileID: 21300000, guid: 19a08dec1ec30814394f40aac48b129e, type: 3}
-    DiscriptionText: Unlock all customer of the Garden House Restaurant
-    NotificationText: 'Unlock all customer of the Garden House Restaurant '
+    PreviewSprite: {fileID: 21300000, guid: c414f49183bc27341b035a63c6ca378b, type: 3}
+    DiscriptionText: Unlock all customer of the Los Angeles Hospital
+    NotificationText: Unlock all customer of the Los Angeles Hospital
     NotifationSeenKey: Notification_Achievement_0
   - Achievement: 1
     CollectionRecordKey: Map1-Achievement2RecordKey
@@ -96,9 +108,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 10
-    PreviewSprite: {fileID: 21300000, guid: 277856bea24d70a40a88bc6b1744763d, type: 3}
-    DiscriptionText: Complete all the Levels of Garden House Restaurant
-    NotificationText: 'Complete all the Levels of Garden House Restaurant '
+    PreviewSprite: {fileID: 21300000, guid: ac69008c869cc0a44b65126c9b85baa9, type: 3}
+    DiscriptionText: Complete all the Levels of Los Angeles Hospital
+    NotificationText: Complete all the Levels of Los Angeles Hospital
     NotifationSeenKey: Notification_Achievement_1
   - Achievement: 2
     CollectionRecordKey: Map1-Achievement3RecordKey
@@ -108,7 +120,7 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: dffd0da1ce7a56048ad251ce26249424, type: 3}
+    PreviewSprite: {fileID: 21300000, guid: 9c0100c04d4373641926eda6aaa5e57f, type: 3}
     DiscriptionText: Collect 25 keys
     NotificationText: Collect 25 keys
     NotifationSeenKey: Notification_Achievement_2
@@ -120,9 +132,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 237047e97c6ec06428f74eef2a53be4c, type: 3}
-    DiscriptionText: The waitress walks 30,000 meters
-    NotificationText: 'The waitress walks 30,000 meters '
+    PreviewSprite: {fileID: 21300000, guid: 40f9bade6af80ca4198e7e478dfee37f, type: 3}
+    DiscriptionText: The nurse walks 30,000 meters
+    NotificationText: The nurse walks 30,000 meters
     NotifationSeenKey: Notification_Achievement_3
   - Achievement: 4
     CollectionRecordKey: Map1-Achievement5RecordKey
@@ -132,9 +144,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: ef693693adb655f40a114bbeb254e41d, type: 3}
-    DiscriptionText: Complete 10 levels without losing a customer
-    NotificationText: Complete 10 levels without losing a customer
+    PreviewSprite: {fileID: 21300000, guid: 991375787c4555548b5cd6282055a7f0, type: 3}
+    DiscriptionText: Complete 10 levels without losing a patient
+    NotificationText: Complete 10 levels without losing a patient
     NotifationSeenKey: Notification_Achievement_4
   - Achievement: 5
     CollectionRecordKey: Map1-Achievement6RecordKey
@@ -144,9 +156,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 8926bfd84afbfaf40a66865cad506185, type: 3}
-    DiscriptionText: Complete serving 200 customers
-    NotificationText: Complete serving 200 customers
+    PreviewSprite: {fileID: 21300000, guid: 939c6679b531588449ebe9d85f3bf5d5, type: 3}
+    DiscriptionText: Complete the treatments of 200 patients
+    NotificationText: Complete the treatments of 200 patients
     NotifationSeenKey: Notification_Achievement_5
   - Achievement: 6
     CollectionRecordKey: Map1-Achievement7RecordKey
@@ -156,9 +168,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 0fdcf54bae806b4418f10db764b9f2f0, type: 3}
-    DiscriptionText: Serve 100 customers in happy state
-    NotificationText: Serve 100 customers in happy state
+    PreviewSprite: {fileID: 21300000, guid: a8a4d0174b329a147aa3221eb1f44fbd, type: 3}
+    DiscriptionText: Treat 100 patients in happy state
+    NotificationText: Treat 100 patients in happy state
     NotifationSeenKey: Notification_Achievement_6
   - Achievement: 7
     CollectionRecordKey: Map1-Achievement8RecordKey
@@ -168,7 +180,7 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 100b1935f38eb9743bf1748e5593c00e, type: 3}
+    PreviewSprite: {fileID: 21300000, guid: 1202fb048bda3d248b502fa8d370515d, type: 3}
     DiscriptionText: Complete 600 orders
     NotificationText: Complete 600 orders
     NotifationSeenKey: Notification_Achievement_7
@@ -180,7 +192,7 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 19fdaa80384903b418d52859a8937344, type: 3}
+    PreviewSprite: {fileID: 21300000, guid: 61548bb92a27af644b5f2d31125d1eef, type: 3}
     DiscriptionText: Earn 10000 Coins
     NotificationText: Earn 10000 Coins
     NotifationSeenKey: Notification_Achievement_8
@@ -192,7 +204,7 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 1e73fdadf30245a408a92ac3163d0edc, type: 3}
+    PreviewSprite: {fileID: 21300000, guid: 4522fe6781bba3b409aa5d1d1f1bb374, type: 3}
     DiscriptionText: Complete 10 Levels
     NotificationText: Complete 10 Levels
     NotifationSeenKey: Notification_Achievement_9
@@ -204,7 +216,7 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: fda0f80a81073434995eb706e47a642d, type: 3}
+    PreviewSprite: {fileID: 21300000, guid: 4ae402ce0ff022e4bb3654af02cd3cc8, type: 3}
     DiscriptionText: Spend 5000 coins on upgrades
     NotificationText: Spend 5000 coins on upgrades
     NotifationSeenKey: Notification_Achievement_10
@@ -216,7 +228,7 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: a631b9f14cc10ed419a4d042d0bc4ce8, type: 3}
+    PreviewSprite: {fileID: 21300000, guid: 4b4e06ffde8dad04383560765018a695, type: 3}
     DiscriptionText: Play for 1 Hour
     NotificationText: Play for 1 Hour
     NotifationSeenKey: Notification_Achievement_11
@@ -228,9 +240,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 43fb349032810e44e90eb11cafc61c6b, type: 3}
-    DiscriptionText: 'Do not let the waitress stop for 60 seconds '
-    NotificationText: 'Do not let the waitress stop for 60 seconds '
+    PreviewSprite: {fileID: 21300000, guid: f336331c0bf15e24a868ab2d698517db, type: 3}
+    DiscriptionText: 'Do not let the nurse stop for 60 seconds '
+    NotificationText: 'Do not let the nurse stop for 60 seconds '
     NotifationSeenKey: Notification_Achievement_12
   - Achievement: 13
     CollectionRecordKey: Map1-Achievement14RecordKey
@@ -240,9 +252,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 3824dd27584c63d49b88698f11480a18, type: 3}
-    DiscriptionText: Complete 3 orders using Fast Booster
-    NotificationText: Complete 3 orders using Fast Booster
+    PreviewSprite: {fileID: 21300000, guid: 4eed4a16b67f1b84da502b41972edb48, type: 3}
+    DiscriptionText: Complete 3 orders using Speed Booster
+    NotificationText: Complete 3 orders using Speed Booster
     NotifationSeenKey: Notification_Achievement_13
   - Achievement: 14
     CollectionRecordKey: Map1-Achievement15RecordKey
@@ -252,9 +264,9 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 100b1935f38eb9743bf1748e5593c00e, type: 3}
-    DiscriptionText: The chefs servers 20 customers
-    NotificationText: The chefs servers 20 customers
+    PreviewSprite: {fileID: 21300000, guid: 1202fb048bda3d248b502fa8d370515d, type: 3}
+    DiscriptionText: The doctors treat 20 patients
+    NotificationText: The doctors treat 20 patients
     NotifationSeenKey: Notification_Achievement_14
   - Achievement: 15
     CollectionRecordKey: Map1-Achievement16RecordKey
@@ -264,7 +276,7 @@ MonoBehaviour:
     CoinReward: 0
     HasGemReward: 1
     GemReward: 2
-    PreviewSprite: {fileID: 21300000, guid: 3a4e359770078094e9e9979a7313dd96, type: 3}
-    DiscriptionText: Freeze the wait of 6 customers
-    NotificationText: Freeze the wait of 6 customers
+    PreviewSprite: {fileID: 21300000, guid: 116d546472dbedc4faa40444edb79bf9, type: 3}
+    DiscriptionText: Freeze the wait of 6 patients
+    NotificationText: Freeze the wait of 6 patients
     NotifationSeenKey: Notification_Achievement_15

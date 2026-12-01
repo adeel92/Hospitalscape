@@ -48,12 +48,17 @@ namespace Isometric.UI
         [SerializeField] float m_RightHideableUIValueX;
         [SerializeField] List<RectTransform> m_RightHideableUI;
 
+        [Header("---Left---")]
+        [SerializeField] float m_LeftHideableUIValueX;
+        [SerializeField] List<RectTransform> m_LeftHideableUI;
+
         [Header("---Lower---")]
         [SerializeField] float m_LowerHideableUIValueY;
         [SerializeField] List<RectTransform> m_LowerHideableUI;
 
         [Header("---Play Button---")]
         [SerializeField] TextMeshProUGUI m_PlayButtonText;
+        [SerializeField] GameObject m_HardLevelIconObj;
 
         [Header("---Achievement Notification---")]
         [SerializeField] NotificationParentUI m_AchievementNotificationParent;
@@ -107,6 +112,14 @@ namespace Isometric.UI
                     rightHideableUI.anchoredPosition = position;
                 }
 
+                foreach (var leftHideableUI in m_LeftHideableUI)
+                {
+                    Vector2 position = leftHideableUI.anchoredPosition;
+                    position.x = m_LeftHideableUIValueX;
+
+                    leftHideableUI.anchoredPosition = position;
+                }
+
                 foreach (var lowerHideableUI in m_LowerHideableUI)
                 {
 
@@ -116,13 +129,22 @@ namespace Isometric.UI
                     lowerHideableUI.anchoredPosition = position;
                 }
 
-                if (DataManager.GetCurrentDataLevel() == null)
+                DataLevel currentDataLevel = DataManager.GetCurrentDataLevel();
+                if (currentDataLevel == null)
                 {
                     m_PlayButtonText.text = (DataManager.CurrentMapLevelIndex).ToString();
                 }
                 else
                 {
                     m_PlayButtonText.text = (DataManager.CurrentMapLevelIndex + 1).ToString();
+                    if(currentDataLevel.LevelDifficultyType == LevelDifficulty.Hard)
+                    {
+                        m_HardLevelIconObj.SetActive(true);
+                    }
+                    else
+                    {
+                        m_HardLevelIconObj.SetActive(false);
+                    }
                 }
 
                 m_IsOpen = false;
@@ -131,13 +153,22 @@ namespace Isometric.UI
             {
                 m_IsOpen = true;
 
-                if (DataManager.GetCurrentDataLevel() == null)
+                DataLevel currentDataLevel = DataManager.GetCurrentDataLevel();
+                if (currentDataLevel == null)
                 {
                     m_PlayButtonText.text = (DataManager.CurrentMapLevelIndex).ToString();
                 }
                 else
                 {
                     m_PlayButtonText.text = (DataManager.CurrentMapLevelIndex + 1).ToString();
+                    if(currentDataLevel.LevelDifficultyType == LevelDifficulty.Hard)
+                    {
+                        m_HardLevelIconObj.SetActive(true);
+                    }
+                    else
+                    {
+                        m_HardLevelIconObj.SetActive(false);
+                    }
                 }
             }
 

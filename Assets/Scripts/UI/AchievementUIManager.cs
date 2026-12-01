@@ -36,15 +36,8 @@ namespace Isometric.UI
 
         [SerializeField] PlayDoTweenSequence m_OpeningSequence;
         [SerializeField] PlayDoTweenSequence m_ClosingSequence;
-        [SerializeField] GameObject m_CustomerAchievementPopupButton;
-        [SerializeField] AnimatorStatePlayer m_CustomerAchievementButtonAnimatorPlayer;
-        [SerializeField] string m_CustomerAchievementButtonActiveState;
-        [SerializeField] string m_CustomerAchievementButtonInactiveState;
-        [SerializeField] GameObject m_AchievementPopupButton;
-        [SerializeField] AnimatorStatePlayer m_AchievementButtonAnimatorPlayer;
-        [SerializeField] string m_AchievementButtonActiveState;
-        [SerializeField] string m_AchievementButtonInactiveState;
-        [SerializeField] Vector3 m_ButtonActiveScale, m_ButtonInactiveScale;
+        [SerializeField] GameObject m_CustomerAchievementSelectedButton;
+        [SerializeField] GameObject m_AchievementSelectedButton;
 
         [Header("---Notification---")]
         [SerializeField] NotificationParentUI m_NotificationParentCustomerAchievement;
@@ -54,9 +47,9 @@ namespace Isometric.UI
 
         [Header("---Customer---")]
         [SerializeField] Transform m_CustomerTab;
-        [SerializeField] PlayDoTween m_CustomerTabEnableTween;
         [SerializeField] Transform m_CustomerPanelHolder;
-        [SerializeField] Transform m_CustomerCharacterHolder;
+        [SerializeField, ReadOnly] List<UIGeneralPanel> m_CustomerAchievementPanels;
+        /* [SerializeField] Transform m_CustomerCharacterHolder;
         [SerializeField] float m_NextShowDuration;
         [SerializeField] RectTransform m_PanelHidePosition;
         [SerializeField] RectTransform m_PanelShowPosition;
@@ -67,12 +60,9 @@ namespace Isometric.UI
         [SerializeField] GameObject m_CustomerAchievementActiveLeftArrow;
         [SerializeField] GameObject m_CustomerAchievementInactiveLeftArrow;
         [SerializeField] GameObject m_CustomerAchievementActiveRightArrow;
-        [SerializeField] GameObject m_CustomerAchievementInactiveRightArrow;
+        [SerializeField] GameObject m_CustomerAchievementInactiveRightArrow; */
 
-        private int m_CustomerAchievementToPanelIndex;
-        [SerializeField, ReadOnly]
-        private List<CustomerPanelInfo> m_CustomerAchievementPanelsInfo;
-        private Queue<Action> m_CustomerNextPanelQueue;
+        /* private Queue<Action> m_CustomerNextPanelQueue;
         private Queue<Action> m_CustomerPreviousPanelQueue;
 
         private Sequence m_CustomerNextPanelSequence = null;
@@ -80,11 +70,10 @@ namespace Isometric.UI
 
         private bool m_IsCustomerNextPanelTurning = false;
         private bool m_IsCustomerPreviousPanelTurning = false;
-
+        private int m_CustomerAchievementToPanelIndex;*/
 
         [Header("---Achievement---")]
         [SerializeField] Transform m_AchievementTab;
-        [SerializeField] PlayDoTween m_AchievementTabEnableTween;
         [SerializeField] Transform m_AchievementPanelsHolder;
         [SerializeField, ReadOnly] List<UIGeneralPanel> m_AchievementPanels;
 
@@ -108,8 +97,8 @@ namespace Isometric.UI
 
         public override void Setup()
         {
-            m_CustomerNextPanelQueue = new Queue<Action>();
-            m_CustomerPreviousPanelQueue = new Queue<Action>();
+            // m_CustomerNextPanelQueue = new Queue<Action>();
+            // m_CustomerPreviousPanelQueue = new Queue<Action>();
 
             if (UIManager.GetPopup<MenuUIManager>() != null)
             {
@@ -124,11 +113,9 @@ namespace Isometric.UI
             m_NotificationParentCustomerAchievement.AddNotificationParent(m_NotificationParentAchievementButton);
 
             // FullResetCustomerPanels();   mrcHefF
-            FullResetAchievementPanels();
+            // FullResetAchievementPanels();    mrcHefF
             // OpenCustomerAchievementPopup();  mrcHefF
-            m_CustomerAchievementButtonAnimatorPlayer.transform.localScale = m_ButtonInactiveScale;
-            m_AchievementButtonAnimatorPlayer.transform.localScale = m_ButtonActiveScale;
-            OpenAchievementPopup(true);
+            // OpenAchievementPopup();  mrcHefF
 
         }
 
@@ -140,6 +127,10 @@ namespace Isometric.UI
 
             SoundManager.PlaySound(SoundType.PopupWhoosh);
 
+            FullResetCustomerPanels();
+            FullResetAchievementPanels();
+            OpenCustomerAchievementPopup();
+
             m_Canvas.SetActive(true);
             // m_PopupHolder.SetActive(false);
             
@@ -149,12 +140,6 @@ namespace Isometric.UI
 
                 // m_PopupHolder.SetActive(true);
 
-                // FullResetCustomerPanels();   mrcHefF
-                // FullResetAchievementPanels();
-                // OpenCustomerAchievementPopup();  mrcHefF
-                m_CustomerAchievementButtonAnimatorPlayer.transform.localScale = m_ButtonInactiveScale;
-                m_AchievementButtonAnimatorPlayer.transform.localScale = m_ButtonActiveScale;
-                OpenAchievementPopup(true);
                 onComplete?.Invoke();
             
                 // m_ClosingSequence.PlaySequence(onComplete).SetDelay(0.6f);
@@ -163,7 +148,7 @@ namespace Isometric.UI
 
         public override void ClosePopup(Action onComplete)
         {
-            ResetCustomerPanels();
+            // ResetCustomerPanels();
 
             foreach (var collection in m_Collections)
             {
@@ -190,8 +175,8 @@ namespace Isometric.UI
             if(m_CurrentTab == AchievementTabs.Patient)
                 return;
 
-            ResetCustomerPanels();
-            OpenCustomerAchievementPopup(false);
+            // ResetCustomerPanels();
+            OpenCustomerAchievementPopup();
         }
 
         public void OnAchievementButton()
@@ -199,8 +184,8 @@ namespace Isometric.UI
             if(m_CurrentTab == AchievementTabs.Achievement)
                 return;
 
-            ResetCustomerPanels();
-            OpenAchievementPopup(false);
+            // ResetCustomerPanels();
+            OpenAchievementPopup();
         }
 
         public void OnCloseButton()
@@ -210,33 +195,24 @@ namespace Isometric.UI
         #endregion
 
 
-        private void OpenCustomerAchievementPopup(bool setupCall)
+        private void OpenCustomerAchievementPopup()
         {
             m_CurrentTab = AchievementTabs.Patient;
             m_CustomerTab.gameObject.SetActive(true);
+            m_CustomerAchievementSelectedButton.SetActive(true);
             m_AchievementTab.gameObject.SetActive(false);
-            if(!setupCall)
-            {
-                m_CustomerAchievementButtonAnimatorPlayer.PlayTrigger(m_CustomerAchievementButtonActiveState);
-                m_AchievementButtonAnimatorPlayer.PlayTrigger(m_AchievementButtonInactiveState);
-                m_CustomerTabEnableTween.Play();
-            }
+            m_AchievementSelectedButton.SetActive(false);
         }
 
-        private void OpenAchievementPopup(bool setupCall)
+        private void OpenAchievementPopup()
         {
             m_CurrentTab = AchievementTabs.Achievement;
-            m_CustomerTab.gameObject.SetActive(false);
             m_AchievementTab.gameObject.SetActive(true);
-            PlayAchievementUIAnimations();
-            if(!setupCall)
-            {
-                m_AchievementButtonAnimatorPlayer.PlayTrigger(m_AchievementButtonActiveState);
-                m_CustomerAchievementButtonAnimatorPlayer.PlayTrigger(m_CustomerAchievementButtonInactiveState);
-                m_AchievementTabEnableTween.Play();
-            }
+            m_AchievementSelectedButton.SetActive(true);
+            m_CustomerTab.gameObject.SetActive(false);
+            m_CustomerAchievementSelectedButton.SetActive(false);
         }
-        private void PlayAchievementUIAnimations()
+        /* private void PlayAchievementUIAnimations()
         {
             foreach(UIGeneralPanel achievementPanel in m_AchievementPanels)
             {
@@ -250,11 +226,25 @@ namespace Isometric.UI
                     ClaimButtonAnimatorPlayer.PlayTrigger("ScaleText");
                 }
             }
-        }
+        } */
 
 
         #region Customer Achievement
         public void FullResetCustomerPanels()
+        {
+            if (m_CustomerAchievementPanels != null)
+            {
+                foreach (var customerAchievementPanels in m_CustomerAchievementPanels)
+                {
+                    Destroy(customerAchievementPanels.gameObject);
+                }
+            }
+
+            DataMapAchievementUpdate mapAchievementUpdate = m_DataMapUpdate.GetMapAchievementUpdate();
+            m_CustomerAchievementPanels = mapAchievementUpdate.GetCustomerAchievementPanels(this, m_CustomerPanelHolder, OnCustomerRewardClaim);
+        }
+
+        /* public void FullResetCustomerPanels()
         {
             m_CustomerNextPanelQueue.Clear();
             if (m_CustomerNextPanelSequence != null)
@@ -325,9 +315,9 @@ namespace Isometric.UI
                 
                 SetCustomerAchievementArrows();
             }
-        }
+        } */
 
-        public void ResetCustomerPanels()
+        /* public void ResetCustomerPanels()
         {
             m_CustomerNextPanelQueue.Clear();
             if (m_CustomerNextPanelSequence != null)
@@ -385,9 +375,9 @@ namespace Isometric.UI
             {
                 Debug.LogWarning(nameof(m_CustomerAchievementPanelsInfo) + " is Null");
             }
-        }
+        } */
 
-        public void CustomerAchievementNextPanel()
+        /* public void CustomerAchievementNextPanel()
         {
             // Cancel Previous
             m_CustomerPreviousPanelQueue.Clear();
@@ -509,7 +499,7 @@ namespace Isometric.UI
                 m_CustomerPreviousPanelQueue.Enqueue(TurnPrev);
             else if(!m_IsCustomerPreviousPanelTurning)
                 TurnPrev();
-        }
+        } */
 
         private void OnCustomerRewardClaim(int coinReward, Transform coinTransform, int gemReward, Transform gemTransform)
         {
@@ -537,7 +527,7 @@ namespace Isometric.UI
             DataManager.SaveData();
         }
 
-        private void SetCustomerAchievementArrows()
+        /* private void SetCustomerAchievementArrows()
         {
             if (m_CustomerAchievementToPanelIndex >= m_CustomerAchievementPanelsInfo.Count - 1)
             {
@@ -560,7 +550,7 @@ namespace Isometric.UI
                 m_CustomerAchievementActiveLeftArrow.SetActive(true);
                 m_CustomerAchievementInactiveLeftArrow.SetActive(false);
             }
-        }
+        } */
         #endregion
 
         #region Achievement

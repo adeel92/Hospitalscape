@@ -173,7 +173,10 @@ namespace Isometric.UI
 
             s_Instance.m_LoadingCamera.gameObject.SetActive(true);
             s_Instance.m_LoadingBarFillImage.fillAmount = 0f;
-            s_Instance.m_CharacterHolderTween.GetComponent<RectTransform>().anchoredPosition = s_Instance.m_CharacterStartAnchorPosition;
+            if(s_Instance.m_CharacterHolderTween != null)
+            {
+                s_Instance.m_CharacterHolderTween.GetComponent<RectTransform>().anchoredPosition = s_Instance.m_CharacterStartAnchorPosition;
+            }
             UIManager.UIInteractionOff();
             SoundManager.PlaySound(SoundType.PopupWhoosh);
             s_Instance.m_Popup.SetActive(true);

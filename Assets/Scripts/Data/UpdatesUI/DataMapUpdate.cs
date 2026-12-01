@@ -638,9 +638,9 @@ namespace Isometric.Data
         /// Returns the list of new unlockable WorkerOrder (WorkerSprite, WorkerOrderSymbolSprite, WorkerTypeSprite, onUnlocked callback)
         /// Returns empty list if non found
         /// </summary>
-        public List<Tuple<Sprite, Sprite, Sprite, Action>> GetNewWorkerAndWorkerOrderUnlockable()
+        public List<Tuple<string, Sprite, Sprite, Sprite, Action>> GetNewWorkerAndWorkerOrderUnlockable()
         {
-            List<Tuple<Sprite, Sprite, Sprite, Action>> unlockedNewWorkersandWorkerOrders = new List<Tuple<Sprite, Sprite, Sprite, Action>>();
+            List<Tuple<string, Sprite, Sprite, Sprite, Action>> unlockedNewWorkersandWorkerOrders = new List<Tuple<string, Sprite, Sprite, Sprite, Action>>();
 
             int currentLevel = DataManager.CurrentMapLevelIndex + 1;
 
@@ -656,8 +656,9 @@ namespace Isometric.Data
                             workerUnlockingInfo.Data.WorkerOrderData.HasJustUnlocked = true;
                         };
 
-                        Tuple<Sprite, Sprite, Sprite, Action> unlockedNewWorkerandWorkerOrder = new Tuple<Sprite, Sprite, Sprite, Action>
+                        Tuple<string, Sprite, Sprite, Sprite, Action> unlockedNewWorkerandWorkerOrder = new Tuple<string, Sprite, Sprite, Sprite, Action>
                         (
+                            workerUnlockingInfo.WorkerTypeHeaderText,
                             workerUnlockingInfo.Worker1Sprite,
                             workerUnlockingInfo.WorkerOrderSymbolSprite,
                             workerUnlockingInfo.WorkerTypeSprite,
@@ -711,7 +712,7 @@ namespace Isometric.Data
                         };
 
                         newworkerCapacityUpgradeUIPanel.Setup(workerUIManager, 
-                            workerUnlockingInfo.WorkerTypeSprite, 
+                            workerUnlockingInfo.WorkerTypeSpriteForUpgrade, 
                             workerUnlockingInfo.WorkerOrderSymbolSpriteForUpgrade, 
                             workerUnlockingInfo.Worker2Sprite, 
                             onUpgradeCallback);
@@ -2049,10 +2050,13 @@ namespace Isometric.Data
 
         public Sprite Worker1Sprite;
         public Sprite Worker2Sprite;
-        public Sprite WorkerOrderSymbolSprite;
 
+        public string WorkerTypeHeaderText;
+
+        public Sprite WorkerOrderSymbolSprite;
         public Sprite WorkerOrderSymbolSpriteForUpgrade;
         public Sprite WorkerTypeSprite;
+        public Sprite WorkerTypeSpriteForUpgrade;
 
         public WorkerUpgradeServingTimeInfo UpgradeServingTimeInfo;
     }

@@ -21,6 +21,7 @@ namespace Isometric.UI
         [SerializeField] GameObject m_NewWorkerAndWorkerOrderPopup;
         [SerializeField] PlayDoTweenSequence m_NewWorkerAndWorkerOrderPopupOpeningSequence;
         [SerializeField] PlayDoTweenSequence m_NewWorkerAndWorkerOrderPopupClosingSequence;
+        [SerializeField] TextMeshProUGUI m_NewWorkerHeaderText;
         [SerializeField] Image m_NewWorkerImage;
         [SerializeField] Image m_NewWorkerSymbolImage;
         [SerializeField] Image m_NewWorkerTypeImage;
@@ -68,17 +69,18 @@ namespace Isometric.UI
 
         public bool CheckNextWorkerAndWorkerOrderUnlockable()
         {
-            List<Tuple<Sprite, Sprite, Sprite, Action>> nextWorkerAndAndWorkerUnlockble = m_DataMapUpdate.GetNewWorkerAndWorkerOrderUnlockable();
+            List<Tuple<string, Sprite, Sprite, Sprite, Action>> nextWorkerAndAndWorkerUnlockble = m_DataMapUpdate.GetNewWorkerAndWorkerOrderUnlockable();
 
             if (nextWorkerAndAndWorkerUnlockble.Count > 0)
             {
-                Tuple<Sprite, Sprite, Sprite, Action> nextWorkerandWorkerOrder = nextWorkerAndAndWorkerUnlockble[0];
+                Tuple<string, Sprite, Sprite, Sprite, Action> nextWorkerandWorkerOrder = nextWorkerAndAndWorkerUnlockble[0];
 
-                m_NewWorkerImage.sprite = nextWorkerandWorkerOrder.Item1;
-                m_NewWorkerSymbolImage.sprite = nextWorkerandWorkerOrder.Item2;
-                //m_NewWorkerTypeImage.sprite = nextWorkerandWorkerOrder.Item3;
+                m_NewWorkerHeaderText.text = nextWorkerandWorkerOrder.Item1;
+                m_NewWorkerImage.sprite = nextWorkerandWorkerOrder.Item2;
+                m_NewWorkerSymbolImage.sprite = nextWorkerandWorkerOrder.Item3;
+                m_NewWorkerTypeImage.sprite = nextWorkerandWorkerOrder.Item4;
 
-                Action callback = nextWorkerandWorkerOrder.Item4;
+                Action callback = nextWorkerandWorkerOrder.Item5;
 
                 m_NewWorkerAndWorkerOrderUnlockingButton.onClick.RemoveAllListeners();
                 m_NewWorkerAndWorkerOrderUnlockingButton.onClick.AddListener(() =>

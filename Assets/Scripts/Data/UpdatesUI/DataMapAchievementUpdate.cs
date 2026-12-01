@@ -140,6 +140,108 @@ namespace Isometric.Data
         }
 
         /// <summary>
+        /// Is going to return Customer Achievement Panels
+        /// onClaimCallback(Coins, CoinTransfrom, Gems, GemTransform)
+        /// </summary>
+        public List<UIGeneralPanel> GetCustomerAchievementPanels(AchievementUIManager achievementUIManager, Transform holder, Action<int, Transform, int, Transform> onClaimCallback)
+        {
+            List<UIGeneralPanel> panels = new List<UIGeneralPanel>();
+
+            foreach (CustomerAchievementInfo customerAchievementInfo in m_CustomersAchievementInfo)
+            {
+                UIGeneralPanel customerAchievementPanel = Instantiate(m_CustomerAchievementPanelPrefab, holder);
+
+                customerAchievementPanel.GetPanelHolding<TextMeshProUGUI, CustomerPanelType>(CustomerPanelType.HeaderNameText).text = customerAchievementInfo.CustomerName;
+
+                GameObject coinHolder = customerAchievementPanel.GetPanelHolding<GameObject, CustomerPanelType>(CustomerPanelType.CoinRewardHolder);
+                coinHolder.SetActive(false);
+                TextMeshProUGUI coinText = customerAchievementPanel.GetPanelHolding<TextMeshProUGUI, CustomerPanelType>(CustomerPanelType.CoinRewardText);
+
+                GameObject gemHolder = customerAchievementPanel.GetPanelHolding<GameObject, CustomerPanelType>(CustomerPanelType.GemRewardHolder);
+                gemHolder.SetActive(false);
+                TextMeshProUGUI gemText = customerAchievementPanel.GetPanelHolding<TextMeshProUGUI, CustomerPanelType>(CustomerPanelType.GemRewardText);
+
+                Button claimButton = customerAchievementPanel.GetPanelHolding<Button, CustomerPanelType>(CustomerPanelType.ClaimButton);
+                claimButton.gameObject.SetActive(false);
+                
+                GameObject lockedGameobject = customerAchievementPanel.GetPanelHolding<GameObject, CustomerPanelType>(CustomerPanelType.LockedButton);
+                lockedGameobject.SetActive(false);
+
+                GameObject claimedGameobject = customerAchievementPanel.GetPanelHolding<GameObject, CustomerPanelType>(CustomerPanelType.ClaimedButton);
+                claimedGameobject.SetActive(false);
+
+                Transform coinTransfrom = customerAchievementPanel.GetPanelHolding<Transform, CustomerPanelType>(CustomerPanelType.CoinTransform);
+                Transform gemTransfrom = customerAchievementPanel.GetPanelHolding<Transform, CustomerPanelType>(CustomerPanelType.GemTransfrom);
+
+                NotificationMainUI notificationMain = customerAchievementPanel.GetPanelHolding<NotificationMainUI, CustomerPanelType>(CustomerPanelType.NotificationMain);
+                notificationMain.gameObject.SetActive(false);
+
+                int coinReward = customerAchievementInfo.HasCoinReward ? customerAchievementInfo.CoinReward : 0;
+                int gemReawrd = customerAchievementInfo.HasGemReward ? customerAchievementInfo.GemReward : 0;
+
+                if (customerAchievementInfo.HasCoinReward)
+                {
+                    coinHolder.SetActive(true);
+                    coinText.text = customerAchievementInfo.CoinReward.ToString();
+                }
+
+                if (customerAchievementInfo.HasGemReward)
+                {
+                    gemHolder.SetActive(true);
+                    gemText.text = customerAchievementInfo.GemReward.ToString();
+                }
+
+                GameObject levelTextHolderGameObject = customerAchievementPanel.GetPanelHolding<GameObject, CustomerPanelType>(CustomerPanelType.AtLevelUnlockBar);
+                levelTextHolderGameObject.SetActive(true);
+
+                TextMeshProUGUI levelText = customerAchievementPanel.GetPanelHolding<TextMeshProUGUI, CustomerPanelType>(CustomerPanelType.AtLevelUnlockText);
+                levelText.text = "Unlock at Level " + customerAchievementInfo.UnlockAtLevel;
+
+                int level = DataManager.CurrentMapLevelIndex + 1;
+
+                Image previewImage = customerAchievementPanel.GetPanelHolding<Image, CustomerPanelType>(CustomerPanelType.PreviewImage);
+
+                if (customerAchievementInfo.UnlockAtLevel <= level)
+                {
+                    previewImage.sprite = customerAchievementInfo.CharacterUnlockedPreview;
+                    levelTextHolderGameObject.SetActive(false);
+
+                    if (DataManager.GetBool(customerAchievementInfo.CustomerId + "RewardCollected", false) == false)
+                    {
+                        notificationMain.gameObject.SetActive(true);
+                        List<NotificationParentUI> notificationParent = new List<NotificationParentUI>();
+                        notificationParent.Add(achievementUIManager.GetNotificationCustmoerAchievement());
+                        notificationMain.Setup(customerAchievementInfo.NotifationSeenKey, notificationParent);
+
+                        claimButton.gameObject.SetActive(true);
+                        claimButton.onClick.AddListener(() =>
+                        {
+                            claimButton.gameObject.SetActive(false);
+                            claimedGameobject.SetActive(true);
+                            onClaimCallback?.Invoke(coinReward, coinTransfrom, gemReawrd, gemTransfrom);
+
+                            DataManager.SetBool(customerAchievementInfo.CustomerId + "RewardCollected", true);
+                            notificationMain.OnNotficationSeen();
+                        });
+                    }
+                    else
+                    {
+                        claimedGameobject.SetActive(true);
+                    }
+                }
+                else
+                {
+                    previewImage.sprite = customerAchievementInfo.CharacterLockedPreview;
+                    lockedGameobject.SetActive(true);
+                }
+
+                panels.Add(customerAchievementPanel);
+            }
+
+            return panels;
+        }
+
+        /// <summary>
         /// Returns true if the achievement record is set on the first time
         /// </summary>
         public bool SetAchievementRecord(AchievementType achievementType, int addToRecord)
@@ -313,17 +415,12 @@ namespace Isometric.Data
                 {
                     if (isCollected == false)
                     {
-                        AnimatorStatePlayer barAnimatorPlayer = achievementPanel.GetPanelHolding<AnimatorStatePlayer, Achievement>(Achievement.BarAnimatorPlayer);
-                        barAnimatorPlayer.PlayTrigger("ScaleUpDown");
-
                         notificationMain.gameObject.SetActive(true);
                         List<NotificationParentUI> notificationParent = new List<NotificationParentUI>();
                         notificationParent.Add(achievementUIManager.GetNotificationAchievement());
                         notificationMain.Setup(achievementInfo.NotifationSeenKey, notificationParent);
 
                         claimButton.gameObject.SetActive(true);
-                        AnimatorStatePlayer ClaimButtonAnimatorPlayer = achievementPanel.GetPanelHolding<AnimatorStatePlayer, Achievement>(Achievement.ClaimButtonAnimatorPlayer);
-                        ClaimButtonAnimatorPlayer.PlayTrigger("ScaleText");
                         claimButton.onClick.AddListener(() =>
                         {
                             claimButton.gameObject.SetActive(false);
@@ -339,6 +436,8 @@ namespace Isometric.Data
                     }
                     else
                     {
+                        GameObject barGameobject = achievementPanel.GetPanelHolding<GameObject, Achievement>(Achievement.BarHolder);
+                        barGameobject.SetActive(false);
                         claimedGameobject.SetActive(true);
                     }
                 }
@@ -374,7 +473,9 @@ namespace Isometric.Data
         [Header("---Panel---")]
         public string CustomerName;
 
-        [Header("---Character---")]
+        [Header("---Character Previews---")]
+        public Sprite CharacterLockedPreview;
+        public Sprite CharacterUnlockedPreview;
         public GameObject CharacterNotAvailablePrefab;
         public GameObject CharacterAvailablePrefab;
 

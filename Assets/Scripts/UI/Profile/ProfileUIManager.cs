@@ -7,6 +7,7 @@ using TMPro;
 using Arc;
 using Isometric.Data;
 using Isometric.Sound;
+using NaughtyAttributes;
 
 namespace Isometric.UI
 {
@@ -32,6 +33,7 @@ namespace Isometric.UI
         [SerializeField] GameObject m_FrameTab;
         [SerializeField] Button m_FrameButton;
         [SerializeField] GameObject m_FrameSelectedButton;
+        [SerializeField, ReadOnly] ProfileTab m_CurrentTab = ProfileTab.AvatarTab;
 
         [Header("---Profile---")]
         public Image ProfileBackgroundImage;
@@ -42,9 +44,12 @@ namespace Isometric.UI
         [SerializeField] GameObject m_PurchasePopup;
         [SerializeField] RectTransform m_PurchaseSmallPopup;
         [SerializeField] Vector2 m_PurchaseSmallPopupOffset;
-        [SerializeField] TextMeshProUGUI m_PriceButtonText;
+        [SerializeField] TextMeshProUGUI m_DescriptionText;
+        [SerializeField] string m_PurchaseAvatarDescription = "Unlock Avatar!";
+        [SerializeField] string m_PurchaseFrameDescription = "Unlock Frame!";
         [SerializeField] GameObject m_PriceButtonCoin;
         [SerializeField] GameObject m_PriceButtonGem;
+        [SerializeField] TextMeshProUGUI m_PriceButtonText;
 
         private Action OnPurchase;
 
@@ -115,6 +120,7 @@ namespace Isometric.UI
             m_AvtarButton.gameObject.SetActive(false);
             m_AvtarSelectedButton.SetActive(true);
             m_AvtarTab.SetActive(true);
+            m_CurrentTab = ProfileTab.AvatarTab;
         }
 
         public void OpenProfileFrameTab()
@@ -126,6 +132,7 @@ namespace Isometric.UI
             m_FrameButton.gameObject.SetActive(false);
             m_FrameSelectedButton.SetActive(true);
             m_FrameTab.SetActive(true);
+            m_CurrentTab = ProfileTab.FrameTab;
         }
 
         public void OnCloseButton()
@@ -267,6 +274,17 @@ namespace Isometric.UI
 
             m_PurchaseSmallPopup.anchoredPosition = localPoint + m_PurchaseSmallPopupOffset;
 
+            switch (m_CurrentTab)
+            {
+                case ProfileTab.AvatarTab:
+                m_DescriptionText.text = m_PurchaseAvatarDescription;
+                break;
+
+                case ProfileTab.FrameTab:
+                m_DescriptionText.text = m_PurchaseFrameDescription;
+                break;
+            }
+
             OnPurchase = onPurchase;
             m_PriceButtonText.text = cost.ToString();
 
@@ -297,5 +315,12 @@ namespace Isometric.UI
             m_PurchasePopup.SetActive(false);
         }
         #endregion
+
+
+        public enum ProfileTab
+        {
+            AvatarTab,
+            FrameTab
+        }
     }
 }
