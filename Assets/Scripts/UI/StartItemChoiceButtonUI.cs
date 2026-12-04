@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using NaughtyAttributes;
 using System;
 using UnityEngine.Events;
+using Isometric.Sound;
 
 namespace Isometric.UI
 {
@@ -25,6 +26,7 @@ namespace Isometric.UI
 
         public void Select()
         {
+            SoundManager.PlaySound(SoundType.ButtonDown);
             m_TickObj.SetActive(true);
         }
         public void Deselect()

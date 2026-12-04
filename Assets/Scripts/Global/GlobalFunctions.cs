@@ -252,6 +252,14 @@ namespace Isometric
             return shuffledIndices;
         }
 
+        public static string ReplaceSpacesWithUnderscores(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return input;
+
+            return input.Replace(" ", "_");
+        }
+
         public static void PlayAnimationWithCallbackUpdate(MonoBehaviour caller, Animator animator, string animationName, Action onComplete)
         {
             caller.StartCoroutine(PlayAndCallbackUpdate(animator, animationName, onComplete));
@@ -281,6 +289,47 @@ namespace Isometric
                 }
 
                 yield return null;
+            }
+
+            onComplete?.Invoke();
+        }
+
+        public static void AddCallbackAtTheEndOfAnimation(MonoBehaviour caller, Animator animator, string animationName, float maximumWait, Action onComplete)
+        {
+            caller.StartCoroutine(AnimationCallback(animator, animationName, maximumWait, onComplete));
+        }
+
+        private static IEnumerator AnimationCallback(Animator animator, string animationName, float maximumWait, Action onComplete)
+        {
+            // Wait until the Animator is in the specified state
+            yield return null; // wait one frame in case the transition hasn't happened yet
+
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            float waitCounter = 0;
+            while (!state.IsName(animationName) && waitCounter < maximumWait)
+            {
+                yield return null;
+                state = animator.GetCurrentAnimatorStateInfo(0);
+
+                if (animator.updateMode == AnimatorUpdateMode.Normal)
+                {
+                    waitCounter += Time.deltaTime;
+                }
+                else
+                {
+                    waitCounter += Time.unscaledDeltaTime;
+                }
+            }
+
+            float time = state.length;
+
+            if (animator.updateMode == AnimatorUpdateMode.Normal)
+            {
+                yield return new WaitForSeconds(time);
+            }
+            else
+            {
+                yield return new WaitForSecondsRealtime(time);
             }
 
             onComplete?.Invoke();

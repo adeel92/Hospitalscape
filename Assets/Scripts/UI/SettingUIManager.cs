@@ -7,6 +7,7 @@ using Isometric.Sound;
 using Arc;
 using UnityEngine.Events;
 using CustomVibrations;
+using NaughtyAttributes;
 
 namespace Isometric.UI
 {
@@ -20,8 +21,8 @@ namespace Isometric.UI
         [SerializeField] SlideButtonUI m_VibrationSideButton;
 
         [Header("---Links---")]
-        [SerializeField] string m_FeedbackEmail = "support@example.com"; // your email
-        [SerializeField] string m_PlayStoreURL = "https://play.google.com/store/apps/details?id=com.fizzyplay.my.happy.hospital.doctor.clinic.games.f2p"; // your Play Store link
+        [SerializeField, ReadOnly] string m_FeedbackEmail = "support@example.com"; // your email
+        [SerializeField, ReadOnly] string m_PlayStoreURL = "https://play.google.com/store/apps/details?id=com.fizzyplay.my.happy.hospital.doctor.clinic.games.f2p"; // your Play Store link
 
         private bool m_IsSoundOn;
         private bool m_IsMusicOn;
@@ -39,7 +40,7 @@ namespace Isometric.UI
         {
             m_IsSoundOn = DataManager.GetBool(SoundCategroy.Sound.ToString(), true);   //mrcHefF
             m_IsMusicOn = DataManager.GetBool(SoundCategroy.Music.ToString(), true);   //mrcHefF
-            m_IsVibrationOn = DataManager.GetBool(VibrationCategory.Vibration.ToString(), true);   //mrcHefF
+            m_IsVibrationOn = DataManager.GetBool(VibrationCategory.Vibration.ToString(), false);   //mrcHefF
 
             if(m_IsSoundOn)
             {

@@ -261,7 +261,7 @@ namespace Isometric.UI
             m_OfferInfo.TotalWaitressSpeedText.text = m_OfferInfo.TotalWaitressSpeed.ToString();
             m_OfferInfo.TotalInstanceOrderFillText.text = m_OfferInfo.TotalInstanceOrderFill.ToString();
 
-            m_OfferInfo.PurchaseButtonText.text = InAppManager.GetLocalizedPrice(PurchasingPackageType.RevivePack);
+            m_OfferInfo.PurchaseButtonText.text = InAppManagerV5.GetLocalizedPrice(PurchasingPackageType.RevivePack);
 
             m_OfferInfo.OpeningSequence.PlaySequence();
         }
@@ -315,14 +315,21 @@ namespace Isometric.UI
             {
                 if (videoUsed)
                 {
-                    LevelManager.SetHasLevelChanceAvailed(true);
-                    LevelManager.SetTimeConstraint(m_TimeChancePopupInfo.VideoAdditionalSeconds);
-                    UIManager.CloseLevelChancePopupAfterAvailed();
+                    AdManager.ShowRewardedVideo(() =>
+                    {
+                        int level = DataManager.CurrentMapLevelIndex + 1;
+                            GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.RewardedAdCall);
+
+                        LevelManager.SetHasLevelChanceAvailed(true);
+                        LevelManager.SetTimeConstraint(m_TimeChancePopupInfo.VideoAdditionalSeconds);
+                        UIManager.CloseLevelChancePopupAfterAvailed();
+                    }, null, null);
                 }
                 else
                 {
                     if (m_TimeChancePopupInfo.GemCost <= DataManager.GemCurrency)
                     {
+                        SoundManager.PlaySound(SoundType.Purchase);
                         LevelManager.SetHasLevelChanceAvailed(true);
                         LevelManager.SetTimeConstraint(m_TimeChancePopupInfo.AdditionalSeconds);
                         UIManager.CloseLevelChancePopupAfterAvailed();
@@ -340,15 +347,22 @@ namespace Isometric.UI
             {
                 if (videoUsed)
                 {
-                    LevelManager.SetHasLevelChanceAvailed(true);
-                    LevelManager.IncreaseCustomerConstraintBy(m_MoreCustomerChancePopupInfo.VideoAdditionalCustomers);
-                    CustomerManager.AddExtraCustomers(m_MoreCustomerChancePopupInfo.VideoAdditionalCustomers);
-                    UIManager.CloseLevelChancePopupAfterAvailed();
+                    AdManager.ShowRewardedVideo(() =>
+                    {
+                        int level = DataManager.CurrentMapLevelIndex + 1;
+                            GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.RewardedAdCall);
+
+                        LevelManager.SetHasLevelChanceAvailed(true);
+                        LevelManager.IncreaseCustomerConstraintBy(m_MoreCustomerChancePopupInfo.VideoAdditionalCustomers);
+                        CustomerManager.AddExtraCustomers(m_MoreCustomerChancePopupInfo.VideoAdditionalCustomers);
+                        UIManager.CloseLevelChancePopupAfterAvailed();
+                    }, null, null);
                 }
                 else
                 {
                     if (m_MoreCustomerChancePopupInfo.GemCost <= DataManager.GemCurrency)
                     {
+                        SoundManager.PlaySound(SoundType.Purchase);
                         LevelManager.SetHasLevelChanceAvailed(true);
                         LevelManager.IncreaseCustomerConstraintBy(m_MoreCustomerChancePopupInfo.AdditionalCustomers);
                         CustomerManager.AddExtraCustomers(m_MoreCustomerChancePopupInfo.AdditionalCustomers);
@@ -367,6 +381,7 @@ namespace Isometric.UI
             {
                 if (m_CustomerPatienceChancePopupInfo.GemCost <= DataManager.GemCurrency)
                 {
+                    SoundManager.PlaySound(SoundType.Purchase);
                     LevelManager.SetHasLevelChanceAvailed(true);
                     CustomerManager.ResetCustomersForLevelChance();
                     UIManager.CloseLevelChancePopupAfterAvailed();
@@ -389,7 +404,7 @@ namespace Isometric.UI
         public void OnSecondChancedAvailedByOfferButton()
         {
             LevelLostReason temLevelLostReason = m_LevelLostReason;
-            InAppManager.Purchase(PurchasingPackageType.RevivePack, () =>
+            InAppManagerV5.Purchase(PurchasingPackageType.RevivePack, () =>
             {
                 GeneralPopupUIManager.OpenPurchaseSuccessPopup();
 
@@ -434,7 +449,8 @@ namespace Isometric.UI
                 });
 
                 int level = DataManager.CurrentMapLevelIndex + 1;
-
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.RevivalOfferPurchased);
+                
                 GeneralPopupUIManager.OpenPurchaseSuccessPopup();
             },
             () =>

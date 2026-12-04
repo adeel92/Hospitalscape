@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MoreMountains.NiceVibrations;
 using UnityEngine;
 
 namespace CustomVibrations
@@ -98,7 +99,7 @@ namespace CustomVibrations
                 return;
             }
             
-
+            MMVibrationManager.Haptic(presetHapticType);
         }
 
         /// <summary>

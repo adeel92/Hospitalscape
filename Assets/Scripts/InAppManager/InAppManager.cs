@@ -267,17 +267,20 @@ namespace Arc
 
     public enum PurchasingPackageType
     {
-        BaseRestaurantPack,
-        PortableRestaurantPack,
-        EfficientRestaurantPack,
-        VersatileRestaurantPack,
-        GemPack1,
-        GemPack2,
-        GemPack3,
-        GemPack4,
-        GemPack5,
-        GemPack6,
+        BaseHospitalPack,
+        PortableHospitalPack,
+        EfficientHospitalPack,
+        VersatileHospitalPack,
+        GemsPack1,
+        GemsPack2,
+        GemsPack3,
+        GemsPack4,
+        GemsPack5,
+        GemsPack6,
         NoAdsPack,
+        DailyOffer,
+        StarterPack,
+        LimitedTimeOfferPack,
         RevivePack
     }
 }

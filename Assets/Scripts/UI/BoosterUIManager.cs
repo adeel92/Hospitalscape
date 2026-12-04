@@ -23,6 +23,7 @@ namespace Isometric.UI
             public Image Fill;
             public UnityEvent OnFillStart;
             public UnityEvent OnFillEnd;
+            public UnityEvent OnBoosterActivate;
             public TextMeshProUGUI CountText;
             public TextMeshProUGUI FreeText;
             [AllowNesting, ReadOnly] public bool IsFreeBoosterActive = false;
@@ -196,6 +197,7 @@ namespace Isometric.UI
                     boosterButtonInfo.Fill.gameObject.SetActive(true);
                     boosterButtonInfo.OnFillStart?.Invoke();
 
+                    boosterButtonInfo.OnBoosterActivate?.Invoke();
                     GlobalEventHolder.OnTimeFrozeBooster?.Invoke(true);
 
                     StartCoroutine(BoosterActivationTime(boosterButtonInfo));
@@ -223,6 +225,7 @@ namespace Isometric.UI
                     boosterButtonInfo.Fill.gameObject.SetActive(true);
                     boosterButtonInfo.OnFillStart?.Invoke();
 
+                    boosterButtonInfo.OnBoosterActivate?.Invoke();
                     GlobalEventHolder.OnWaitressSpeedBooster?.Invoke(true);
 
                     StartCoroutine(BoosterActivationTime(boosterButtonInfo));
@@ -290,6 +293,7 @@ namespace Isometric.UI
                                 }
                             }
                         }
+                        boosterButtonInfo.OnBoosterActivate?.Invoke();
                         GlobalEventHolder.OnInstanceOrderFillBooster?.Invoke();
                     }
                 }

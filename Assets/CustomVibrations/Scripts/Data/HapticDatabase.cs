@@ -130,6 +130,7 @@ namespace CustomVibrations
         LevelLostReaction,
         LevelWonReaction,
         CustomerPick,
-        CustomerDrop
+        CustomerDrop,
+        VibrationToggleOn,
     }
 }

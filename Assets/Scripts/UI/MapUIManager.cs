@@ -120,6 +120,9 @@ namespace Isometric.UI
             m_Popup.SetActive(true);
             m_OpeningSequence.PlaySequence(() =>
             {
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.MapPopupOpen);
+
                 onComplete?.Invoke();
             });
         }
@@ -129,6 +132,9 @@ namespace Isometric.UI
             SoundManager.PlaySound(SoundType.PopupWhoosh);
             m_ClosingSequence.PlaySequence(() =>
             {
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.MapPopupClose);
+                
                 onComplete?.Invoke();
                 m_Popup.SetActive(false);
             });

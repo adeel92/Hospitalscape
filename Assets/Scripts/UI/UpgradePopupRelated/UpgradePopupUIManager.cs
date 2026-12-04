@@ -283,28 +283,44 @@ namespace Isometric.UI
                 {
                     sideButtonInfo.HighlightedChild = m_PlayerUpgradePanelsUI[0].GetComponent<RectTransform>();
                     sideButtonInfo.UnselectedButton.onClick.RemoveAllListeners();
-                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => { ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset); });
+                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => 
+                    {
+                        SoundManager.PlaySound(SoundType.ButtonDown);
+                        ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset);
+                    });
                 }
                 else if (sideButtonInfo.Type == SideButtonType.Stations
                    && m_StationUpgradePanelsUI.Count > 0)
                 {
                     sideButtonInfo.HighlightedChild = m_StationUpgradePanelsUI[0].GetComponent<RectTransform>();
                     sideButtonInfo.UnselectedButton.onClick.RemoveAllListeners();
-                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => { ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset); });
+                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => 
+                    { 
+                        SoundManager.PlaySound(SoundType.ButtonDown);
+                        ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset);
+                    });
                 }
                 else if (sideButtonInfo.Type == SideButtonType.Reveneu
                    && m_StationUpgradeRevenuePanelsUI.Count > 0)
                 {
                     sideButtonInfo.HighlightedChild = m_StationUpgradeRevenuePanelsUI[0].GetComponent<RectTransform>();
                     sideButtonInfo.UnselectedButton.onClick.RemoveAllListeners();
-                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => { ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset); });
+                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => 
+                    { 
+                        SoundManager.PlaySound(SoundType.ButtonDown);
+                        ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset);
+                    });
                 }
                 else if (sideButtonInfo.Type == SideButtonType.Patience
                     && m_PatienceUpgradePanelsUI.Count > 0)
                 {
                     sideButtonInfo.HighlightedChild = m_PatienceUpgradePanelsUI[0].GetComponent<RectTransform>();
                     sideButtonInfo.UnselectedButton.onClick.RemoveAllListeners();
-                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => { ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset); });
+                    sideButtonInfo.UnselectedButton.onClick.AddListener(() => 
+                    { 
+                        SoundManager.PlaySound(SoundType.ButtonDown);
+                        ScrollTo(sideButtonInfo.HighlightedChild, sideButtonInfo.HighlightedChildSelectionOffset);
+                    });
                 }
                 else
                 {
@@ -822,6 +838,7 @@ namespace Isometric.UI
         #region Target Info Popup
         public void OpenTargetInfoPopup()
         {
+            SoundManager.PlaySound(SoundType.ButtonDown);
             SoundManager.PlaySound(SoundType.PopupWhoosh);
             UIManager.UIInteractionOff();
             m_TargetInfoPopup.SetActive(true);

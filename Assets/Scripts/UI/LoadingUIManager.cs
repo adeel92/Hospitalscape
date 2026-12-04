@@ -50,7 +50,7 @@ namespace Isometric.UI
         /// <summary>
         /// Opens a loading screen and loads the specified scene after completing an inside loading duration.
         /// </summary>
-        public static void LoadScene(string sceneName)
+        public static void LoadScene(string sceneName, Action openedCallback = null, Action closedCallback = null)
         {
             if (s_Instance == null)
             {
@@ -61,9 +61,9 @@ namespace Isometric.UI
             if (s_Instance.m_IsLoadingScreenActive)
                 return;
 
-            s_Instance.StartCoroutine(s_Instance.LoadSceneRoutine(sceneName));
+            s_Instance.StartCoroutine(s_Instance.LoadSceneRoutine(sceneName, openedCallback, closedCallback));
         }
-        private IEnumerator LoadSceneRoutine(string sceneName)
+        private IEnumerator LoadSceneRoutine(string sceneName, Action openedCallback = null, Action closedCallback = null)
         {
             AsyncOperation loadingOperation = null;
             m_IsSceneLoadingInProcess = true;
@@ -71,23 +71,23 @@ namespace Isometric.UI
             GameManager.PauseGame();
             CameraController.SetEnvironemntInteractiblity(false);
 
-            Debug.Log($"ADEEL LOADING 1");
-
+            // Debug.Log($"ADEEL LOADING 1");
+            SoundManager.PlaySound(SoundType.PopupWhooshHeavy);
             OpenPopup(() =>
             {
-                Debug.Log($"ADEEL LOADING 3");
-                Debug.Log($"ADEEL LOADING 4");
+                // Debug.Log($"ADEEL LOADING 3");
+                // Debug.Log($"ADEEL LOADING 4");
                 // TweenDiagnostics.LogActiveTweens("Before Kill");
                 DOTween.KillAll();
                 // TweenDiagnostics.LogActiveTweens("After Kill");
                 loadingOperation = SceneManager.LoadSceneAsync(sceneName);
             });
 
-            Debug.Log($"ADEEL LOADING 2");
+            // Debug.Log($"ADEEL LOADING 2");
 
             while (loadingOperation == null || !loadingOperation.isDone)
             {
-                Debug.Log($"ADEEL LOADING 5");
+                // Debug.Log($"ADEEL LOADING 5");
                 yield return null;
             }
 
@@ -96,21 +96,26 @@ namespace Isometric.UI
             DOTween.KillAll();
             GameManager.UnPauseGame();
             m_IsSceneLoadingInProcess = false;
+            openedCallback?.Invoke();
             // TweenDiagnostics.LogActiveTweens("After Scene Load");
 
-            Debug.Log($"ADEEL LOADING 6");
+            // Debug.Log($"ADEEL LOADING 6");
             // Debug.Log($"ADEEL LOADING 6 (timescale): {Time.timeScale}");
             // Time.timeScale = 1f;    // mrcHefF
             m_LoadingBarFillImage.DOFillAmount(1f, m_LoadingDuration).OnComplete(() =>
             {
-                Debug.Log($"ADEEL LOADING 8");
-                ClosePopup(null);
+                // Debug.Log($"ADEEL LOADING 8");
+                ClosePopup(() =>
+                {
+                    SoundManager.PlaySound(SoundType.PopupWhooshHeavy);
+                    closedCallback?.Invoke();
+                });
                 /* ClosePopup(() =>
                 {
                     CameraController.SetEnvironemntInteractiblity(true);
                 }); */
             });
-            Debug.Log($"ADEEL LOADING 7");
+            // Debug.Log($"ADEEL LOADING 7");
             // s_Instance.StartCoroutine(s_Instance.ShowCharacter());
         }
 
@@ -148,6 +153,7 @@ namespace Isometric.UI
                 return;
 
             s_Instance.m_IsLoadingScreenActive = true;
+            SoundManager.PlaySound(SoundType.PopupWhooshHeavy);
             OpenPopup(() =>
             {
                 s_Instance.m_LoadingBarFillImage.DOFillAmount(1f, s_Instance.m_LoadingDuration).OnComplete(() =>
@@ -155,6 +161,7 @@ namespace Isometric.UI
                     ClosePopup(() =>
                     {
                         // s_Instance.HideCharacter();
+                        SoundManager.PlaySound(SoundType.PopupWhooshHeavy);
                         closedCallback?.Invoke();
                     });
                 });
@@ -178,7 +185,6 @@ namespace Isometric.UI
                 s_Instance.m_CharacterHolderTween.GetComponent<RectTransform>().anchoredPosition = s_Instance.m_CharacterStartAnchorPosition;
             }
             UIManager.UIInteractionOff();
-            SoundManager.PlaySound(SoundType.PopupWhoosh);
             s_Instance.m_Popup.SetActive(true);
             s_Instance.m_OpeningSequence.PlaySequence(() =>
             {
@@ -210,7 +216,6 @@ namespace Isometric.UI
                 return;
             }
 
-            SoundManager.PlaySound(SoundType.PopupWhoosh);
             s_Instance.m_ClosingSequence.PlaySequence(() =>
             {
                 s_Instance.m_Popup.SetActive(false);

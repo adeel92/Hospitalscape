@@ -40,7 +40,11 @@ namespace Arc
         public void OnPointerDown(PointerEventData eventData)
         {
             OnClickDown?.Invoke();
-            SoundManager.PlaySound(Settings.OnClickDownSound);
+
+            if (Settings.UseClickDownSound)
+            {
+                SoundManager.PlaySound(Settings.OnClickDownSound);
+            }
 
             if (m_ScaleTween != null)
             {
@@ -54,7 +58,11 @@ namespace Arc
         public void OnPointerUp(PointerEventData eventData)
         {
             OnClickUp?.Invoke();
-            SoundManager.PlaySound(Settings.OnClickUpSound);
+
+            if (Settings.UseClickUpSound)
+            {
+                SoundManager.PlaySound(Settings.OnClickUpSound);
+            }
 
             if (m_ScaleTween != null)
             {

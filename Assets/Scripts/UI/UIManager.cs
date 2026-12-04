@@ -26,6 +26,7 @@ namespace Isometric.UI
         [SerializeField] WorkerUIManager m_WorkerUIManager;
         [SerializeField] float m_GameWonAndGameLostOpeningDelay;
         [SerializeField] RewardCollectionUIManager m_RewardCollectionUIManager;
+        [SerializeField] int m_ShowOffersAfterLevel;
 
         private EventSystem m_CurrentEventSystem;
         private StarItemInfo m_StarItemRewardInfo = null;
@@ -134,6 +135,7 @@ namespace Isometric.UI
                 {
                     HideMenu(() =>
                     {
+                        SoundManager.PlaySound(SoundType.GameUnlockablePopup);
                         GetPopup<StarItemUnlockingUIManager>().OpenPopup(() =>
                         {
                             UIInteractionOn();
@@ -147,6 +149,7 @@ namespace Isometric.UI
                 {
                     HideMenu(() =>
                     {
+                        SoundManager.PlaySound(SoundType.GameUnlockablePopup);
                         s_Instance.m_WorkerUIManager.OpenNewWorkerAndWorkerOrderPopup(() =>
                         {
                             UIInteractionOn();
@@ -160,12 +163,16 @@ namespace Isometric.UI
                 {
                     HideMenu(() =>
                     {
+                        SoundManager.PlaySound(SoundType.GameUnlockablePopup);
                         s_Instance.m_WorkerUIManager.SelectWorkerQuantityUpgradePopup(() =>
                         {
                             UIInteractionOn();
                         });
                     });
                 }, 0.5f);
+            }
+            else if (s_Instance.ShouldShowOffersInQueueAsNextUpdatable())
+            {
             }
             else
             { 
@@ -184,6 +191,46 @@ namespace Isometric.UI
                     s_Instance.OnMenuShownAfterUpdatables?.Invoke();
                 });
             }
+        }
+
+        private bool ShouldShowOffersInQueueAsNextUpdatable()
+        {
+            if (GameManager.HasPlayerNotPlayedAGameYet() == false)
+            {
+                return false;
+            }
+
+            int level = DataManager.CurrentMapLevelIndex + 1;
+            if (level <= m_ShowOffersAfterLevel)
+            {
+                return false;
+            }
+
+            foreach (var popup in s_Instance.m_Popups)
+            {
+                IUIPopupOpenAsNextUpdatable popupOpenAsNextUpdatable = popup as IUIPopupOpenAsNextUpdatable;
+                if(popupOpenAsNextUpdatable != null)
+                {
+                    if (popupOpenAsNextUpdatable.ShouldShowInQueue())
+                    {
+                        CoroutineManager.LateAction(() =>
+                        {
+                            HideMenu(() =>
+                            {
+                                popupOpenAsNextUpdatable.OpenPopup(() =>
+                                {
+                                    SoundManager.PlaySound(SoundType.AutoEnablingPopup);
+                                    UIInteractionOn();
+                                }, true);
+                            });
+                        }, 0.5f);
+
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         public static void CheckNextGameplayUpdatable()
@@ -230,6 +277,7 @@ namespace Isometric.UI
                                 GetPopup<BoosterUIManager>().HideBoosterButtons(null);
                             }, () =>
                             {
+                                SoundManager.PlaySound(SoundType.GameUnlockablePopup);
                                 GetPopup<GameplayItemUnlockingUIManager>().OpenPopup(() =>
                                 {
                                     UIInteractionOn();
@@ -952,6 +1000,47 @@ namespace Isometric.UI
                 onCloseComplete);
         }
 
+        public static void OpenRewardCollectionPopup(int? coins,
+            int? gems,
+            double? heartTime,
+            int? timeFrozeBooster,
+            int? instanceOrderFillBooster,
+            int? waitressSpeedBooster,
+            bool isBackgroundVisible,
+            Vector2 middleRewardRectTransformOffset,
+            RewardCollectionTextStyle textStyle,
+            bool enableFloatyRewardTween,
+            Action onComplete,
+            Action onCollect,
+            Action onCloseComplete)
+
+        {
+            if (s_Instance == null)
+            {
+                PrintNullInstanceError();
+                return;
+            }
+
+            UIInteractionOff();
+            s_Instance.m_RewardCollectionUIManager.Open(coins,
+                gems,
+                heartTime,
+                timeFrozeBooster,
+                instanceOrderFillBooster,
+                waitressSpeedBooster,
+                isBackgroundVisible,
+                middleRewardRectTransformOffset,
+                textStyle,
+                enableFloatyRewardTween,
+                () =>
+                {
+                    UIInteractionOn();
+                    onComplete?.Invoke();
+                },
+                onCollect,
+                onCloseComplete);
+        }
+
         public static void CloseRewardCollectionPopup()
         {
             if (s_Instance == null)
@@ -969,7 +1058,7 @@ namespace Isometric.UI
         #endregion
 
         #region Game Restart
-        public static void RestartGame()
+        public static void RestartGame(Action onLoadingStart = null, Action onLoadingComplete = null)
         {
             if (s_Instance == null)
             {
@@ -981,7 +1070,7 @@ namespace Isometric.UI
             // DOTween.KillAll();
             CoroutineManager.StopAllCoroutine();
             SoundManager.StopFadeOut(SoundType.GameMusic1, 0.3f, false);
-            LoadingUIManager.LoadScene(s_Instance.m_SceneName);
+            LoadingUIManager.LoadScene(s_Instance.m_SceneName, onLoadingStart, onLoadingComplete);
             // SceneManager.LoadScene(s_Instance.m_SceneName);
         }
         #endregion
@@ -1103,6 +1192,19 @@ namespace Isometric.UI
         }*/
         #endregion
 
+        #region No Ads Popup
+        /* public static void ShowNoAdsPurchaseButton()
+        {
+            if (s_Instance == null)
+            {
+                PrintNullInstanceError();
+                return;
+            }
+
+            GetPopup<MenuUIManager>().ShowNoAdsPurchaseButton();
+        } */
+        #endregion
+
         #region Vending Machine Popup
         /*public static void OpenVendingMachinePopup()
         {
@@ -1221,6 +1323,7 @@ namespace Isometric.UI
             {
                 s_Instance.m_MenuStamps.Push(hideMenu);
                 s_Instance.m_CameraInteractionStamps.Push(lockCameraInteraction);
+
                 if (lockCameraInteraction)
                 {
                     CameraInteractionOff();
@@ -1267,6 +1370,9 @@ namespace Isometric.UI
                 bool showMenu = s_Instance.m_MenuStamps.Pop();
                 bool isMenuLastStamp = s_Instance.m_MenuStamps.Count == 0;
 
+                // Debug.Log($"ADEEEEEEL showMenu: {showMenu}");
+                // Debug.Log($"ADEEEEEEL isMenuLastStamp: {isMenuLastStamp}");
+
                 bool unlockCameraInteraction = s_Instance.m_CameraInteractionStamps.Pop();
                 bool isCameraLastStamp = s_Instance.m_CameraInteractionStamps.Count == 0;
 
@@ -1292,6 +1398,30 @@ namespace Isometric.UI
                         }
                         UIInteractionOn();
                     }
+                });
+            }
+            else
+            {
+                Debug.LogWarning(nameof(T) + " not found in the popup list");
+            }
+        }
+
+        public static void ClosePopupAsNextUpdatable<T>() where T : UIPopupBase
+        {
+            if (s_Instance == null)
+            {
+                PrintNullInstanceError();
+                return;
+            }
+
+            T targetPopup = s_Instance.m_Popups.Find(popup => popup is T) as T;
+            if (targetPopup != null)
+            {
+                UIInteractionOff();
+                targetPopup.ClosePopup(() =>
+                {
+                    UIInteractionOn();
+                    CheckNextUpdatable();
                 });
             }
             else

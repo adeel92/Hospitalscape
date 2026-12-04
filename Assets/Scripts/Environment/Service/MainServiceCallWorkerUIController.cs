@@ -92,6 +92,24 @@ namespace Isometric.Environment
                 }
             }
         }
+
+        public bool IsWorkerCallButtonActive()
+        {
+            if (m_Holder.activeSelf == false) return false;
+
+            foreach (var workerOrderInfo in m_WorkerOrderInfos)
+            {
+                if (workerOrderInfo.WorkerSymbolBg.gameObject.activeSelf)
+                {
+                    if (workerOrderInfo.WorkerSymbol.sprite == workerOrderInfo.WorkerAvailableSprite)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
     }
 
 }

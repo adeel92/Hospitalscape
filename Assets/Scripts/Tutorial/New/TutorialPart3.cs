@@ -21,6 +21,7 @@ namespace Isometric.Tutorial
         [SerializeField] Button m_StarItemUnlockingButton;
         [SerializeField] Vector2 m_StarItemUnlockingButtonFocusSize = new Vector2(2.15f, 2.15f);
         [SerializeField] Vector2 m_StarItemUnlockingButtonFocusOffset;
+        [SerializeField] GameObject m_CharacterHolder;
 
         [Header("---Step 3---")]
         [SerializeField] GameObject m_DialogScreenStep3;
@@ -82,6 +83,10 @@ namespace Isometric.Tutorial
             m_DialogScreenStep1.SetActive(false);
             
             // Order matters
+            if(m_CharacterHolder != null)
+            {
+                m_CharacterHolder.SetActive(false);
+            }
             UIManager.GetPopup<StarItemUnlockingUIManager>().OnStarItemUnlockingPopupOpened += PlayStep3;
             UIManager.CheckNextUpdatable();
             m_StarItemUnlockingButton.onClick.AddListener(PlayStep5);
@@ -132,6 +137,11 @@ namespace Isometric.Tutorial
 
         public void PlayStep6()
         {
+            if(m_CharacterHolder != null)
+            {
+                m_CharacterHolder.SetActive(true);
+            }
+
             UIManager.UIInteractionOn();
             m_Canvas.SetActive(true);
             m_DialogScreenStep6.SetActive(true);

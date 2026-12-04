@@ -646,6 +646,37 @@ namespace Isometric.Customer
                 }
             }
         }
+
+        public static bool HasACusomterInQueue()
+        {
+            if (s_Instance == null)
+            {
+                PrintNullInstanceError();
+                return false;
+            }
+
+            QueueInfo nonEmptyQueu = s_Instance.m_CustomerQueue.Find((x) => x.CurrentCustomer != null);
+            if (nonEmptyQueu != null)
+            {
+                CustomerSalonController customer = (CustomerSalonController)nonEmptyQueu.CurrentCustomer;
+                if (customer != null && customer.IsWaitingToBePickedUp())
+                {
+                    return true;
+                }
+            }
+            else if (CustomerPatienceManager.HasSofaPatience())
+            {
+
+                CustomerSalonController customer = (CustomerSalonController)s_Instance.m_SofaQueue.CurrentCustomer;
+                if (customer != null && customer.IsWaitingToBePickedUp())
+                {
+                    return true;
+                }
+            }
+               
+            
+            return false;
+        }
         #endregion
 
 

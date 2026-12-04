@@ -922,7 +922,7 @@ namespace Isometric.Customer
                     return;
                 }
                 CustomerAnimatorState state = m_MainServiceSatisfiedAnimationStates[UnityEngine.Random.Range(0, m_MainServiceSatisfiedAnimationStates.Count)];
-                Debug.Log("ADEEEL CUSTOMER 1: " + state);
+                // Debug.Log("ADEEEL CUSTOMER 1: " + state);
                 m_AnimatorController.PlayState(state);
             }
             m_OnChairState = CustomerWaitState.Happy;
@@ -1118,6 +1118,11 @@ namespace Isometric.Customer
         public void HideApron()
         {
             m_ApronController.HideApron();
+        }
+
+        public bool IsWaitingToBePickedUp()
+        {
+            return m_CurrentPickupCollider != null && m_CurrentPickupCollider.ColliderObj.activeSelf;
         }
         #endregion
 

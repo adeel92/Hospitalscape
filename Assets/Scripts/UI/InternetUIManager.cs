@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using Arc;
 using Isometric.Sound;
+using Isometric.Tutorial;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -66,7 +67,7 @@ namespace Isometric.UI
                 return true;
             }
 
-            if (!s_Instance.m_StopGameOnNoInternet)
+            if (!s_Instance.m_StopGameOnNoInternet || TutorialManager.IsInTutorial())
             {
                 return true;
             }
@@ -99,6 +100,7 @@ namespace Isometric.UI
         {
             m_IsPopupOpened = true;
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.NoNetworkPopup);
             m_InternetPopup.SetActive(true);
             m_OpeningSequence.PlaySequence(() =>
             {

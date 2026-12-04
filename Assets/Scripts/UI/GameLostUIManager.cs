@@ -133,7 +133,7 @@ namespace Isometric.UI
             m_RewardButtonText.text = "x3";
             // m_RewardButtonText.text = "+" + rewardCoins;
 
-            if(coins == 0)
+            if(coins == 0 || AdsController.DisableFinalPopupScreenRewardButtons())
             {
                 m_RewardButton.gameObject.SetActive(false);
             }
@@ -205,24 +205,38 @@ namespace Isometric.UI
 
         public void OnRewardButton()
         {
-            m_CoinText.text = (Mathf.RoundToInt((LevelManager.GetCollectedCoins() * m_FailedRewardMultiplier)) * m_VideoReward).ToString();
-            int countFrom = Mathf.RoundToInt(LevelManager.GetCollectedCoins() * m_FailedRewardMultiplier);
-            int countTo = Mathf.RoundToInt((LevelManager.GetCollectedCoins() * m_FailedRewardMultiplier)) * m_VideoReward;
-            m_CoinText.TextCounter(countFrom, countTo, m_FinalCountDuration, CoroutineManager.Instance, false);
-            m_HasReward = true;
+            AdManager.ShowRewardedVideo(() =>
+            {
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.LostVideoReward);
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.RewardedAdCall);
 
-            Vector2 postion = m_ContinueButton.anchoredPosition;
-            postion.x = 0;
+                m_CoinText.text = (Mathf.RoundToInt((LevelManager.GetCollectedCoins() * m_FailedRewardMultiplier)) * m_VideoReward).ToString();
+                int countFrom = Mathf.RoundToInt(LevelManager.GetCollectedCoins() * m_FailedRewardMultiplier);
+                int countTo = Mathf.RoundToInt((LevelManager.GetCollectedCoins() * m_FailedRewardMultiplier)) * m_VideoReward;
+                m_CoinText.TextCounter(countFrom, countTo, m_FinalCountDuration, CoroutineManager.Instance, false);
+                m_HasReward = true;
 
-            m_ContinueButton.anchoredPosition = postion;
+                // Vector2 postion = m_ContinueButton.anchoredPosition;
+                // postion.x = 0;
+                // m_ContinueButton.anchoredPosition = postion;
 
-            SoundManager.PlaySound(SoundType.Reward);
+                SoundManager.PlaySound(SoundType.Reward);
 
-            m_RewardButton.gameObject.SetActive(false);
+                m_RewardButton.gameObject.SetActive(false);
+
+                AdsController.SetSeenRewardedAd(true);
+                AdsController.CountFinalPopupRewardAds();
+            }, null, null);
         }
 
         public void OnContinueButton()
         {
+            AdsController.SetShouldShowInterstitialAd(true, DataManager.CurrentMapLevelIndex);
+
+            int level = DataManager.CurrentMapLevelIndex + 1;
+            GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.LevelLost);
+
             int coins = Mathf.RoundToInt(LevelManager.GetCollectedCoins() * m_FailedRewardMultiplier);
             if (m_HasReward)
             {

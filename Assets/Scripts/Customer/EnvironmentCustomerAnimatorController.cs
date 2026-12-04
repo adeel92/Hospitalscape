@@ -26,7 +26,7 @@ namespace Isometric.Customer
         public void PlayState(CustomerAnimatorState state)
         {
             string stateName = GetStateName(state);
-            Debug.Log("ADEEEL CUSTOMER 2: " + stateName);
+            // Debug.Log("ADEEEL CUSTOMER 2: " + stateName);
             if (!string.IsNullOrEmpty(stateName))
             {
                 StopCallback();

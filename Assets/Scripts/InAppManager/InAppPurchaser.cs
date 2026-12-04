@@ -30,12 +30,12 @@ namespace Isometric.UI
 
         public void Setup()
         {
-            m_PriceText.text = InAppManager.GetLocalizedPrice(AdsPackage);
+            m_PriceText.text = InAppManagerV5.GetLocalizedPrice(AdsPackage);
         }
 
         public void OnPurchaseButton()
         {
-            InAppManager.Purchase(AdsPackage, 
+            InAppManagerV5.Purchase(AdsPackage, 
             () => 
             {
                 DataManager.NoAdsPurchase = true;

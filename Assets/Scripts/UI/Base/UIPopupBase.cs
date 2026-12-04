@@ -15,4 +15,11 @@ namespace Isometric.UI
         public abstract void OpenPopup(Action onCompete);
         public abstract void ClosePopup(Action onComplete);
     }
+
+    public interface IUIPopupOpenAsNextUpdatable
+    {
+        public void OpenPopup(Action onCompelte, bool showAsUpdatable);
+
+        public bool ShouldShowInQueue();
+    }
 }

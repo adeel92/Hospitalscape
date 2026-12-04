@@ -78,6 +78,7 @@ namespace Isometric.UI
             s_Instance.onPurchaseSuccessPopupClose = onClose;
 
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.IAPPurchaseSuccess);
 
             UIManager.UIInteractionOff();
             s_Instance.m_GraphicRaycaster.enabled = false;
@@ -130,6 +131,7 @@ namespace Isometric.UI
             s_Instance.onPurchaseFailedPopupClose = onClose;
 
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.GeneralFailPopup);
 
             UIManager.UIInteractionOff();
             s_Instance.m_GraphicRaycaster.enabled = false;
@@ -184,6 +186,7 @@ namespace Isometric.UI
             s_Instance.onNotEnoughGemPopupClose = onClose;
 
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.GeneralFailPopup);
 
             UIManager.UIInteractionOff();
             s_Instance.m_GraphicRaycaster.enabled = false;
@@ -238,6 +241,7 @@ namespace Isometric.UI
             s_Instance.onNoMoreHeartsPopupClose = onClose;
 
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.GeneralFailPopup);
 
             UIManager.UIInteractionOff();
             s_Instance.m_GraphicRaycaster.enabled = false;
@@ -301,12 +305,19 @@ namespace Isometric.UI
 
         public void OnVideoHeart()
         {
-            DataManager.HeartCurrency = Mathf.Min(DataManager.HeartCurrency + 1, DataManager.HeartCurrencyMaxValue);
-            DataManager.SaveData();
+            AdManager.ShowRewardedVideo(() =>
+            {
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.HeartRefillVideoReward);
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.RewardedAdCall);
 
-            SoundManager.PlaySound(SoundType.Reward);
+                DataManager.HeartCurrency = Mathf.Min(DataManager.HeartCurrency + 1, DataManager.HeartCurrencyMaxValue);
+                DataManager.SaveData();
 
-            CloseNoMoreHeartPopup();
+                SoundManager.PlaySound(SoundType.Reward);
+
+                CloseNoMoreHeartPopup();
+            }, null, null);
         }
         #endregion
 
@@ -322,6 +333,7 @@ namespace Isometric.UI
             s_Instance.onNotEnoughGemShopPopupClose = onClose;
 
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.GeneralFailPopup);
 
             UIManager.UIInteractionOff();
             s_Instance.m_GraphicRaycaster.enabled = false;
@@ -378,6 +390,7 @@ namespace Isometric.UI
             s_Instance.onNotEnoughCoinShopPopupClose = onClose;
 
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.GeneralFailPopup);
 
             UIManager.UIInteractionOff();
             s_Instance.m_GraphicRaycaster.enabled = false;

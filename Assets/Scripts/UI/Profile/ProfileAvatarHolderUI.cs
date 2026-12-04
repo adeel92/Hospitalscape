@@ -4,6 +4,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using Isometric.Data;
+using Isometric.Sound;
 
 namespace Isometric.UI
 {
@@ -47,6 +48,7 @@ namespace Isometric.UI
         {
             if (m_ProfileAvatarInfo.IsUnlocked)
             {
+                SoundManager.PlaySound(SoundType.ButtonDown);
                 m_ProfileUIManager.ProfileBackgroundImage.sprite = m_ProfileAvatarInfo.BackgroundSprite;
 
                 m_ProfileUIManager.ProfileAvtarImage.sprite = m_ProfileAvatarInfo.PreviewSprite;
@@ -57,6 +59,7 @@ namespace Isometric.UI
             }
             else
             {
+                SoundManager.PlaySound(SoundType.LockedButtonUp);
                 int cost = 0;
                 if (m_ProfileAvatarInfo.UpdateType == CurrencyType.Coin)
                 {
@@ -75,6 +78,10 @@ namespace Isometric.UI
                     {
                         if (cost <= DataManager.CoinCurrency)
                         {
+                            SoundManager.PlaySound(SoundType.Purchase);
+                            int level = DataManager.CurrentMapLevelIndex + 1;
+                            GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ProfileAvatarPurchase);
+
                             DataManager.CoinCurrency -= cost;
                             m_ProfileAvatarInfo.IsUnlocked = true;
 
@@ -94,6 +101,10 @@ namespace Isometric.UI
                     {
                         if (cost <= DataManager.GemCurrency)
                         {
+                            SoundManager.PlaySound(SoundType.Purchase);
+                            int level = DataManager.CurrentMapLevelIndex + 1;
+                            GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ProfileAvatarPurchase);
+                            
                             DataManager.GemCurrency -= cost;
                             m_ProfileAvatarInfo.IsUnlocked = true;
 

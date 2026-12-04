@@ -26,11 +26,17 @@ namespace Isometric.Environment
         {
             if(m_LockDisabledSequence != null)
             {
-                m_LockDisabledSequence.PlaySequence();
+                m_LockDisabledSequence.PlaySequence(() =>
+                {
+                    SoundManager.PlaySound(SoundType.StarItemEnable);
+                });
             }
             else
             {
-                m_UnlockEnabledSequence.PlaySequence();
+                m_UnlockEnabledSequence.PlaySequence(() =>
+                {
+                    SoundManager.PlaySound(SoundType.StarItemEnable);
+                });
             }
         }
         
@@ -56,6 +62,7 @@ namespace Isometric.Environment
             }
             m_UnlockedParent.localScale = Vector3.one;
             m_PunchTween = m_UnlockedParent.DOPunchScale(m_PunchStrength, m_PunchDuration, m_PunchVibration, m_PunchElasticity);
+            SoundManager.PlaySound(SoundType.StarItemEnable);
         }
     }
 }

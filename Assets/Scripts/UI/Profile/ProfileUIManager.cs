@@ -96,6 +96,9 @@ namespace Isometric.UI
             m_Popup.SetActive(true);
             m_OpeningSequence.PlaySequence(() =>
             {
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ProfilePopupOpen);
+
                 onComplete?.Invoke();
             });
         }
@@ -106,6 +109,9 @@ namespace Isometric.UI
 
             m_ClosingSequence.PlaySequence(() =>
             {
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ProfilePopupOpen);
+                    
                 m_Popup.SetActive(false);
                 onComplete?.Invoke();
             });
@@ -207,6 +213,8 @@ namespace Isometric.UI
 
         public void OnOkButton()
         {
+            SoundManager.PlaySound(SoundType.Upgrade);
+            
             if (m_SelectedToBeProfilAvtarHolder != null)
             {
                 SelectedProfilAvtarHolder.Tick.SetActive(false);

@@ -112,6 +112,9 @@ namespace Isometric.UI
             {
                 if (DataManager.CoinCurrency >= UpgradeCost)
                 {
+                    int level = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.UpgradeDoctor);
+
                     SoundManager.PlaySound(SoundType.Upgrade);
                     // UpgradeEffect.transform.parent = null;
                     // GlobalFunctions.PlayParticleWithCallback(CoroutineManager.Instance, UpgradeEffect, () => Destroy(UpgradeEffect.gameObject));
@@ -129,6 +132,9 @@ namespace Isometric.UI
             {
                 if (DataManager.GemCurrency >= UpgradeCost)
                 {
+                    int level = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.UpgradeDoctor);
+
                     SoundManager.PlaySound(SoundType.Upgrade);
                     // UpgradeEffect.transform.parent = null;
                     // GlobalFunctions.PlayParticleWithCallback(CoroutineManager.Instance, UpgradeEffect, () => Destroy(UpgradeEffect.gameObject));
@@ -150,6 +156,7 @@ namespace Isometric.UI
 
         public void OnInfoButton()
         {
+            SoundManager.PlaySound(SoundType.ButtonDown);
             OnNotficationSeen();
             UpgradePopupUIManager.OpenInfoPopup(HeaderText.text, InfoDiscriptionText, InfoPreviewSprite);
         }

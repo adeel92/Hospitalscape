@@ -698,6 +698,28 @@ namespace Isometric.Environment
             GlobalEventHolder.OnOrderCoinsCollected?.Invoke(revenue);
         }
 
+        public MainServiceCallWorkerUIController GetCallWorkerUIController()
+        {
+            return m_CallWorkerUIController;
+        }
+
+        public bool IsMainServiceSeatDirty()
+        {
+            return m_IsSalonChairDirty;
+        }
+
+        public bool HasWorkerServing()
+        {
+            if (m_CurrentWorkerServing != null)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
         //Send orders with costs
         public void FillCurrentPlayerOrders(List<Tuple<DataConsumable, int>> nonWorkerOrders)
         {

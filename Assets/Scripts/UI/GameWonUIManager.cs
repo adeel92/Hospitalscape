@@ -86,7 +86,16 @@ namespace Isometric.UI
 
             // m_VideoRewardText.text = $"+{Mathf.RoundToInt(LevelManager.GetCollectedCoins() * 0.3f)}";
             m_VideoRewardText.text = "+30%";
-            m_VideoButton.gameObject.SetActive(true);
+
+            if (AdsController.DisableFinalPopupScreenRewardButtons())
+            {
+                m_VideoButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                m_VideoButton.gameObject.SetActive(true);
+            }
+
             m_ContinueButton.gameObject.SetActive(true);
 
             m_Popup.SetActive(true);
@@ -203,8 +212,11 @@ namespace Isometric.UI
 
         public void OnContinueButton()
         {
+            AdsController.SetShouldShowInterstitialAd(true, DataManager.CurrentMapLevelIndex);
+
             int levelNumber = DataManager.CurrentMapLevelIndex + 1;
-            FirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.GameWon);
+            GameFirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.LevelWon);
+            // FirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.GameWon);
 
             int originalCoinCurrency = DataManager.CoinCurrency;
             int addedCoinCurrency = DataManager.CoinCurrency + LevelManager.GetCollectedCoins() + m_VideoCoins;
@@ -259,23 +271,31 @@ namespace Isometric.UI
 
         public void OnVideoButton()
         {
-            int levelNumber = DataManager.CurrentMapLevelIndex + 1;
-            FirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.WonVideoReward);
+            AdManager.ShowRewardedVideo(() =>
+            {
+                int levelNumber = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.WonVideoReward);
+                    GameFirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.RewardedAdCall);
+                // FirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.WonVideoReward);
 
-            m_VideoCoins = Mathf.RoundToInt(LevelManager.GetCollectedCoins() * 0.3f);
+                m_VideoCoins = Mathf.RoundToInt(LevelManager.GetCollectedCoins() * 0.3f);
 
-            m_CoinText.text = (LevelManager.GetCollectedCoins() + m_VideoCoins).ToString();
-            int countFrom = LevelManager.GetCollectedCoins();
-            int countTo = LevelManager.GetCollectedCoins() + m_VideoCoins;
-            m_CoinText.TextCounter(countFrom, countTo, m_FinalCountDuration, CoroutineManager.Instance, false);
-            m_OnVideoRewardAvailed?.Invoke();
+                m_CoinText.text = (LevelManager.GetCollectedCoins() + m_VideoCoins).ToString();
+                int countFrom = LevelManager.GetCollectedCoins();
+                int countTo = LevelManager.GetCollectedCoins() + m_VideoCoins;
+                m_CoinText.TextCounter(countFrom, countTo, m_FinalCountDuration, CoroutineManager.Instance, false);
+                m_OnVideoRewardAvailed?.Invoke();
 
-            m_VideoButton.gameObject.SetActive(false);
-            // Vector3 position = m_ContinueButton.anchoredPosition;
-            // position.x = 0;
-            // m_ContinueButton.anchoredPosition = position;
+                m_VideoButton.gameObject.SetActive(false);
+                // Vector3 position = m_ContinueButton.anchoredPosition;
+                // position.x = 0;
+                // m_ContinueButton.anchoredPosition = position;
 
-            SoundManager.PlaySound(SoundType.Reward);
+                SoundManager.PlaySound(SoundType.Reward);
+
+                AdsController.SetSeenRewardedAd(true);
+                AdsController.CountFinalPopupRewardAds();
+            }, null, null);
         }
 
         private void KeysHandling()

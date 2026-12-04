@@ -125,8 +125,6 @@ namespace Isometric.UI
             m_CoinCollectabeCountText.text = DataManager.CoinCurrency.ToString();
             m_GemCollectabeCountText.text = DataManager.GemCurrency.ToString();
 
-            SoundManager.PlaySound(SoundType.PopupWhoosh);
-
             FullResetCustomerPanels();
             FullResetAchievementPanels();
             OpenCustomerAchievementPopup();
@@ -134,20 +132,21 @@ namespace Isometric.UI
             m_Canvas.SetActive(true);
             // m_PopupHolder.SetActive(false);
             
+            SoundManager.PlaySound(SoundType.PopupWhoosh);
             m_OpeningSequence.PlaySequence(() =>
-            {
-                SoundManager.PlaySound(SoundType.PopupWhoosh);
-
-                // m_PopupHolder.SetActive(true);
+            {    
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.AchievementPopupOpen);
 
                 onComplete?.Invoke();
-            
-                // m_ClosingSequence.PlaySequence(onComplete).SetDelay(0.6f);
             });
         }
 
         public override void ClosePopup(Action onComplete)
         {
+            int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.AchievementPopupClose);
+
             // ResetCustomerPanels();
 
             foreach (var collection in m_Collections)
@@ -176,6 +175,7 @@ namespace Isometric.UI
                 return;
 
             // ResetCustomerPanels();
+            SoundManager.PlaySound(SoundType.ButtonDown);
             OpenCustomerAchievementPopup();
         }
 
@@ -185,6 +185,7 @@ namespace Isometric.UI
                 return;
 
             // ResetCustomerPanels();
+            SoundManager.PlaySound(SoundType.ButtonDown);
             OpenAchievementPopup();
         }
 
@@ -503,6 +504,9 @@ namespace Isometric.UI
 
         private void OnCustomerRewardClaim(int coinReward, Transform coinTransform, int gemReward, Transform gemTransform)
         {
+            int level = DataManager.CurrentMapLevelIndex + 1;
+            GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.AchievementCustomerRewardCollection);
+
             if (coinReward > 0)
             {
                 int coinCurrency = DataManager.CoinCurrency;
@@ -570,6 +574,9 @@ namespace Isometric.UI
 
         private void OnAchievementRewardClaim(int coinReward, Transform coinTransform, int gemReward, Transform gemTransform)
         {
+            int level = DataManager.CurrentMapLevelIndex + 1;
+            GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.AchievementRewardCollection);
+            
             if (coinReward > 0)
             {
                 int coinCurrency = DataManager.CoinCurrency;

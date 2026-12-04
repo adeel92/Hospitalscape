@@ -19,6 +19,13 @@ namespace Isometric
     {
         private static GameManager s_Instance;
 
+        private static bool s_HasPlayerNotPlayedAGameYet = false;
+        public static bool IsLoadingGameDirectly => s_IsLoadingGameDirectly;
+        private static bool s_IsLoadingGameDirectly = false;
+        public static bool IsLoadingGameDirecltyViaRestart { get; set; }
+        private static bool s_HasLoadedGameDirectly = false;
+
+
         private void Awake()
         {
             if (s_Instance == null)
@@ -44,6 +51,7 @@ namespace Isometric
             yield return new WaitUntil(() => {return !LoadingUIManager.IsSceneLoadingInProcess();});
 
             //Order Matters
+            AdsController.CheckNoAdsPurchase();
             LevelManager.Setup();
             EnvironmentManager.SetupForMenu();
             EnvironmentCharacterManager.Setup();
@@ -55,28 +63,50 @@ namespace Isometric
             
             WorkerManager.SetupForMenu();
             PlayerManager.SetupForMenu();
-
-            UIManager.UIInteractionOff();
-            CameraController.Interactability(false);
-
-            CameraController.SetupForMenu(() =>
-            {
-                if (!TutorialManager.PlayTutorial(TutorialCallType.BeforeNextUpdatable))
-                {
-                    UIManager.CheckNextUpdatable();
-                }
-                else
-                {
-                    UIManager.UIInteractionOn();
-                }
-            });
-
+            AdsController.Setup();
 
             SoundManager.SetMusic(DataManager.GetBool(SoundCategroy.Music.ToString(), true));
             SoundManager.SetSound(DataManager.GetBool(SoundCategroy.Sound.ToString(), true));
 
-            SoundManager.StopSound(SoundType.GameMusic1);
-            SoundManager.PlaySound(SoundType.MenuMusic1, true, false);
+            if (IsLoadingGameDirecltyViaRestart)
+            {
+                IsLoadingGameDirecltyViaRestart = false;
+                s_HasLoadedGameDirectly = true;
+                s_IsLoadingGameDirectly = true;
+
+                UIManager.SetupForGameplay();
+                SoundManager.PlaySoundFadeIn(SoundType.GameMusic1, 0.3f, true, false);}
+            else
+            {
+                s_IsLoadingGameDirectly = false;
+                IsLoadingGameDirecltyViaRestart = false;
+                
+                UIManager.UIInteractionOff();
+                CameraController.Interactability(false);
+
+                CameraController.SetupForMenu(() =>
+                {
+                    if (!TutorialManager.PlayTutorial(TutorialCallType.BeforeNextUpdatable))
+                    {
+                        UIManager.CheckNextUpdatable();
+                    }
+                    else
+                    {
+                        UIManager.ShowMenu(null);
+                        UIManager.UIInteractionOn();
+                    }
+                });
+
+                SoundManager.StopSound(SoundType.GameMusic1);
+                SoundManager.PlaySound(SoundType.MenuMusic1, true, false);
+
+                CoroutineManager.LateAction(() =>
+                    {
+                        AdsController.ShowInterstitialAd();
+                        AdsController.SetShouldShowInterstitialAd(false, -1);
+                    }, 0.1f);
+            }
+
 
             //GameManager.SetupForGameplay();
         }
@@ -111,7 +141,10 @@ namespace Isometric
                 return;
             }
 
+            s_HasPlayerNotPlayedAGameYet = true;
+
             //Order Matters
+            AdsController.SetSeenRewardedAd(false);
             LevelManager.SetupForGameplay();
             if(!LevelManager.GetHasGameplayUnlockableItemIntro())
                 EnvironmentManager.SetupForGameplay();
@@ -126,7 +159,17 @@ namespace Isometric
             // SoundManager.PlaySoundFadeIn(SoundType.GameMusic1, 0.3f, true, false);
 
             int level = DataManager.CurrentMapLevelIndex + 1;
-            FirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.GameStart);
+            // FirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.GameStart);
+
+            if (level == 1 &&
+                PlayerPrefs.GetInt(GlobalConstents.NewPlayerMarkedForOnBoardingTesting) == 1)
+            {
+                GameFirebaseManager.LogEvent("New_Level_" + level + "_", FirebaseLogType.LevelStart);
+            }
+            else
+            {
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.LevelStart);
+            }
         }
 
         public static void PauseGame()
@@ -153,6 +196,20 @@ namespace Isometric
             GlobalEventHolder.OnGameplayUnause?.Invoke();
 
             Time.timeScale = 1;
+        }
+
+        /// <summary>
+        /// Returns true if player has not entered a gane yet in this session
+        /// </summary>
+        public static bool HasPlayerNotPlayedAGameYet()
+        {
+            if (s_Instance == null)
+            {
+                PrintNullInstanceError();
+                return false;
+            }
+
+            return s_HasPlayerNotPlayedAGameYet;
         }
 
 #if UNITY_EDITOR

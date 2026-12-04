@@ -297,6 +297,30 @@ namespace Isometric.Player
             VibrationManager.Play(HapticType.LevelLostReaction);
         }
 
+        #region Helper
+        public bool HasTasks()
+        {
+            if (m_TaskTarget != null)
+            {
+                return m_TaskTarget.HasTasks();
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public bool HasItemOnTray(DataConsumable dataConsumable)
+        {
+            return m_TrayController.HasItem(dataConsumable.Key);
+        }
+
+        public bool HasTrayCapacity()
+        {
+            return m_TrayController.HasCapacity();
+        }
+        #endregion
+
         #region Station Interactable
         public void ShowOutOfCapacityHint()
         {

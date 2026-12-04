@@ -30,6 +30,15 @@ namespace Isometric.Data
                 Save();
             }
 
+            if (PlayerPrefs.GetInt(GlobalConstents.NewPlayerMarkedForOnBoardingTesting) == 1)
+            {
+                GameFirebaseManager.LogEvent("New_", FirebaseLogType.AppOpen);
+            }
+            else
+            {
+                GameFirebaseManager.LogEvent("", FirebaseLogType.AppOpen);
+            }
+
             SetCurrentDataMap();
         }
 

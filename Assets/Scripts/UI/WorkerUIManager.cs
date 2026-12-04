@@ -7,6 +7,7 @@ using TMPro;
 using Arc;
 using Isometric.Data;
 using NaughtyAttributes;
+using Isometric.Sound;
 
 
 namespace Isometric.UI
@@ -228,6 +229,7 @@ namespace Isometric.UI
                 m_NewWorkerPopup.SetActive(true);
                 m_NewWorkerPopupOpeningSequence.PlaySequence(() =>
                 {
+                    SoundManager.PlaySound(SoundType.SmallWin);
                     UIManager.UIInteractionOn();
                 });
             });

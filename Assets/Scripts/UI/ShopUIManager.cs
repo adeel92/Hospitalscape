@@ -101,14 +101,14 @@ namespace Isometric.UI
                 specialOfferInfo.TargetButton.onClick.RemoveAllListeners();
                 specialOfferInfo.TargetButton.onClick.AddListener(() => OnSpecialOfferButton(specialOfferInfo));
 
-                specialOfferInfo.TargetButtonText.text = InAppManager.GetLocalizedPrice(specialOfferInfo.PackageType);
+                specialOfferInfo.TargetButtonText.text = InAppManagerV5.GetLocalizedPrice(specialOfferInfo.PackageType);
 
             }
 
             foreach (var shopGemOfferInfo in m_ShopGemOffersInfo)
             {
                 shopGemOfferInfo.GemPuchasedText.text = shopGemOfferInfo.GemPuchased.ToString();
-                shopGemOfferInfo.TargetButtonText.text = InAppManager.GetLocalizedPrice(shopGemOfferInfo.PackageType);
+                shopGemOfferInfo.TargetButtonText.text = InAppManagerV5.GetLocalizedPrice(shopGemOfferInfo.PackageType);
                 shopGemOfferInfo.TargetButton.onClick.RemoveAllListeners();
                 shopGemOfferInfo.TargetButton.onClick.AddListener(() => OnGemOfferButton(shopGemOfferInfo));
             }
@@ -151,6 +151,7 @@ namespace Isometric.UI
             m_OpeningSequence.PlaySequence(() =>
             {
                 int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopOpen);
                 //GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopOpen);
 
                 m_ScrollRect.DOHorizontalNormalizedPos(0f, m_ScrollRectMoveDuration).SetEase(m_ScrollRectMoveEase).SetUpdate(true);
@@ -164,6 +165,9 @@ namespace Isometric.UI
             SoundManager.PlaySound(SoundType.PopupWhoosh);
             m_ClosingSequence.PlaySequence(() =>
             {
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopClose);
+
                 onCompete?.Invoke();
                 m_Popup.SetActive(false);
             });
@@ -173,7 +177,7 @@ namespace Isometric.UI
         private void OnSpecialOfferButton(SpecialOfferInfo specialOfferInfo)
         {
 
-            InAppManager.Purchase(specialOfferInfo.PackageType, () =>
+            InAppManagerV5.Purchase(specialOfferInfo.PackageType, () =>
             {
                 DataManager.CoinCurrency += specialOfferInfo.CoinCount;
                 DataManager.GemCurrency += specialOfferInfo.GemCount;
@@ -196,6 +200,9 @@ namespace Isometric.UI
                     SoundManager.PlaySound(SoundType.BigReward);
                 }, null);
 
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopPack, "_Special_Offer");
+
                 GeneralPopupUIManager.OpenPurchaseSuccessPopup();
             }, 
             () =>
@@ -206,7 +213,7 @@ namespace Isometric.UI
 
         private void OnGemOfferButton(ShopGemOfferInfo shopGemOfferInfo)
         {
-            InAppManager.Purchase(shopGemOfferInfo.PackageType, () =>
+            InAppManagerV5.Purchase(shopGemOfferInfo.PackageType, () =>
             {
                 GeneralPopupUIManager.OpenPurchaseSuccessPopup();
 
@@ -222,6 +229,8 @@ namespace Isometric.UI
                 }, 
                 null);
 
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopPack, "__Special_Offer");
             },
             () =>
             {
@@ -233,6 +242,7 @@ namespace Isometric.UI
         {
             if (shopCoinOfferInfo.GemCost <= DataManager.GemCurrency)
             {
+                SoundManager.PlaySound(SoundType.Purchase);
                 DataManager.GemCurrency -= shopCoinOfferInfo.GemCost;
                 DataManager.CoinCurrency += shopCoinOfferInfo.CoinPuchased;
 
@@ -246,6 +256,9 @@ namespace Isometric.UI
                     SoundManager.PlaySound(SoundType.MediumReward);
                 }, 
                 null);
+
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                    GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopPack, "_Coin");
             }
             else
             {
@@ -257,6 +270,7 @@ namespace Isometric.UI
         {
             if (shopHeartOfferInfo.GemCost <= DataManager.GemCurrency)
             {
+                SoundManager.PlaySound(SoundType.Purchase);
                 DataManager.GemCurrency -= shopHeartOfferInfo.GemCost;
                 DataManager.HeartTimeCurrency += (shopHeartOfferInfo.HeartTimeHourPuchased * 60 * 60);
 
@@ -270,6 +284,9 @@ namespace Isometric.UI
                     SoundManager.PlaySound(SoundType.MediumReward);
                 }, 
                 null);
+
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopPack, "_Heart");
             }
             else
             {
@@ -281,6 +298,7 @@ namespace Isometric.UI
         {
             if (shopBoosterOfferInfo.GemCost <= DataManager.GemCurrency)
             {
+                SoundManager.PlaySound(SoundType.Purchase);
                 DataManager.GemCurrency -= shopBoosterOfferInfo.GemCost;
 
                 int? timeFrozeBoosterCount = null;
@@ -310,6 +328,9 @@ namespace Isometric.UI
                 {
                     SoundManager.PlaySound(SoundType.MediumReward);
                 }, null);
+
+                int level = DataManager.CurrentMapLevelIndex + 1;
+                GameFirebaseManager.LogEvent("Level_" + level + "_", FirebaseLogType.ShopPack, "_Booster");
             }
             else
             {

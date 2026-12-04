@@ -419,7 +419,7 @@ namespace Isometric.UI
             if(customerConstraintValue == 0)
             {
                 m_GameplayGoalInfo.CustomerAvailableIcon.sprite = m_GameplayGoalInfo.CustomerUnavailableSprite;
-                m_GameplayGoalInfo.CustomerConstraintText.DOColor(Color.red, m_GameplayGoalInfo.ColorChangeDuration);
+                // m_GameplayGoalInfo.CustomerConstraintText.DOColor(Color.red, m_GameplayGoalInfo.ColorChangeDuration);
                 m_GameplayGoalInfo.CustomerConstraintHolderAnimator.SetTrigger(m_GameplayGoalInfo.CustomerConstraintHolderInactiveState);
             }
         }

@@ -402,7 +402,19 @@ namespace Isometric.Sound
         SmallWin,
         MediumReward,
         BigReward,
-        ConfettiBlast
+        ConfettiBlast,
+        PopupWhooshHeavy,
+        CloseButtonUp,
+        PlayButtonUp,
+        LockedButtonUp,
+        Purchase,
+        IAPPurchaseSuccess,
+        GeneralFailPopup,
+        NoNetworkPopup,
+        AutoEnablingPopup,
+        GameUnlockablePopup,
+        StarItemEnable,
+
     }
 
     public enum SoundCategroy

@@ -7,6 +7,8 @@ using Isometric.Data;
 using Isometric.Sound;
 using TMPro;
 using CustomVibrations;
+using Isometric.Environment;
+using Isometric.Cam;
 
 namespace Isometric.UI
 {
@@ -20,9 +22,12 @@ namespace Isometric.UI
         [SerializeField] PlayDoTweenSequence m_PauseClosingSequence;
         [Space, SerializeField] TextMeshProUGUI m_MapNameText;
         [SerializeField] TextMeshProUGUI m_LevelText;
-        [SerializeField] GameObject m_SoundOffObj;
+        [Space, SerializeField] GameObject m_SoundOffObj;
         [SerializeField] GameObject m_MusicOffObj;
         [SerializeField] GameObject m_VibrationOffObj;
+        [SerializeField] SlideButtonUI m_SoundSideButton;
+        [SerializeField] SlideButtonUI m_MusicSideButton;
+        [SerializeField] SlideButtonUI m_VibrationSideButton;
         [Space, SerializeField] GameObject m_PauseButtonObj;
         [SerializeField] PlayDoTweenSequence m_PauseButtonOpeningSequence; 
         [SerializeField] PlayDoTweenSequence m_PauseButtonClosingSequence;
@@ -30,10 +35,15 @@ namespace Isometric.UI
         private bool m_IsMusicOn;
         private bool m_IsVibrationOn;
 
-        [Header("---Warning---")]
-        [SerializeField] GameObject m_WarningPopup;
-        [SerializeField] PlayDoTweenSequence m_WarningOpeningSequence;
-        [SerializeField] PlayDoTweenSequence m_WarningClosingSequence;
+        [Header("---Quit Warning---")]
+        [SerializeField] GameObject m_QuitWarningPopup;
+        [SerializeField] PlayDoTweenSequence m_QuitWarningOpeningSequence;
+        [SerializeField] PlayDoTweenSequence m_QuitWarningClosingSequence;
+
+        [Header("---Restart Warning---")]
+        [SerializeField] GameObject m_RestartWarningPopup;
+        [SerializeField] PlayDoTweenSequence m_RestartWarningOpeningSequence;
+        [SerializeField] PlayDoTweenSequence m_RestartWarningClosingSequence;
 
         public override void Setup() {}
 
@@ -47,7 +57,38 @@ namespace Isometric.UI
             m_SoundOffObj.SetActive(!m_IsSoundOn);
             m_MusicOffObj.SetActive(!m_IsMusicOn);
             m_VibrationOffObj.SetActive(!m_IsVibrationOn);
+            SetupToggleButtons();
             m_Popup.SetActive(true);
+        }
+
+        private void SetupToggleButtons()
+        {
+            if(m_IsSoundOn)
+            {
+                m_SoundSideButton.SetOn(false);
+            }
+            else
+            {
+                m_SoundSideButton.SetOff(false);
+            }
+
+            if (m_IsMusicOn)
+            {
+                m_MusicSideButton.SetOn(false);
+            }
+            else
+            {
+                m_MusicSideButton.SetOff(false);
+            }
+
+            if (m_IsVibrationOn)
+            {
+                m_VibrationSideButton.SetOn(false);
+            }
+            else
+            {
+                m_VibrationSideButton.SetOff(false);
+            }
         }
 
         #region  Pause Popup
@@ -102,7 +143,13 @@ namespace Isometric.UI
 
         public void OnGoToMenuButton()
         {
-            OpenWarningPopup();
+            OpenQuitWarningPopup();
+        }
+
+        public void OnRestartLevel()
+        {
+            GameManager.IsLoadingGameDirecltyViaRestart = true;
+            OpenRestartWarningPopup();
         }
 
         public void OnUnPauseButton()
@@ -136,11 +183,12 @@ namespace Isometric.UI
         }
         #endregion
 
-        #region Warning Popup
+        #region Quit Warning Popup
         public void OnWarningQuitButton()
         {
             int levelNumber = DataManager.CurrentMapLevelIndex + 1;
-            FirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.GameLeft);
+            GameFirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.LevelLeft);
+            // FirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.GameLeft);
 
             if (HeartTimeCurrencyCounter.HasHeartTimeCurrency() == false)
             {
@@ -157,28 +205,82 @@ namespace Isometric.UI
             UIManager.RestartGame();
         }
 
-        public void OnCancleButton()
+        public void OnQuitCancledButton()
         {
-            CloseWarningPopup();
+            CloseQuitWarningPopup();
         }
 
-        public void OpenWarningPopup()
+        public void OpenQuitWarningPopup()
         {
             UIManager.CameraEnvironmentInteractionOff();
             UIManager.UIInteractionOff();
-            m_WarningPopup.SetActive(true);
-            m_WarningOpeningSequence.PlaySequence(() =>
+            m_QuitWarningPopup.SetActive(true);
+            m_QuitWarningOpeningSequence.PlaySequence(() =>
             {
                 UIManager.UIInteractionOn();
             });
         }
 
-        public void CloseWarningPopup()
+        public void CloseQuitWarningPopup()
         {
             UIManager.UIInteractionOff();
-            m_WarningClosingSequence.PlaySequence(() =>
+            m_QuitWarningClosingSequence.PlaySequence(() =>
             {
-                m_WarningPopup.SetActive(false);
+                m_QuitWarningPopup.SetActive(false);
+                UIManager.UIInteractionOn();
+            });
+        }
+        #endregion
+
+        #region Restart Warning Popup
+        public void OnWarningRestartButton()
+        {
+            int levelNumber = DataManager.CurrentMapLevelIndex + 1;
+            GameFirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.LevelRestart);
+            // FirebaseManager.LogEvent("Level_" + levelNumber + "_", FirebaseLogType.GameLeft);
+
+            if (HeartTimeCurrencyCounter.HasHeartTimeCurrency() == false)
+            {
+                if (DataManager.HeartCurrency > 0)
+                {
+                    HeartCurrencyUIController.CheckLastTimeSaved();
+                    DataManager.HeartCurrency--;
+                }
+            }
+
+            HeartCurrencyUIController.SetValueForShouldBeMinusOne(false);
+
+            DataManager.SaveData();
+            UIManager.RestartGame(() =>
+            {
+                EnvironmentItemsDisabler.DisableItemsForGameplay();
+                CameraController.SetupForGameplay(null);
+            });
+        }
+
+        public void OnRestartCancledButton()
+        {
+            GameManager.IsLoadingGameDirecltyViaRestart = false;
+            CloseRestartWarningPopup();
+        }
+
+        public void OpenRestartWarningPopup()
+        {
+            UIManager.CameraEnvironmentInteractionOff();
+            UIManager.UIInteractionOff();
+            m_RestartWarningPopup.SetActive(true);
+            m_RestartWarningOpeningSequence.PlaySequence(() =>
+            {
+                UIManager.UIInteractionOn();
+            });
+        }
+
+        public void CloseRestartWarningPopup()
+        {
+            UIManager.UIInteractionOff();
+            m_RestartWarningClosingSequence.PlaySequence(() =>
+            {
+                m_RestartWarningPopup.SetActive(false);
                 UIManager.UIInteractionOn();
             });
         }
