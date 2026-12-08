@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using Isometric.PathSystem;
+using Isometric.Sound;
 
 namespace Isometric.Player
 {
@@ -47,6 +48,8 @@ namespace Isometric.Player
         {
             m_CurrentWalkingDirection = PathDirection.None;
             m_Animator.Play(GetStateName(PlayerAnimatorState.WhatCanIDo));
+            SoundManager.PlaySound(SoundType.TaskFailure);
+            SoundManager.PlaySound(SoundType.TaskFailurePlayerReaction);
         }
 
         public void PlayNoTaskReaction()

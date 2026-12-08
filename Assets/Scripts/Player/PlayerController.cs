@@ -275,7 +275,8 @@ namespace Isometric.Player
                 StopCoroutine(WaitForNoTaskReactionCoroutine);
                 WaitForNoTaskReactionCoroutine = null;
             }
-            // SoundManager.PlaySound(SoundType.CrowdCheering);
+
+            SoundManager.PlaySound(SoundType.GirlYay);
             m_AnimatorController.PlayHappyWon();
             VibrationManager.Play(HapticType.LevelWonReaction);
         }
@@ -293,6 +294,9 @@ namespace Isometric.Player
                 StopCoroutine(WaitForNoTaskReactionCoroutine);
                 WaitForNoTaskReactionCoroutine = null;
             }
+
+            SoundManager.PlaySound(SoundType.BeforeGameLost);
+            SoundManager.PlaySound(SoundType.GirlOhNo);
             m_AnimatorController.PlaySadLost();
             VibrationManager.Play(HapticType.LevelLostReaction);
         }
@@ -340,7 +344,7 @@ namespace Isometric.Player
         {
             if (m_TrayController.HasItem(dataConsumable.Key))
             {
-                SoundManager.PlaySound(SoundType.TaskInteractions);
+                SoundManager.PlaySound(SoundType.ItemDropFromTray);
                 VibrationManager.Play(HapticType.DropItem);
                 return m_TrayController.RemoveItem(dataConsumable.Key);
             }
@@ -354,7 +358,7 @@ namespace Isometric.Player
         {
             if (m_TrayController.HasCapacity())
             {
-                SoundManager.PlaySound(SoundType.TaskInteractions);
+                SoundManager.PlaySound(SoundType.ItemPickForTray);
                 VibrationManager.Play(HapticType.PickItem);
                 m_TrayController.AddItem(dataConsumable.Key, dataConsumable.ConsumableTrayPrefab, dataConsumable.IsThrowable, itemCost);
                 GlobalEventHolder.OnTrayItemPicked?.Invoke(dataConsumable);
@@ -369,7 +373,7 @@ namespace Isometric.Player
         {
             if (m_TrayController.HasCapacity())
             {
-                SoundManager.PlaySound(SoundType.TaskInteractions);
+                SoundManager.PlaySound(SoundType.ItemPickForTray);
                 m_TrayController.AddItem(dataConsumable.Key, dataConsumable.ConsumableTrayPrefab, dataConsumable.IsThrowable, firstOrder, itemCost);
                 return true;
             }
@@ -381,12 +385,12 @@ namespace Isometric.Player
 
         public void RemoveAllDataConsumables()
         {
-            SoundManager.PlaySound(SoundType.TaskInteractions);
+            // SoundManager.PlaySound(SoundType.TaskInteractions);
             m_TrayController.RemoveAllItem();
         }
         public void RemoveAllThrowableDataConsumables()
         {
-            SoundManager.PlaySound(SoundType.TaskInteractions);
+            // SoundManager.PlaySound(SoundType.TaskInteractions);
             m_TrayController.RemoveAllThrowableItem();
         }
         public void RemoveAllNonThrowableDataConsumables()
@@ -402,7 +406,7 @@ namespace Isometric.Player
 
         public void EngageInteractable(PathDirection direction)
         {
-            SoundManager.PlaySound(SoundType.TaskInteractions);
+            // SoundManager.PlaySound(SoundType.TaskInteractions);
             m_AnimatorController.PlayWorkAnimation(direction);
         }
 

@@ -26,6 +26,8 @@ namespace Isometric.Customer
         public UnityEvent OnAngryState;
         public UnityEvent OnFuriousState;
         public UnityEvent OnHappySurvedState;
+        public UnityEvent OnEntered;
+        public UnityEvent OnFirstOrderCounselingDone;
 
         [Header("---Apron---")]
         [SerializeField] CustomerApronController m_ApronController;
@@ -259,6 +261,11 @@ namespace Isometric.Customer
                 // m_PickUp.SetActive(true);
                 EnablePickupCollider(PickupColliderType.Standing);
                 m_SalonWaitCorotoine = StartCoroutine(SalonWaitCorotine());
+            }
+
+            if (!m_HasEntered)
+            {
+                OnEntered?.Invoke();    
             }
 
             m_HasEntered = true;
@@ -532,6 +539,7 @@ namespace Isometric.Customer
                             // m_PickUp.SetActive(true);
                             EnablePickupCollider(PickupColliderType.Standing);
                             m_SalonWaitCorotoine = StartCoroutine(SalonWaitCorotine());
+                            OnFirstOrderCounselingDone?.Invoke();
                         };
 
                         if(m_CustomerCounterOrderInfo != null && m_CustomerCounterOrderInfo.OrdersConsumable.Count > 0)

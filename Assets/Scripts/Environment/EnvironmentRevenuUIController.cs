@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using Arc;
 using Isometric.Customer;
+using UnityEngine.Events;
 
 namespace Isometric.Environment
 {
@@ -18,6 +19,10 @@ namespace Isometric.Environment
         [SerializeField] Sprite m_HappyFace;
         [SerializeField] Sprite m_AngryFace;
         [SerializeField] Sprite m_FuriousFace;
+
+        [Space]
+        [SerializeField] UnityEvent m_OnTipShown;
+        [SerializeField] UnityEvent m_OnRevenueShown;
 
 
         public void ShowTip(int tipValue, CustomerWaitState customerWaitState)
@@ -44,6 +49,8 @@ namespace Isometric.Environment
                 m_TipFace.gameObject.SetActive(false);
                 m_RevenueText.gameObject.SetActive(false);
             });
+
+            m_OnTipShown?.Invoke();
         }
 
         public void ShowReveneu(int reveneuValue)
@@ -55,6 +62,8 @@ namespace Isometric.Environment
             {
                 m_RevenueText.gameObject.SetActive(false);
             });
+
+            m_OnRevenueShown?.Invoke();
         }
     }
 

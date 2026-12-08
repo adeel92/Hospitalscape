@@ -6,7 +6,7 @@ namespace Isometric.Sound
 {
     public class SoundGamplayMute : MonoBehaviour
     {
-        [SerializeField] List<AudioSource> m_AudioSource;
+        [SerializeField] List<AudioSource> m_AudioSource = new();
 
         private void OnEnable()
         {

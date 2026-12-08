@@ -4,6 +4,7 @@ using UnityEngine;
 using NaughtyAttributes;
 using Isometric.Data;
 using Isometric.UI;
+using UnityEngine.Events;
 
 namespace Isometric.Customer
 {
@@ -21,6 +22,9 @@ namespace Isometric.Customer
         [SerializeField] float m_WeatherPatienceCoolDownMultipier;
         private bool m_WeatherEffectActivated;
         [SerializeField] ParticleSystem m_WeatherEffect;
+
+        [SerializeField] UnityEvent m_OnWeatherEffectActivation;
+        [SerializeField] UnityEvent m_OnWeatherEffectDeactivation;
 
         private void Awake()
         {
@@ -142,6 +146,8 @@ namespace Isometric.Customer
             s_Instnace.m_WeatherEffect.Play();
             if (UIManager.GetPopup<GameplayUIManager>() != null) UIManager.GetPopup<GameplayUIManager>().SetActiveWeatherSymbol(true);
             else Debug.LogWarning(nameof(GameplayUIManager) + " is null");
+
+            s_Instnace.m_OnWeatherEffectActivation?.Invoke();
         }
 
         public static void DeactivateSunRays()
@@ -157,6 +163,8 @@ namespace Isometric.Customer
             s_Instnace.m_WeatherEffect.Stop();
             if (UIManager.GetPopup<GameplayUIManager>() != null) UIManager.GetPopup<GameplayUIManager>().SetActiveWeatherSymbol(false);
             else Debug.LogWarning(nameof(GameplayUIManager) + " is null");
+
+            s_Instnace.m_OnWeatherEffectDeactivation?.Invoke();
         }
 
         public static bool IsSunRaysActivated()

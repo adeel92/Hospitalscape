@@ -38,42 +38,80 @@
 26. **booster enable** = Frozen + bonus-points + magic-spell    DONE
 
 8. ~~map scroll clamping~~
-27. **final seconds clock ticking** = Timer1
-28. **stop task** = drag-cancel
-61. **tip enable** = collect-points
-29. **patient laying on bed** = body-fall
-40. **patient being picked from bed** = inventory-open-close
-30. **item pick** = Pop
-31. **item drop on machine** = place
-32. **item drop on bed** = place
-57. **order bubble enable** = Tap / Popping1 / button-enable
-33. **treatment complete** = Collect Coins 1
-34. **bed cleaning** = cleaning + Sparkle 2
-35. **patient sad** = current
-36. **patient angry** = current
-37. **sunrays heat** = firewood-burning
-38. **ac on** = air-conditioning
-39. **trash throw** = crumple
-40. **mri** = mri-scanner + water-bubbling
-41. **xray** = sci-fi-scanner
-42. **ecg** = ecg-micro-beep + heart-monitoring-beep
-43. **side machines** = spinning-machine
-65. **research machine** = machine-loop
-57. **specialized inj production** = injection-machine
-58. **specialized inj production complete** = beep2
-44. **report gen** = typewriter-machine
-45. **dispenser filling** = filling-glass2
-46. **doctor entrance** = beep-beep
-66. **door opening n closing** = door-opening + door-closing
-62. **gameplay star collect** = success-bell
-55. **before game won** = girl-yay
-47. **game won** = Game Won 1
-48. **game won confetti** = Confetti Blast
-49. **game won final reward update** = achievement-popup + money-counting
-64. **key reward crate full** = achievement-popup 2
-50. **game lost** = Game Lost 3
-51. **task failure** = error-attention (1)
-52. **before game lost enable** = timpani-boing (2)
-53. **level chance enable** = marimba-gameover
-54. **after level chance avail** = success-triad
+27. **final seconds clock ticking** = Timer1    DONE
+35. **patient sad** = current       DONE
+36. **patient angry** = current     DONE
+68. **patient treatment complete** = current    DONE
+71. **nurse task failure** = uh-oh  DONE
+70. **patient arrive** = tap-notification       DONE
+72. **nurse task assigned** = button-enable     DONE
+
+69. nurse order deliver = 
+
+28. **stop task** = drag-cancel         DONE
+61. **tip enable** = collect-points     DONE
+29. **patient laying on bed** = body-fall   DONE
+40. **patient being picked from bed** = inventory-open-close    DONE
+30. **item pick** = Pop     DONE
+31. **item drop on machine** = place    DONE
+32. **item drop on bed** = place        DONE
+57. **order bubble enable** = Tap / Popping1 / button-enable    DONE
+33. **treatment complete** = Collect Coins 1    DONE
+34. **bed cleaning** = cleaning + Sparkle 2     DONE
+37. **sunrays heat** = firewood-burning     DONE
+38. **ac on** = air-conditioning    DONE
+39. **trash throw** = crumple       DONE
+
+40. **mri** = mri-scanner + water-bubbling  DONE
+41. **xray** = sci-fi-scanner   DONE
+42. **ecg** = ecg-micro-beep + heart-monitoring-beep        DONE
+43. **side machines** = spinning-machine    DONE
+65. **research machine** = machine-loop     DONE
+67. **machine to output tray order drop** = Popping1        DONE
+57. **specialized inj production** = injection-machine      DONE
+58. **specialized inj production complete** = beep2         DONE
+44. **report gen** = typewriter-machine     DONE
+45. **dispenser filling** = filling-glass2  DONE
+
+46. **doctor entrance** = beep-beep     DONE
+66. **door opening n closing** = door-opening + door-closing    DONE
+
+62. **gameplay star collect** = success-bell    DONE
+55. **before game won** = girl-yay  DONE
+
+47. **game won** = Game Won 1   DONE
+48. **game won confetti** = Confetti Blast  DONE
+49. **game won final reward update** = achievement-popup 2 + money-counting 2   DONE
+50. **game lost** = Game Lost 3     DONE
+52. **before game lost enable** = timpani-boing (2)     DONE
+53. **level chance enable** = marimba-gameover          DONE
+54. **after level chance avail** = success-triad        DONE
+64. **key reward crate full** = achievement-popup   DONE
+
+51. **task failure** = error-attention (1)  DONE
+
+73. **other tasks failure** = error-attention (1)
+74. **locked doctor calling button** = Hover1
+### ------------------------------------
+
+
+### ------------------------------------
+## SOUNDS FEEDBACK
+1. reduce cust arrival sound
+2. reduce tip sound
+3. increase clean sound
+4. increase xray sound
+5. increase doctor entrance beep
+6. increase door open/close
+7. increase side machine sound
+8. increase bed wrap and unmade sounds
+9. increase uh-oh sound
+10. increase specialized inj production and after production sounds
+11. increase mri sound
+12. increase research machine sound
+13. increase dispenser sound
+14. increase cancel task button sound
+15. remove cancel task button tap sound
+16. increase pick n drop sound
+17. **disable won sound after continue**
 ### ------------------------------------

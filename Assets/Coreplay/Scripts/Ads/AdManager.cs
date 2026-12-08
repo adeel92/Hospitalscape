@@ -11,6 +11,7 @@ public class AdManager : MonoBehaviour
     [SerializeField] bool initializeAutomatically = true;
     [SerializeField] float delayBetweenAppopen = 3;
     [SerializeField] bool openMaxDebugerOnIntialize = false;
+    [SerializeField] bool disableAds = false;
 
     [Header("---Max Manager----")]
     [SerializeField] MaxAdsManager maxAdsManager;
@@ -176,6 +177,8 @@ public class AdManager : MonoBehaviour
 
         if (AreAdsRemoved()) return;
 
+        if (instance.disableAds) return;
+
         if (instance.fullScreenAdLock) return;
 
         if (instance.maxAdsManager.IsInterstitialReady())
@@ -291,6 +294,8 @@ public class AdManager : MonoBehaviour
 
         if (AreAdsRemoved()) return;
 
+        if (instance.disableAds) return;
+       
         if (instance.fullScreenAdLock) return;
 
 
@@ -356,6 +361,8 @@ public class AdManager : MonoBehaviour
 
         if (AreAdsRemoved()) return;
 
+        if (instance.disableAds) return;
+       
         Debug.Log("----BANNER AD");
         if (instance.admobManager.CanShowBannerAd())
         {
@@ -401,6 +408,8 @@ public class AdManager : MonoBehaviour
         if (AreAdsRemoved())
             return;
 
+        if (instance.disableAds) return;
+       
         Debug.Log("----RECT BANNER AD");
         HideAllBanners();
         instance.wasShowingBanner = false;

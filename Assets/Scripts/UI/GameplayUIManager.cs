@@ -64,6 +64,9 @@ namespace Isometric.UI
             public Color TimeConstraintFillBarCriticalColor;
             public float ColorChangeDuration = 0.25f;
             [Space]
+            public AudioSource TimeConstraintHolderAudioSource;
+            public AudioClip TimeConstraintCriticalValueAudioClip;
+            [Space]
             public GameObject CustomerConstraintHolder;
             public Animator CustomerConstraintHolderAnimator;
             public string CustomerConstraintHolderActiveState, CustomerConstraintHolderInactiveState;
@@ -363,6 +366,7 @@ namespace Isometric.UI
             {
                 m_GameplayGoalInfo.StarTargetMarkOn.SetActive(true);
                 m_GameplayGoalInfo.StarAnimator.SetTrigger(m_GameplayGoalInfo.StarEnableState);
+                SoundManager.PlaySound(SoundType.GameplayStarAchieved);
             }
 
             if (KeyRewardManager.IsUsingKeyReward())
@@ -397,11 +401,26 @@ namespace Isometric.UI
         private void OnTimeConstraintValueUpdate(float timeConstraintCurrentValue, int timeConstraintValue)
         {
             float fillAmount = timeConstraintCurrentValue / (float) timeConstraintValue;
-            /* if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue)
+            if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue)
             {
-                m_GameplayGoalInfo.TimeConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarCriticalColor, m_GameplayGoalInfo.ColorChangeDuration);
+                // m_GameplayGoalInfo.ConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarCriticalColor, m_GameplayGoalInfo.ColorChangeDuration);
+                if(m_GameplayGoalInfo.TimeConstraintHolderAudioSource != null)
+                {
+                    AudioSource audioSource = m_GameplayGoalInfo.TimeConstraintHolderAudioSource;
+                    if (!audioSource.isPlaying)
+                    {
+                        audioSource.clip = m_GameplayGoalInfo.TimeConstraintCriticalValueAudioClip;
+                        audioSource.Play();
+                    }
+                    else if(audioSource.clip != m_GameplayGoalInfo.TimeConstraintCriticalValueAudioClip)
+                    {
+                        audioSource.Stop();
+                        audioSource.clip = m_GameplayGoalInfo.TimeConstraintCriticalValueAudioClip;
+                        audioSource.Play();
+                    }
+                }
             }
-            else if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarAlarmingValue)
+            /* else if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarAlarmingValue)
             {
                 m_GameplayGoalInfo.TimeConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarAlarmingColor, m_GameplayGoalInfo.ColorChangeDuration);
             } */

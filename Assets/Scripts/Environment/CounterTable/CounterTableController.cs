@@ -11,6 +11,7 @@ using Isometric.UI;
 using Isometric.Customer;
 using Isometric.PathSystem;
 using CustomVibrations;
+using Isometric.Sound;
 
 namespace Isometric.Environment
 {
@@ -342,6 +343,8 @@ namespace Isometric.Environment
 
                     m_IsCustomerWaitingToBeServed = true;
                     m_OnCustomerExtraOrdersAsked?.Invoke();
+                    
+                    SoundManager.PlaySound(SoundType.MainServiceNextOrderDisplay);
                 }
                 else
                 {

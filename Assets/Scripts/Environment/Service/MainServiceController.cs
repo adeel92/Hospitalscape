@@ -12,6 +12,7 @@ using Isometric.Data;
 using Isometric.Worker;
 using Isometric.Customer;
 using CustomVibrations;
+using Isometric.Sound;
 
 namespace Isometric.Environment
 {
@@ -266,6 +267,7 @@ namespace Isometric.Environment
             else
             {
                 GlobalEventHolder.OnHintByConsumable?.Invoke(dataConsumable);
+                SoundManager.PlaySound(SoundType.TaskFailure);
                 VibrationManager.Play(HapticType.TaskFailConsumableHint);
             }
         }
@@ -374,6 +376,8 @@ namespace Isometric.Environment
 
                     OnCustomerNextOrderShown?.Invoke();
                     OnCustomerNewOrderBunchAsked?.Invoke(currentCustomer, currentCustomer.GetSalonFirstOrder(), m_CurrentOrderItems);
+
+                    SoundManager.PlaySound(SoundType.MainServiceNextOrderDisplay);
                 }
                 else
                 {

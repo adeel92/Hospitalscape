@@ -858,6 +858,7 @@ namespace Isometric.UI
                 UIInteractionOff();
                 levelChanceUIManager.CloseChancePopup(() =>
                 {
+                    SoundManager.PlaySound(SoundType.LevelChanceAvail);
                     UnPauseGame();
                     UIInteractionOn();
                 });

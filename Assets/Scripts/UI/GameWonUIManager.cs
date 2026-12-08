@@ -351,6 +351,7 @@ namespace Isometric.UI
                 UIManager.UIInteractionOn();
                 m_TapToCollectText.SetActive(true);
                 m_KeyRewardCollectionButton.SetActive(true);
+                SoundManager.PlaySound(SoundType.KeyBoxFull);
             }
             else
             {

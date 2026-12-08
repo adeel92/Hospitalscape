@@ -11,6 +11,11 @@ public class BlanketAnimationHandler : MonoBehaviour
     [SerializeField] SpriteRenderer m_BlanketRenderer;
     [SerializeField] float m_FadeDuration = 0.15f;
 
+    [Header("---Audio---")]
+    [SerializeField] AudioSource m_BlanketAudioSource;
+    [SerializeField] AudioClip m_BlanketWrapAudioClip;
+    [SerializeField] AudioClip m_BlanketUnmadeAudioClip;
+
 
     public void FadeIn()
     {
@@ -48,6 +53,10 @@ public class BlanketAnimationHandler : MonoBehaviour
                 FadeIn();
             ResetAllTriggers();
             m_Animator.SetTrigger(parameterName);
+
+            m_BlanketAudioSource.Stop();
+            m_BlanketAudioSource.clip = m_BlanketWrapAudioClip;
+            m_BlanketAudioSource.Play();
         }
         else
         {
@@ -69,6 +78,10 @@ public class BlanketAnimationHandler : MonoBehaviour
             onStartCallback?.Invoke();
             ResetAllTriggers();
             m_Animator.SetTrigger(parameterName);
+
+            m_BlanketAudioSource.Stop();
+            m_BlanketAudioSource.clip = m_BlanketUnmadeAudioClip;
+            m_BlanketAudioSource.Play();
         }
         else
         {

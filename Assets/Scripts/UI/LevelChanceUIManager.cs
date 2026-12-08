@@ -159,6 +159,7 @@ namespace Isometric.UI
         {
             m_Popup.SetActive(true);
             SoundManager.PlaySound(SoundType.PopupWhoosh);
+            SoundManager.PlaySound(SoundType.LevelChancePopup);
             m_LevelLostReason = levelLostReason;
 
             if (levelLostReason == LevelLostReason.NoMoreTime)

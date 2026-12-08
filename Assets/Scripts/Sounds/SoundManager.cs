@@ -414,6 +414,18 @@ namespace Isometric.Sound
         AutoEnablingPopup,
         GameUnlockablePopup,
         StarItemEnable,
+        ItemPickForTray,
+        ItemDropFromTray,
+        MainServiceNextOrderDisplay,
+        GameplayStarAchieved,
+        GirlYay,
+        KeyBoxFull,
+        LevelChancePopup,
+        LevelChanceAvail,
+        BeforeGameLost,
+        GirlOhNo,
+        TaskFailure,
+        TaskFailurePlayerReaction,
 
     }
 

@@ -57,6 +57,7 @@ namespace Isometric.Environment
         [SerializeField] float m_DurationProperty;
         [SerializeField] int m_CostProperty;
         [SerializeField] UnityEvent OnCustomerEnteres;
+        [SerializeField] UnityEvent OnCustomerServiceComplete;
         [SerializeField] UnityEvent OnCustomerLeaves;
         [SerializeField] List<CustomerAnimationInfo> m_CustomerAnimationInfos;
 
@@ -213,6 +214,8 @@ namespace Isometric.Environment
             {
                 m_CurrentCustomer.PlayAnimationState(m_CustomerServiceEndState);
             }
+            OnCustomerServiceComplete?.Invoke();
+
             yield return new WaitForSeconds(m_BeforeCustomerLeaveDelay);
             OnCustomerLeaves?.Invoke();
             //m_CurrentCustomer.PerformanceDone(m_CostProperty);
