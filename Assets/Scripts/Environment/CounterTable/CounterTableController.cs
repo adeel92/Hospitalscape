@@ -373,6 +373,19 @@ namespace Isometric.Environment
             m_DectectionUpdate = StartCoroutine(DectectionUpdate());
         }
 
+        public bool HasCustomer()
+        {
+            return m_CurrentSalonCustomer != null;
+        }
+        public bool HasCustomerFirstOrderDetectionComplete()
+        {
+            return m_CurrentSalonCustomer != null && !m_CurrentSalonCustomer.IsCustomerFirstOrderUndecided();
+        }
+        public bool IsCustomerWaitingToBeServed()
+        {
+            return m_IsCustomerWaitingToBeServed;
+        }
+
         public PathNode GetStandingPathNode()
         {
             return m_StandingNode;

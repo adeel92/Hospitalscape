@@ -20,6 +20,13 @@ namespace Isometric.Tutorial
         [SerializeField] float m_BaseHintDelay;
         [SerializeField] List<SpecificHintCallInfo> m_CallInfo;
 
+        [Header("---Counter Table Drag---")]
+        [SerializeField] float m_CounterTableDragGestureDuration;
+        [SerializeField] Transform m_CounterTableDragGesture;
+        [SerializeField] TrailRenderer m_CounterTableDragGestureTrail;
+        [SerializeField] Transform m_CounterTableDragGestureStartPosition;
+        [SerializeField] Vector3 m_CounterTableDragGestureEndPositionOffset;
+        Sequence m_DragCounterTableSequence = null;
 
         [Header("---Salon Chair Drag---")]
         [SerializeField] float m_MainServiceDragGestureDuration;
@@ -40,6 +47,7 @@ namespace Isometric.Tutorial
         [Header("---Tap---")]
         [SerializeField] GameObject m_GestureTap;
         [SerializeField] Vector3 m_MainServiceGestureTapOffset;
+        [SerializeField] Vector3 m_CounterTableGestureTapOffset;
         // [SerializeField] Vector3 m_CafeChairGestureTapOffset;
 
 
@@ -50,6 +58,7 @@ namespace Isometric.Tutorial
 
         [SerializeField, ReadOnly] List<SpecificHintTarget> m_SpecificHintTargets;
         [SerializeField, ReadOnly] PlayerController m_PlayerController;
+        [SerializeField, ReadOnly] CounterTableController m_CounterTableController;
         [SerializeField, ReadOnly] List<MainServiceController> m_MainServiceControllers;
         // [SerializeField, ReadOnly] List<CafeChairController> m_CafeChairControllers;
         [SerializeField, ReadOnly] List<Tuple<DataConsumable, Vector3>> m_CurrentSalonCustomerOrders;
@@ -124,6 +133,7 @@ namespace Isometric.Tutorial
             s_Instance.StopSalonCustomersPickedChecker();
 
             //Gestures
+            s_Instance.StopCounterTableDragGesture();
             s_Instance.StopMainServiceDragGesture();
             s_Instance.StopGestureTap();
             s_Instance.StopStationDragGesture();
@@ -147,6 +157,7 @@ namespace Isometric.Tutorial
             s_Instance.StopSalonCustomersPickedChecker();
 
             //Gestures
+            s_Instance.StopCounterTableDragGesture();
             s_Instance.StopMainServiceDragGesture();
             s_Instance.StopGestureTap();
             s_Instance.StopStationDragGesture();
@@ -206,8 +217,11 @@ namespace Isometric.Tutorial
             StopSalonCustomersPickedChecker();
             m_CheckSalonCustomers = StartCoroutine(CheckSalonCustomersPicked());
 
-            if (CheckIfAnyCustomerCanSitOnMainService()) {}
+            if (CheckIfAnyCustomerHasUndecidedFirstOrder()) {}
+            else if (CheckIfAnyCounterCustomerCanSitOnMainService()) {}
+            else if (CheckIfAnyCustomerCanSitOnMainService()) {}
             else if (CheckIfAllCustomersHaveCalledWorker()) {}
+            // else if(CheckPlayerTrayAndServeCounterTableCustomer()) {}
             else if(CheckPlayerTrayAndServeCustomer()) {}
             else if(CheckStationWithSalonOrders()) { }
             // else if(CheckStationWithCafeOrders()) { }
@@ -278,9 +292,107 @@ namespace Isometric.Tutorial
             m_MainServiceDragGesture.gameObject.SetActive(false);
         }
 
+        private void StopCounterTableDragGesture()
+        {
+            m_DragCounterTableSequence.Kill();
+            m_DragCounterTableSequence = null;
+            m_CounterTableDragGesture.gameObject.SetActive(false);
+        }
+
+        private bool CheckIfAnyCustomerHasUndecidedFirstOrder()
+        {
+            bool hasCustomerInQueue = CustomerManager.HasACustomerInQueueForUndecidedOrder();
+            if (hasCustomerInQueue && m_CounterTableController != null && !m_CounterTableController.HasCustomer())
+            {
+                StopCounterTableDragGesture();
+                Vector3 startPosition = m_CounterTableDragGestureStartPosition.position;
+                Vector3 endPosition = m_CounterTableController.transform.position + m_CounterTableDragGestureEndPositionOffset;
+
+                m_CounterTableDragGesture.position = startPosition;
+
+                m_CounterTableDragGestureTrail.gameObject.SetActive(true);
+
+                m_DragCounterTableSequence = DOTween.Sequence();
+
+                m_DragCounterTableSequence.Append(
+                    m_CounterTableDragGesture.DOMove(endPosition, m_CounterTableDragGestureDuration).OnComplete(() => 
+                    {
+                        m_CounterTableDragGestureTrail.gameObject.SetActive(false);
+                    })
+                );
+
+                m_DragCounterTableSequence.Append(
+                    m_CounterTableDragGesture.DOMove(startPosition, m_CounterTableDragGestureDuration * 0.3f).OnComplete(() =>
+                    {
+                        m_CounterTableDragGestureTrail.Clear();
+                        m_CounterTableDragGestureTrail.gameObject.SetActive(true);
+                    })
+                );
+
+                m_DragCounterTableSequence.SetLoops(-1, LoopType.Restart);
+
+                m_CounterTableDragGesture.gameObject.SetActive(true);
+
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        private bool CheckIfAnyCounterCustomerCanSitOnMainService()
+        {
+            if(m_CounterTableController == null)
+            {
+                return false;
+            }
+            
+            bool hasCustomer = m_CounterTableController.HasCustomer();
+            bool hasCustomerFirstOrderDecided = m_CounterTableController.HasCustomerFirstOrderDetectionComplete();
+            MainServiceController targetMainService = m_MainServiceControllers.Find((x) => x.CanSitOnTheSalonChair());
+            if (hasCustomer && hasCustomerFirstOrderDecided && targetMainService != null)
+            {
+                StopCounterTableDragGesture();
+                Vector3 startPosition = m_CounterTableController.transform.position + m_CounterTableDragGestureEndPositionOffset;
+                Vector3 endPosition = targetMainService.transform.position + m_MainServiceDragGestureEndPositionOffset;
+
+                m_CounterTableDragGesture.position = startPosition;
+
+                m_CounterTableDragGestureTrail.gameObject.SetActive(true);
+
+                m_DragCounterTableSequence = DOTween.Sequence();
+
+                m_DragCounterTableSequence.Append(
+                    m_CounterTableDragGesture.DOMove(endPosition, m_CounterTableDragGestureDuration).OnComplete(() => 
+                    {
+                        m_CounterTableDragGestureTrail.gameObject.SetActive(false);
+                    })
+                );
+
+                m_DragCounterTableSequence.Append(
+                    m_CounterTableDragGesture.DOMove(startPosition, m_CounterTableDragGestureDuration * 0.3f).OnComplete(() =>
+                    {
+                        m_CounterTableDragGestureTrail.Clear();
+                        m_CounterTableDragGestureTrail.gameObject.SetActive(true);
+                    })
+                );
+
+                m_DragCounterTableSequence.SetLoops(-1, LoopType.Restart);
+
+                m_CounterTableDragGesture.gameObject.SetActive(true);
+
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
         private bool CheckIfAnyCustomerCanSitOnMainService()
         {
-            bool hasCustomerInQueue = CustomerManager.HasACusomterInQueue();
+            bool hasCustomerInQueue = CustomerManager.HasACustomerInQueueForMainService();
             MainServiceController targetMainService = m_MainServiceControllers.Find((x) => x.CanSitOnTheSalonChair());
             if (hasCustomerInQueue && targetMainService != null)
             {
@@ -380,8 +492,95 @@ namespace Isometric.Tutorial
         #endregion
 
         #region Check Player Tray and Serve
+        /* private bool CheckPlayerTrayAndServeCounterTableCustomer()
+        {
+            if(m_CounterTableController != null)
+            {
+                if (m_CounterTableController.IsCustomerWaitingToBeServed())
+                {
+                    List<Tuple<DataConsumable, Vector3>> orders = m_CounterTableController.GetCurrentPlayerOrders();
+                    if (orders != null)
+                    {
+                        List<bool> hasOrders = new List<bool>();
+                        foreach (Tuple<DataConsumable, Vector3> order in orders)
+                        {
+                            if (m_PlayerController.HasItemOnTray(order.Item1))
+                            {
+                                hasOrders.Add(true);
+                            }
+                        }
+
+                        if (m_PlayerController.HasTrayCapacity() && hasOrders.Count < orders.Count)
+                        {
+                            m_CurrentSalonCustomerOrders = GetSortedOutOrders(orders);
+                            return false;
+                        }
+
+                        if (hasOrders.Count > 0)
+                        {
+                            StopGestureTap();
+
+                            Vector3 counterTableTapPosition = m_CounterTableController.transform.position + m_CounterTableGestureTapOffset;
+                            m_GestureTap.transform.position = counterTableTapPosition;
+                            m_GestureTap.SetActive(true);
+
+                            return true;
+                        }
+                        else if (m_PlayerController.HasTrayCapacity())
+                        {
+                            m_CurrentSalonCustomerOrders = GetSortedOutOrders(orders);
+                            return false;
+                        }
+                    }
+                }
+            }
+
+            return false;
+        } */
+
         private bool CheckPlayerTrayAndServeCustomer()
         {
+            if(m_CounterTableController != null)
+            {
+                if (m_CounterTableController.IsCustomerWaitingToBeServed())
+                {
+                    List<Tuple<DataConsumable, Vector3>> orders = m_CounterTableController.GetCurrentPlayerOrders();
+                    if (orders != null)
+                    {
+                        List<bool> hasOrders = new List<bool>();
+                        foreach (Tuple<DataConsumable, Vector3> order in orders)
+                        {
+                            if (m_PlayerController.HasItemOnTray(order.Item1))
+                            {
+                                hasOrders.Add(true);
+                            }
+                        }
+
+                        if (m_PlayerController.HasTrayCapacity() && hasOrders.Count < orders.Count)
+                        {
+                            m_CurrentSalonCustomerOrders = GetSortedOutOrders(orders);
+                            return false;
+                        }
+
+                        if (hasOrders.Count > 0)
+                        {
+                            StopGestureTap();
+
+                            Vector3 counterTableTapPosition = m_CounterTableController.transform.position + m_CounterTableGestureTapOffset;
+                            m_GestureTap.transform.position = counterTableTapPosition;
+                            m_GestureTap.SetActive(true);
+
+                            return true;
+                        }
+                        else if (m_PlayerController.HasTrayCapacity())
+                        {
+                            m_CurrentSalonCustomerOrders = GetSortedOutOrders(orders);
+                            return false;
+                        }
+                    }
+                }
+            }
+
             foreach (var mainService in m_MainServiceControllers)
             {
                 if (mainService.HasWorkerServing())
@@ -773,6 +972,17 @@ namespace Isometric.Tutorial
                 else
                 {
                     Debug.LogWarning(nameof(SpecificHintTarget) + " does not have " + nameof(PlayerController));
+                }
+            }
+            else if (specificHintTarget.GetHintTargetType() == SpecficHintTargetType.ReceptionCounter)
+            {
+                if (specificHintTarget.TryGetComponent(out CounterTableController counterTable))
+                {
+                    s_Instance.m_CounterTableController = counterTable;
+                }
+                else
+                {
+                    Debug.LogWarning(nameof(SpecificHintTarget) + " does not have " + nameof(CounterTableController));
                 }
             }
             else if (specificHintTarget.GetHintTargetType() == SpecficHintTargetType.MainService)

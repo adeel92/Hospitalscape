@@ -92,6 +92,7 @@ namespace Isometric.Environment
         [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent OnOrderPickUpFromQueuedInputs;
         [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent OnOrderPickUpFromMachine;
         [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent OnOrderFromWorkerToOutputTray;
+        [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent OnHasTakenOutputOrder;
         [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent OnInstantOrderComplete;
         // [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] List<StationOutInfo> m_StationOutInfo;
 
@@ -513,6 +514,10 @@ namespace Isometric.Environment
 
                 if (hasProvidedInputOrder || hasTakenOutputOrder)
                 {
+                    if (hasTakenOutputOrder)
+                    {
+                        OnHasTakenOutputOrder?.Invoke();
+                    }
                     m_TaskTrigger.SendTaskResult(TaskResult.Success);
                 }
                 else

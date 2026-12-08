@@ -647,7 +647,7 @@ namespace Isometric.Customer
             }
         }
 
-        public static bool HasACusomterInQueue()
+        public static bool HasACustomerInQueueForMainService()
         {
             if (s_Instance == null)
             {
@@ -669,6 +669,37 @@ namespace Isometric.Customer
 
                 CustomerSalonController customer = (CustomerSalonController)s_Instance.m_SofaQueue.CurrentCustomer;
                 if (customer != null && customer.IsWaitingToBePickedUp())
+                {
+                    return true;
+                }
+            }
+               
+            
+            return false;
+        }
+
+        public static bool HasACustomerInQueueForUndecidedOrder()
+        {
+            if (s_Instance == null)
+            {
+                PrintNullInstanceError();
+                return false;
+            }
+
+            QueueInfo nonEmptyQueu = s_Instance.m_CustomerQueue.Find((x) => x.CurrentCustomer != null);
+            if (nonEmptyQueu != null)
+            {
+                CustomerSalonController customer = (CustomerSalonController)nonEmptyQueu.CurrentCustomer;
+                if (customer != null && customer.IsWaitingToBePickedUp() && customer.IsCustomerFirstOrderUndecided())
+                {
+                    return true;
+                }
+            }
+            else if (CustomerPatienceManager.HasSofaPatience())
+            {
+
+                CustomerSalonController customer = (CustomerSalonController)s_Instance.m_SofaQueue.CurrentCustomer;
+                if (customer != null && customer.IsWaitingToBePickedUp() && customer.IsCustomerFirstOrderUndecided())
                 {
                     return true;
                 }

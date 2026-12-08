@@ -153,6 +153,7 @@ namespace Isometric
             PlayerManager.SetupForGameplay();
             WorkerManager.SetupForGameplay();
             CameraController.SetEnvironemntInteractiblity(true);
+            SpecificHintManager.Setup();
             
 
             // SoundManager.StopFadeOut(SoundType.MenuMusic1, 0.3f, false);

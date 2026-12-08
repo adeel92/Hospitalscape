@@ -167,6 +167,6 @@ namespace Isometric.Tutorial
 
     public enum SpecficHintTargetType
     {
-        Player, MainService, Station, StationDragged
+        Player, MainService, Station, StationDragged, ReceptionCounter
     }
 }

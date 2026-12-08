@@ -113,5 +113,5 @@
 14. increase cancel task button sound
 15. remove cancel task button tap sound
 16. increase pick n drop sound
-17. **disable won sound after continue**
+17. disable won sound after continue
 ### ------------------------------------

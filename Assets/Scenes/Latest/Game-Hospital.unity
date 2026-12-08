@@ -20821,6 +20821,62 @@ MonoBehaviour:
   - MatchValue: 1
     SpriteFillControllers:
     - {fileID: 288299701}
+--- !u!1 &64872078
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 64872079}
+  - component: {fileID: 64872080}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Green)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &64872079
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64872078}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 653612400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &64872080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64872078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: 0.4, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 2e8e22d7b54380646b96bb34773f90ac, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &65110767
 GameObject:
   m_ObjectHideFlags: 0
@@ -34732,6 +34788,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 111352674}
   m_CullTransparentMesh: 1
+--- !u!1 &111460412
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 111460413}
+  - component: {fileID: 111460414}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Blue)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &111460413
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111460412}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 653612400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &111460414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111460412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: 0.4, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 260c30f6c8350ab4d8676983e76d5c83, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &111765753
 GameObject:
   m_ObjectHideFlags: 0
@@ -46904,6 +47016,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &178355413 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5238717227524465360, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+  m_PrefabInstance: {fileID: 1201662977851770243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &178531427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99565,6 +99688,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1065195601}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &359480503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107917,6 +108052,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1086408429}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &372299061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109349,6 +109496,7 @@ GameObject:
   - component: {fileID: 378186214}
   - component: {fileID: 378186218}
   - component: {fileID: 378186219}
+  - component: {fileID: 378186220}
   m_Layer: 0
   m_Name: AC --> (Station)
   m_TagString: Untagged
@@ -109631,6 +109779,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 378186220}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: -5.77, y: 0.15}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 0.9
@@ -109674,6 +109834,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 378186220}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &378186218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109708,6 +109880,30 @@ MonoBehaviour:
   - {fileID: 101523833}
   - {fileID: 101523832}
   - {fileID: 514052635}
+--- !u!114 &378186220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378186212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 0
+  m_OrderOutType: {fileID: 0}
+  m_OrderOutTypeAvailable: 0
 --- !u!1001 &379151516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127412,7 +127608,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cbe74a6e616ca04b99d32a456d25837, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_IsEnabled: 1
+  m_IsEnabled: 0
   m_TutorialTextCanvas: {fileID: 1606136454}
   m_TutorialTextDown: {fileID: 1332444548}
   m_TutorialTextUp: {fileID: 20203160}
@@ -147673,7 +147869,7 @@ GameObject:
   m_Component:
   - component: {fileID: 503531093}
   m_Layer: 0
-  m_Name: GestureStartPosition
+  m_Name: GestureMainServiceStartPosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -147688,7 +147884,7 @@ Transform:
   m_GameObject: {fileID: 503531092}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.15888238, w: 0.98729753}
-  m_LocalPosition: {x: 4.345, y: -3.325, z: 0}
+  m_LocalPosition: {x: -8.34, y: -2.86, z: 0}
   m_LocalScale: {x: 0.1084245, y: 0.1084245, z: 0.1084245}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -149752,6 +149948,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1476829288}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1476829288}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: ResetCheckers
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnCustomerServiceComplete:
     m_PersistentCalls:
       m_Calls:
@@ -149769,7 +149989,19 @@ MonoBehaviour:
         m_CallState: 2
   OnCustomerLeaves:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1476829288}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CustomerAnimationInfos: []
   m_CurrentCustomer: {fileID: 0}
   m_BeforeCustomerSettleDelay: 0
@@ -159207,7 +159439,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 0
+        m_CallState: 2
       - m_Target: {fileID: 561133158}
         m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
         m_MethodName: SetOrderOutTypeAvailable
@@ -159219,7 +159451,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 0
+        m_CallState: 2
   m_CameraFocusPosition: {x: 3.33, y: 2.84}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2.15
@@ -159263,12 +159495,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnHasUpgradedGameplay:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 916527281}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
+      - m_Target: {fileID: 561133158}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -159278,8 +159507,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+      - m_Target: {fileID: 561133158}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  OnHasUpgradedGameplay:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 916527281}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -159327,7 +159571,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 561133152}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
   m_Name: 
@@ -178047,6 +178291,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 630262336}
   m_CullTransparentMesh: 1
+--- !u!1 &631634623
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 631634624}
+  - component: {fileID: 631634625}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Red)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &631634624
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631634623}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1656453267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &631634625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631634623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: -0.76, y: 0.5, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 1
+  m_OrderInType: {fileID: 11400000, guid: 35f7886d0d246624c9db6421c0a63769, type: 2}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: dec14b101df6f7a4c8e687ded4418468, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1001 &632192241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -182189,6 +182489,11 @@ Transform:
   - {fileID: 1759905189}
   - {fileID: 708635553}
   - {fileID: 1054949628}
+  - {fileID: 1988857149}
+  - {fileID: 111460413}
+  - {fileID: 64872079}
+  - {fileID: 1687696301}
+  - {fileID: 1036628695}
   m_Father: {fileID: 740790547}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!210 &653612401
@@ -182439,6 +182744,126 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1988857150}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 111460414}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 64872080}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1687696302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1036628696}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1988857150}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 111460414}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 64872080}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1687696302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1036628696}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: 4.61, y: -1.14}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2.65
@@ -182482,12 +182907,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnHasUpgradedGameplay:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1054949629}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
+      - m_Target: {fileID: 1988857150}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -182497,8 +182919,119 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+      - m_Target: {fileID: 111460414}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 64872080}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1687696302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1036628696}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1988857150}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 111460414}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 64872080}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1687696302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1036628696}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  OnHasUpgradedGameplay:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1054949629}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -182572,10 +183105,130 @@ MonoBehaviour:
         m_CallState: 2
   OnEngegeSuccesful:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1988857150}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 111460414}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 64872080}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1687696302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1036628696}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnOrderOutSuccesful:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1988857150}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 111460414}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 64872080}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1687696302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1036628696}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_DelayBeforeDurationStart: 0
   m_DelayBeforeOrderOut: 0
   m_DelayBeforeInstantServiceComplete: 0.03
@@ -184163,6 +184816,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &660412728 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3463837566732577615, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+  m_PrefabInstance: {fileID: 1201662977851770243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &661208182
 GameObject:
   m_ObjectHideFlags: 0
@@ -186094,6 +186758,177 @@ MonoBehaviour:
   m_WalkSpeed: 3.5
   m_ServingDuration: 0
   m_OrderCost: 0
+--- !u!1001 &670836030
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1580551829}
+    m_Modifications:
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -411974727
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime0
+      value: 16384
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime1
+      value: 42598
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime2
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.a
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 0.9294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
+      value: 0.8313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.r
+      value: 0.41176474
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.b
+      value: 0.9811321
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.g
+      value: 0.9046382
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.r
+      value: 0.56924176
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.m_NumColorKeys
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5434817199903926373, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Name
+      value: GestureReceptionCounter (Drag to Table)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5434817199903926373, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.12000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.12000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.11999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.87437177
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.48525673
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 58.059
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7687762082932690961, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 101
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -411974727
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+--- !u!96 &670836031 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+  m_PrefabInstance: {fileID: 670836030}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &670836032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+  m_PrefabInstance: {fileID: 670836030}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &671349011
 GameObject:
   m_ObjectHideFlags: 0
@@ -195376,6 +196211,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1988857150}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &708635556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204342,6 +205189,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 561133158}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &729255095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212483,6 +213342,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &769117858 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4738639432616311502, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+  m_PrefabInstance: {fileID: 1201662977851770243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &769140834
 GameObject:
   m_ObjectHideFlags: 0
@@ -214609,6 +215479,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 773234840}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: 2.42, y: 4.21}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2.65
@@ -214656,6 +215538,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: Isometric.Environment.GameplayItemUnlockAnimationHandler,
           Assembly-CSharp
         m_MethodName: PlayUnlockAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 773234840}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -214852,6 +215746,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 773234840}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
     OnDurationComplete:
       m_PersistentCalls:
         m_Calls:
@@ -214872,6 +215778,18 @@ MonoBehaviour:
             Assembly-CSharp
           m_MethodName: StopFilling
           m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 773234840}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -214965,6 +215883,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 773234840}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
     OnDurationComplete:
       m_PersistentCalls:
         m_Calls:
@@ -214985,6 +215915,18 @@ MonoBehaviour:
             Assembly-CSharp
           m_MethodName: StopFilling
           m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 773234840}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -215130,6 +216072,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 773234840}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
     OnDurationComplete:
       m_PersistentCalls:
         m_Calls:
@@ -215150,6 +216104,18 @@ MonoBehaviour:
             Assembly-CSharp
           m_MethodName: StopFilling
           m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 773234840}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -215286,22 +216252,22 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 773234828}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_HintTargetType: 2
-  m_HasMenualInsertion: 0
+  m_HasMenualInsertion: 1
   m_HasTapOffset: 1
-  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_TapOffset: {x: -0.27, y: -0.46, z: 0}
   m_HasDragEndOffset: 0
   m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
   m_HasOrderInType: 0
   m_OrderInType: {fileID: 0}
   m_OrderInTypeAvailable: 0
-  m_HasOrderOutType: 0
-  m_OrderOutType: {fileID: 0}
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 001cc6cf4e74b5e4f89307f6e8d3edb7, type: 2}
   m_OrderOutTypeAvailable: 0
 --- !u!1 &773765456
 GameObject:
@@ -221017,6 +221983,7 @@ GameObject:
   - component: {fileID: 808107298}
   - component: {fileID: 808107300}
   - component: {fileID: 808107301}
+  - component: {fileID: 808107302}
   m_Layer: 0
   m_Name: MRIMachine --> (Station)
   m_TagString: Untagged
@@ -221177,6 +222144,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 808107302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 808107302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: -7.12, y: 1.88}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2.9
@@ -221212,6 +222203,30 @@ MonoBehaviour:
           Assembly-CSharp
         m_MethodName: PlayUnlockAnimation
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 808107302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 808107302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -221308,6 +222323,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AudioSources:
   - {fileID: 1050474468}
+--- !u!114 &808107302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808107295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 3
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 1
+  m_DrageEndPointOffset: {x: 1.41, y: -0.67, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 5ac03b66ff1c27c488cbe96e808229fe, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &808288640
 GameObject:
   m_ObjectHideFlags: 0
@@ -246516,6 +247555,62 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1 &889715794
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 889715795}
+  - component: {fileID: 889715796}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Blue)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &889715795
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889715794}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1656453267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &889715796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889715794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: -0.76, y: 0.5, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 1
+  m_OrderInType: {fileID: 11400000, guid: 1c1c2a71c486b56408d6d51523b12134, type: 2}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 6099938eeeb92a7439066de096e9ae75, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &889892509
 GameObject:
   m_ObjectHideFlags: 0
@@ -271981,7 +273076,6 @@ GameObject:
   m_Component:
   - component: {fileID: 986746276}
   - component: {fileID: 986746277}
-  - component: {fileID: 986746278}
   m_Layer: 0
   m_Name: CustomerHandler
   m_TagString: Untagged
@@ -272048,10 +273142,31 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 808107302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 808107302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: ResetCheckers
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnCustomerServiceComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  OnCustomerLeaves:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1050474468}
@@ -272066,36 +273181,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCustomerLeaves:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 808107302}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CustomerAnimationInfos: []
   m_CurrentCustomer: {fileID: 0}
   m_BeforeCustomerSettleDelay: 0
   m_BeforeServiceStartDelay: 0
   m_BeforeCustomerLeaveDelay: 0
   m_BeforeInstantServiceCompleteDelay: 0.5
---- !u!114 &986746278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 986746275}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_HintTargetType: 3
-  m_HasMenualInsertion: 1
-  m_HasTapOffset: 0
-  m_TapOffset: {x: 0, y: 0, z: 0}
-  m_HasDragEndOffset: 1
-  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
-  m_HasOrderInType: 0
-  m_OrderInType: {fileID: 0}
-  m_OrderInTypeAvailable: 0
-  m_HasOrderOutType: 1
-  m_OrderOutType: {fileID: 11400000, guid: 5ac03b66ff1c27c488cbe96e808229fe, type: 2}
-  m_OrderOutTypeAvailable: 0
 --- !u!1 &987009176
 GameObject:
   m_ObjectHideFlags: 0
@@ -285674,6 +286780,62 @@ MonoBehaviour:
   editorPreviewInvokeCallbacks: 0
   editorPreviewSpeed: 1
   editorPreviewLoop: 0
+--- !u!1 &1036628694
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1036628695}
+  - component: {fileID: 1036628696}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Red)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1036628695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1036628694}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 653612400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1036628696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1036628694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: 0.4, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 4d84bbf5d80a07f4da85e3346ee25243, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1037422610
 GameObject:
   m_ObjectHideFlags: 0
@@ -289258,6 +290420,7 @@ GameObject:
   - component: {fileID: 1055930986}
   - component: {fileID: 1055930985}
   - component: {fileID: 1055930984}
+  - component: {fileID: 1055930987}
   m_Layer: 0
   m_Name: NormalInjection --> (Station)
   m_TagString: Untagged
@@ -289447,6 +290610,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1055930987}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1055930987}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: 3.33, y: 2.84}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2.65
@@ -289490,33 +290677,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1055930987}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1055930987}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   OnHasUpgradedGameplay:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1302109496}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_CostProperty: 3
   OnFoodOutSuccesful:
     m_PersistentCalls:
@@ -289601,6 +290788,30 @@ SortingGroup:
   m_SortingLayer: 0
   m_SortingOrder: -30
   m_SortAtRoot: 0
+--- !u!114 &1055930987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055930982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 575c28ec9379d3b43a432b3fe3eddbb8, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1056871016
 GameObject:
   m_ObjectHideFlags: 0
@@ -291240,6 +292451,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1065195599
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1065195600}
+  - component: {fileID: 1065195601}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Yellow)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1065195600
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065195599}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1656453267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1065195601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065195599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: -0.76, y: 0.5, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 1
+  m_OrderInType: {fileID: 11400000, guid: 914779e0647277c4d82b957621d2a21c, type: 2}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 108e5f51756831d4fb660c47db2f76ad, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1065268227
 GameObject:
   m_ObjectHideFlags: 0
@@ -295094,6 +296361,7 @@ GameObject:
   - component: {fileID: 1086408427}
   - component: {fileID: 1086408426}
   - component: {fileID: 1086408428}
+  - component: {fileID: 1086408429}
   m_Layer: 0
   m_Name: ReceptionCounter --> (Counter)
   m_TagString: Untagged
@@ -295306,6 +296574,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1086408429}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: -5.75, y: -1.42}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2
@@ -295361,6 +296641,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1086408429}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   OnHasUpgradedGameplay:
     m_PersistentCalls:
       m_Calls: []
@@ -295379,6 +296671,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: Isometric.Environment.CounterTableWorkerAnimatorController,
           Assembly-CSharp
         m_MethodName: PlayIdleDown
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1086408429}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: ResetCheckers
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -295515,6 +296819,30 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1086408429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086408423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 4
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 0
+  m_OrderOutType: {fileID: 0}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1086771561
 GameObject:
   m_ObjectHideFlags: 0
@@ -319227,6 +320555,7 @@ GameObject:
   - component: {fileID: 1188315315}
   - component: {fileID: 1188315314}
   - component: {fileID: 1188315317}
+  - component: {fileID: 1188315318}
   m_Layer: 0
   m_Name: SyrupsTray (Unlocked)
   m_TagString: Untagged
@@ -319326,6 +320655,18 @@ MonoBehaviour:
         - m_Target: {fileID: 1188315316}
           m_TargetAssemblyTypeName: Isometric.TaskSystem.TaskTrigger, Assembly-CSharp
           m_MethodName: OnClicked
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1188315318}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -319448,6 +320789,30 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1188315318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188315312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 1d0b70385715087408fe77a07f3e819c, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1188588885
 GameObject:
   m_ObjectHideFlags: 0
@@ -323746,6 +325111,177 @@ Canvas:
   m_SortingLayerID: -411974727
   m_SortingOrder: 47
   m_TargetDisplay: 0
+--- !u!1001 &1205401182
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1580551829}
+    m_Modifications:
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -411974727
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime0
+      value: 16384
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime1
+      value: 42598
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime2
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.a
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 0.9294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
+      value: 0.8313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.r
+      value: 0.41176474
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.b
+      value: 0.9811321
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.g
+      value: 0.9046382
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.r
+      value: 0.56924176
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.m_NumColorKeys
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5434817199903926373, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Name
+      value: GestureMainService (Drag to Table)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5434817199903926373, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.12000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.12000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.11999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.95916927
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.28283277
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 51.143
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7687762082932690961, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 101
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -411974727
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+--- !u!96 &1205401183 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+  m_PrefabInstance: {fileID: 1205401182}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1205401184 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+  m_PrefabInstance: {fileID: 1205401182}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1205556930
 GameObject:
   m_ObjectHideFlags: 0
@@ -338559,6 +340095,18 @@ MonoBehaviour:
         - m_Target: {fileID: 1259665424}
           m_TargetAssemblyTypeName: Isometric.TaskSystem.TaskTrigger, Assembly-CSharp
           m_MethodName: OnClicked
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1427252062}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -356868,7 +358416,7 @@ SortingGroup:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 70
-  m_SortAtRoot: 0
+  m_SortAtRoot: 1
 --- !u!1001 &1325236579
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -377061,6 +378609,42 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_UseCameraFocus: 1
   m_CameraFocusPosition: {x: 0.7, y: 5.34}
   m_CameraZoom: 5.5
@@ -377110,12 +378694,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnHasUpgradedGameplay:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1832823229}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -377125,8 +378706,35 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnHasUpgradedGameplay:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1832823229}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -377164,6 +378772,30 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: Play
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -377212,6 +378844,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1427252062}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_StationOutInfo:
   - IsHolding: 0
     OrderOutType: {fileID: 11400000, guid: f10e568f7a80e6347b13ab3189b7a8a4, type: 2}
@@ -377226,6 +378882,18 @@ MonoBehaviour:
             Assembly-CSharp
           m_MethodName: PlayMachineInitAnimation
           m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1427252062}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -377327,13 +378995,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427252051}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_HintTargetType: 2
-  m_HasMenualInsertion: 0
+  m_HasMenualInsertion: 1
   m_HasTapOffset: 0
   m_TapOffset: {x: 0, y: 0, z: 0}
   m_HasDragEndOffset: 0
@@ -378506,6 +380174,7 @@ GameObject:
   - component: {fileID: 1434767605}
   - component: {fileID: 1434767607}
   - component: {fileID: 1434767608}
+  - component: {fileID: 1434767609}
   m_Layer: 0
   m_Name: XRayMachine --> (Station)
   m_TagString: Untagged
@@ -378666,6 +380335,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1434767609}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1434767609}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: -6.84, y: 2.65}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2.9
@@ -378701,6 +380394,30 @@ MonoBehaviour:
           Assembly-CSharp
         m_MethodName: PlayUnlockAnimation
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1434767609}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1434767609}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -378797,6 +380514,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AudioSources:
   - {fileID: 2132033779}
+--- !u!114 &1434767609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434767602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 3
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 1
+  m_DrageEndPointOffset: {x: 0.39, y: -0.69, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 669b25e1d2d82154b8d9cacca2f61480, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1435861988
 GameObject:
   m_ObjectHideFlags: 0
@@ -390664,6 +392405,7 @@ GameObject:
   - component: {fileID: 1476829284}
   - component: {fileID: 1476829286}
   - component: {fileID: 1476829287}
+  - component: {fileID: 1476829288}
   m_Layer: 0
   m_Name: TreadmillSection --> (Station)
   m_TagString: Untagged
@@ -390824,6 +392566,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1476829288}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1476829288}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CameraFocusPosition: {x: 3.99, y: -1.35}
   m_CameraZoom: 5.5
   m_CameraFocusDuration: 2.75
@@ -390859,6 +392625,30 @@ MonoBehaviour:
           Assembly-CSharp
         m_MethodName: PlayUnlockAnimation
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1476829288}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1476829288}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -390955,6 +392745,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AudioSources:
   - {fileID: 1367933482}
+--- !u!114 &1476829288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476829281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 3
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 1
+  m_DrageEndPointOffset: {x: -0.25, y: -0.65, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 1f4bcc4a617120d4da3274d2d900ea23, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1476919792
 GameObject:
   m_ObjectHideFlags: 0
@@ -410229,6 +412043,30 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 2031803289}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: InsertIntoSpecficHintManager
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 2031803289}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
     CameraFocusPosition: {x: 4.47, y: 2.31}
     CameraZoom: 5.5
     CameraFocusDuration: 2.5
@@ -410320,6 +412158,30 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 2031803289}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: InsertIntoSpecficHintManager
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2031803289}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
     OnHasUpgradedGameplay:
       m_PersistentCalls:
         m_Calls: []
@@ -410347,7 +412209,19 @@ MonoBehaviour:
           m_CallState: 2
     OnIsHolding:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 2031803289}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
     OnOrderFromWorkerToMachine:
       m_PersistentCalls:
         m_Calls:
@@ -410933,6 +412807,30 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 1948631936}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: InsertIntoSpecficHintManager
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 1948631936}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
     CameraFocusPosition: {x: 4.47, y: 2.31}
     CameraZoom: 5.5
     CameraFocusDuration: 0.9
@@ -410988,6 +412886,30 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1948631936}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: InsertIntoSpecficHintManager
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1948631936}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
     OnHasUpgradedGameplay:
       m_PersistentCalls:
         m_Calls: []
@@ -411015,7 +412937,19 @@ MonoBehaviour:
           m_CallState: 2
     OnIsHolding:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 1948631936}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
     OnOrderFromWorkerToMachine:
       m_PersistentCalls:
         m_Calls:
@@ -411601,6 +413535,30 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 1188315318}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: InsertIntoSpecficHintManager
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 1188315318}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
     CameraFocusPosition: {x: 4.47, y: 2.31}
     CameraZoom: 5.5
     CameraFocusDuration: 0.9
@@ -411656,6 +413614,30 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1188315318}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: InsertIntoSpecficHintManager
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1188315318}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
     OnHasUpgradedGameplay:
       m_PersistentCalls:
         m_Calls: []
@@ -411683,7 +413665,19 @@ MonoBehaviour:
           m_CallState: 2
     OnIsHolding:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 1188315318}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: SetOrderOutTypeAvailable
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
     OnOrderFromWorkerToMachine:
       m_PersistentCalls:
         m_Calls:
@@ -412685,6 +414679,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1560157580}
   m_CullTransparentMesh: 1
+--- !u!114 &1560443105 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2751441130227847823, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+  m_PrefabInstance: {fileID: 1201662977851770243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1560789370
 GameObject:
   m_ObjectHideFlags: 0
@@ -416399,7 +418404,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1580551829
 Transform:
   m_ObjectHideFlags: 0
@@ -416414,6 +418419,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 503531093}
+  - {fileID: 670836032}
+  - {fileID: 1205401184}
   - {fileID: 5927468423009920014}
   - {fileID: 6917478641546006031}
   m_Father: {fileID: 0}
@@ -416425,29 +418432,42 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1580551827}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d17a9841df23334faa13f769e10c048, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_BaseHintDelay: 0
-  m_CallInfo: []
-  m_MainServiceDragGestureDuration: 0
-  m_MainServiceDragGesture: {fileID: 0}
-  m_MainServiceDragGestureTrail: {fileID: 0}
-  m_MainServiceDragGestureStartPosition: {fileID: 0}
-  m_MainServiceDragGestureEndPositionOffset: {x: 0, y: 0, z: 0}
-  m_StationDragGestureDuration: 0
+  m_BaseHintDelay: 11
+  m_CallInfo:
+  - LevelIndexFrom: 0
+    LevelIndexTo: 9
+    BaseHintDelay: 4
+  - LevelIndexFrom: 10
+    LevelIndexTo: 59
+    BaseHintDelay: 7
+  m_CounterTableDragGestureDuration: 1.5
+  m_CounterTableDragGesture: {fileID: 670836032}
+  m_CounterTableDragGestureTrail: {fileID: 670836031}
+  m_CounterTableDragGestureStartPosition: {fileID: 503531093}
+  m_CounterTableDragGestureEndPositionOffset: {x: -0.85, y: -0.9, z: 0}
+  m_MainServiceDragGestureDuration: 1.5
+  m_MainServiceDragGesture: {fileID: 1205401184}
+  m_MainServiceDragGestureTrail: {fileID: 1205401183}
+  m_MainServiceDragGestureStartPosition: {fileID: 503531093}
+  m_MainServiceDragGestureEndPositionOffset: {x: 0.31, y: -0.25, z: 0}
+  m_StationDragGestureDuration: 1.5
   m_StationDragGesture: {fileID: 5927468423009920014}
   m_StationDragGestureTrail: {fileID: 1847485670119397555}
-  m_StationDragGestureStartPositionOffset: {x: 0, y: 0, z: 0}
+  m_StationDragGestureStartPositionOffset: {x: -0.54, y: -0.13, z: 0}
   m_GestureTap: {fileID: 6106172542854363260}
-  m_MainServiceGestureTapOffset: {x: 0, y: 0, z: 0}
+  m_MainServiceGestureTapOffset: {x: -0.28, y: -0.24, z: 0}
+  m_CounterTableGestureTapOffset: {x: 0.6, y: 0.2, z: 0}
   m_IsObserving: 0
   m_IsIdle: 0
   m_CanCustomerSitOnTheMainService: 0
   m_SpecificHintTargets: []
   m_PlayerController: {fileID: 0}
+  m_CounterTableController: {fileID: 0}
   m_MainServiceControllers: []
 --- !u!1 &1581034704
 GameObject:
@@ -424335,6 +426355,18 @@ MonoBehaviour:
         - m_Target: {fileID: 1609948140}
           m_TargetAssemblyTypeName: Isometric.TaskSystem.TaskTrigger, Assembly-CSharp
           m_MethodName: OnClicked
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 378186220}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -440463,6 +442495,11 @@ Transform:
   - {fileID: 359480499}
   - {fileID: 1371687399}
   - {fileID: 872300580}
+  - {fileID: 1065195600}
+  - {fileID: 889715795}
+  - {fileID: 1676908354}
+  - {fileID: 1898029208}
+  - {fileID: 631634624}
   m_Father: {fileID: 1725954196}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1656453268
@@ -440832,6 +442869,66 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1065195601}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 889715796}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1676908355}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1898029209}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 631634625}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_UseCameraFocus: 1
   m_CameraFocusPosition: {x: -1.19, y: 5.8}
   m_CameraZoom: 5.5
@@ -440894,12 +442991,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  OnHasUpgradedGameplay:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 872300581}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
+      - m_Target: {fileID: 1065195601}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -440909,8 +443003,59 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+      - m_Target: {fileID: 889715796}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1676908355}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1898029209}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 631634625}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: InsertIntoSpecficHintManager
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnHasUpgradedGameplay:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 872300581}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
         m_MethodName: Play
         m_Mode: 1
         m_Arguments:
@@ -440944,6 +443089,66 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1065195601}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 889715796}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1676908355}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1898029209}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 631634625}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   OnQueuedInputOrderProcessingStart:
     m_PersistentCalls:
       m_Calls:
@@ -440959,6 +443164,66 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1065195601}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 889715796}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1676908355}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1898029209}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 631634625}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
   OnOrderFromWorkerToMachine:
     m_PersistentCalls:
@@ -441069,6 +443334,189 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: Play
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1065195601}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 889715796}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1676908355}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1898029209}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 631634625}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1065195601}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 889715796}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1676908355}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1898029209}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 631634625}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderInTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnHasTakenOutputOrder:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1065195601}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 889715796}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1676908355}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1898029209}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 631634625}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -444277,6 +446725,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1671065688}
   m_CullTransparentMesh: 1
+--- !u!114 &1671246784 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7441944177752259800, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+  m_PrefabInstance: {fileID: 1201662977851770243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1671851182
 GameObject:
   m_ObjectHideFlags: 0
@@ -445321,6 +447780,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1676374920}
   m_CullTransparentMesh: 1
+--- !u!1 &1676908353
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1676908354}
+  - component: {fileID: 1676908355}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Green)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1676908354
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1676908353}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1656453267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1676908355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1676908353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: -0.76, y: 0.5, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 1
+  m_OrderInType: {fileID: 11400000, guid: fd8d6b7ecdd956143ab0cbd9e4f55146, type: 2}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 891b872600e266740a317feab3143659, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1677170643
 GameObject:
   m_ObjectHideFlags: 0
@@ -447188,6 +449703,62 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 436418137746772432, guid: 41fbb7c1ef903584eaf7723e122ea2d9, type: 3}
   m_PrefabInstance: {fileID: 1063697022751815518}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1687696300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1687696301}
+  - component: {fileID: 1687696302}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Purple)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1687696301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1687696300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 653612400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1687696302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1687696300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: 0.4, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 24c1d316e6ad26a48aa0e9929cc28218, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1688105299
 GameObject:
   m_ObjectHideFlags: 0
@@ -508456,6 +511027,62 @@ MonoBehaviour:
   loopType: 1
   ignoreTimeScale: 0
   callbacks: []
+--- !u!1 &1898029207
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1898029208}
+  - component: {fileID: 1898029209}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Purple)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1898029208
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1898029207}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1656453267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1898029209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1898029207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: -0.76, y: 0.5, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 1
+  m_OrderInType: {fileID: 11400000, guid: b3f04429cdc5eae46bf7e64471ab168e, type: 2}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: a48bd2368c8af474eb94ee3a4d90d1b5, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1898371684
 GameObject:
   m_ObjectHideFlags: 0
@@ -512193,6 +514820,18 @@ MonoBehaviour:
         - m_Target: {fileID: 1915073328}
           m_TargetAssemblyTypeName: Isometric.TaskSystem.TaskTrigger, Assembly-CSharp
           m_MethodName: OnClicked
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 773234840}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -523638,6 +526277,7 @@ GameObject:
   - component: {fileID: 1948631933}
   - component: {fileID: 1948631932}
   - component: {fileID: 1948631935}
+  - component: {fileID: 1948631936}
   m_Layer: 0
   m_Name: CapsulesTray (Unlocked)
   m_TagString: Untagged
@@ -523737,6 +526377,18 @@ MonoBehaviour:
         - m_Target: {fileID: 1948631934}
           m_TargetAssemblyTypeName: Isometric.TaskSystem.TaskTrigger, Assembly-CSharp
           m_MethodName: OnClicked
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1948631936}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -523859,6 +526511,30 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1948631936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948631930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: d4de9131a4289714882889955441805e, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1949093198
 GameObject:
   m_ObjectHideFlags: 0
@@ -531541,6 +534217,62 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1988857148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1988857149}
+  - component: {fileID: 1988857150}
+  m_Layer: 0
+  m_Name: SpecificHintTarget (Yellow)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1988857149
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988857148}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 653612400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1988857150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988857148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 1
+  m_TapOffset: {x: 0.4, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: e7d15a8ea050bf343a9a1fff07fb6f72, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &1989525805
 GameObject:
   m_ObjectHideFlags: 0
@@ -537487,6 +540219,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1055930987}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &1997391992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -538081,6 +540825,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1434767609}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1434767609}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: ResetCheckers
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnCustomerServiceComplete:
     m_PersistentCalls:
       m_Calls:
@@ -538098,7 +540866,19 @@ MonoBehaviour:
         m_CallState: 2
   OnCustomerLeaves:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1434767609}
+        m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+        m_MethodName: SetOrderOutTypeAvailable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_CustomerAnimationInfos: []
   m_CurrentCustomer: {fileID: 0}
   m_BeforeCustomerSettleDelay: 0
@@ -544412,6 +547192,7 @@ GameObject:
   - component: {fileID: 2031803284}
   - component: {fileID: 2031803287}
   - component: {fileID: 2031803288}
+  - component: {fileID: 2031803289}
   m_Layer: 0
   m_Name: VitaminsTray (Unlocked)
   m_TagString: Untagged
@@ -544511,6 +547292,18 @@ MonoBehaviour:
         - m_Target: {fileID: 2031803286}
           m_TargetAssemblyTypeName: Isometric.TaskSystem.TaskTrigger, Assembly-CSharp
           m_MethodName: OnClicked
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2031803289}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -544645,6 +547438,30 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2031803289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031803282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 1
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 1
+  m_OrderOutType: {fileID: 11400000, guid: 71beead9baa04b54ba495ef2431b351c, type: 2}
+  m_OrderOutTypeAvailable: 0
 --- !u!1 &2032303487
 GameObject:
   m_ObjectHideFlags: 0
@@ -548370,6 +551187,7 @@ GameObject:
   - component: {fileID: 2054317678}
   - component: {fileID: 2054317679}
   - component: {fileID: 2054317684}
+  - component: {fileID: 2054317685}
   m_Layer: 0
   m_Name: Trash -->(Station)
   m_TagString: Untagged
@@ -548487,6 +551305,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 2054317685}
+          m_TargetAssemblyTypeName: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+          m_MethodName: ResetCheckers
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &2054317681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -548594,6 +551424,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AudioSource:
   - {fileID: 1004318112}
+--- !u!114 &2054317685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054317676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HintTargetType: 2
+  m_HasMenualInsertion: 0
+  m_HasTapOffset: 0
+  m_TapOffset: {x: 0, y: 0, z: 0}
+  m_HasDragEndOffset: 0
+  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
+  m_HasOrderInType: 0
+  m_OrderInType: {fileID: 0}
+  m_OrderInTypeAvailable: 0
+  m_HasOrderOutType: 0
+  m_OrderOutType: {fileID: 0}
+  m_OrderOutTypeAvailable: 0
 --- !u!1001 &2054360938
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -585246,6 +588100,286 @@ PrefabInstance:
       propertyPath: m_Data
       value: 
       objectReference: {fileID: 11400000, guid: 93ae3442edd8d7b47ae6c1f32591c827, type: 2}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Target
+      value: 
+      objectReference: {fileID: 769117858}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Target
+      value: 
+      objectReference: {fileID: 660412728}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Target
+      value: 
+      objectReference: {fileID: 1560443105}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Target
+      value: 
+      objectReference: {fileID: 178355413}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Target
+      value: 
+      objectReference: {fileID: 1671246784}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Target
+      value: 
+      objectReference: {fileID: 769117858}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Target
+      value: 
+      objectReference: {fileID: 660412728}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Target
+      value: 
+      objectReference: {fileID: 1560443105}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Target
+      value: 
+      objectReference: {fileID: 178355413}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Target
+      value: 
+      objectReference: {fileID: 1671246784}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_MethodName
+      value: SetOrderOutTypeAvailable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_TargetAssemblyTypeName
+      value: Isometric.Tutorial.SpecificHintTarget, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnIsUnlockdGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[7].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[8].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[9].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[10].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159433841234027588, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
+      propertyPath: OnHasUnlockedGameplay.m_PersistentCalls.m_Calls.Array.data[11].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5276355053415053101, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.39
@@ -585431,10 +588565,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5302620918562795253, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1254779877}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8824529228914093679, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
-      insertIndex: 4
-      addedObject: {fileID: 1201662977851770249}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
 --- !u!4 &1201662977851770244 stripped
 Transform:
@@ -585446,7 +588577,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8603311140407386111, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
   m_PrefabInstance: {fileID: 1201662977851770243}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1201662977851770248}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59c522357b950594aac2ebdc76e073ec, type: 3}
@@ -585457,7 +588588,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 976551215700535314, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
   m_PrefabInstance: {fileID: 1201662977851770243}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1201662977851770248}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a3abf7cedc4857438e608ac16d09d51, type: 3}
@@ -585474,35 +588605,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 314188b9e421a7f4d9162ca54e879e7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1201662977851770248 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8824529228914093679, guid: 86bececf2e54a8f499f05cc49e0bd765, type: 3}
-  m_PrefabInstance: {fileID: 1201662977851770243}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1201662977851770249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1201662977851770248}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_HintTargetType: 1
-  m_HasMenualInsertion: 1
-  m_HasTapOffset: 0
-  m_TapOffset: {x: 0, y: 0, z: 0}
-  m_HasDragEndOffset: 0
-  m_DrageEndPointOffset: {x: 0, y: 0, z: 0}
-  m_HasOrderInType: 0
-  m_OrderInType: {fileID: 0}
-  m_OrderInTypeAvailable: 0
-  m_HasOrderOutType: 0
-  m_OrderOutType: {fileID: 0}
-  m_OrderOutTypeAvailable: 0
 --- !u!1001 &1239532962294580740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -597527,7 +600629,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_SortingLayer
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_SortingOrder
@@ -597535,23 +600637,91 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_SortingLayerID
-      value: -1766003979
+      value: -411974727
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime0
+      value: 16384
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime1
+      value: 42598
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime2
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.a
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 0.9294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
+      value: 0.8313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.r
+      value: 0.41176474
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.b
+      value: 0.9811321
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.g
+      value: 0.9046382
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.r
+      value: 0.56924176
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1896713273309596399, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_Parameters.colorGradient.m_NumColorKeys
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5434817199903926373, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_Name
-      value: Gesture (Drag to Table)
+      value: GestureStation (Drag to Table)
       objectReference: {fileID: 0}
     - target: {fileID: 5434817199903926373, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.737
+      value: -3.704782
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.904
+      value: -4.1128263
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -597559,7 +600729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.92225504
+      value: 0.9723701
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalRotation.x
@@ -597571,7 +600741,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.3865821
+      value: -0.23344472
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -597583,7 +600753,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -45.484
+      value: -27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683858943541906494, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7687762082932690961, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 101
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793676879484893686, guid: f815814079c585f42b5240ad5bd89be9, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -411974727
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -659237,12 +662427,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1580551829}
     m_Modifications:
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.69796336
+      objectReference: {fileID: 0}
+    - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.69796336
+      objectReference: {fileID: 0}
+    - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.69796336
+      objectReference: {fileID: 0}
+    - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.54
+      value: 3.81
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.32
+      value: -2.44
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalPosition.z
@@ -659250,19 +662452,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9174596
+      value: 0.98460096
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.3978289
+      value: -0.17481692
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -659274,11 +662476,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -46.885
+      value: -20.136
+      objectReference: {fileID: 0}
+    - target: {fileID: 2943864351833931847, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3691486365956515195, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3691486365956515195, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_SortingOrder
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3691486365956515195, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -411974727
+      objectReference: {fileID: 0}
+    - target: {fileID: 5570593309068877251, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5570593309068877251, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_SortingOrder
+      value: 101
+      objectReference: {fileID: 0}
+    - target: {fileID: 5570593309068877251, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -411974727
       objectReference: {fileID: 0}
     - target: {fileID: 8989965707450267015, guid: 05ce3b5fabb2cdc409b9aabe8aa96737, type: 3}
       propertyPath: m_Name
@@ -663995,7 +667221,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7395149836457057632}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e034434138f76424dadb345c73dcef91, type: 3}
   m_Name: 
