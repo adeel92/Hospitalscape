@@ -25,6 +25,7 @@ MonoBehaviour:
     TimeConstraints: 115
     NumberOfCustomers: 0
   m_LevelDifficulty: 3
+  m_LevelDifficultyType: 0
   m_HasNewCustomer: 0
   m_NewCustomersInfo:
     NewCustomersInfo: 
@@ -71,7 +72,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 7961904783899314037, guid: 1f103d84115bb124d93c2a5b3c51bf66, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 8
+    QueueSpawnDelay: 6
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -107,7 +108,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 7961904783899314037, guid: 1f103d84115bb124d93c2a5b3c51bf66, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 9
+    QueueSpawnDelay: 4
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -130,7 +131,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 5275518852732708029, guid: 9939f85d3fe21f04e8c45e342c8ee42d, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 8
+    QueueSpawnDelay: 6
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -146,7 +147,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 1523045034070096599, guid: d5425a1bb766ec44a9dc054a44138056, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 14
+    QueueSpawnDelay: 8
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -166,7 +167,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 2395870444964790180, guid: a647dae0f0444bd4bb426f4479716cbd, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 8
+    QueueSpawnDelay: 6
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -184,7 +185,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 7961904783899314037, guid: 1f103d84115bb124d93c2a5b3c51bf66, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 8
+    QueueSpawnDelay: 4
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -201,7 +202,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 5275518852732708029, guid: 9939f85d3fe21f04e8c45e342c8ee42d, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 14
+    QueueSpawnDelay: 6
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -212,6 +213,7 @@ MonoBehaviour:
     CustomerOrderBundles:
     - CustomerOrdersInfo:
       - OrdersConsumable:
+        - {fileID: 11400000, guid: 575c28ec9379d3b43a432b3fe3eddbb8, type: 2}
         - {fileID: 11400000, guid: 575c28ec9379d3b43a432b3fe3eddbb8, type: 2}
   - Customer: 0
     CustomerSalonPrefab: {fileID: 1523045034070096599, guid: d5425a1bb766ec44a9dc054a44138056, type: 3}
@@ -230,7 +232,7 @@ MonoBehaviour:
     CustomerSalonPrefab: {fileID: 2395870444964790180, guid: a647dae0f0444bd4bb426f4479716cbd, type: 3}
     CustomerCafePrefab: {fileID: 0}
     CustomerCommonSettings: {fileID: 11400000, guid: 12e32a863d11d2a458d7cc71ef9229f2, type: 2}
-    QueueSpawnDelay: 8
+    QueueSpawnDelay: 6
     IsCustomerVIP: 0
     IsFirstOrderUndecided: 0
     CustomerCounterOrderInfo:
@@ -251,7 +253,11 @@ MonoBehaviour:
     CustomerFirstOrdersInfoHolder:
       CustomerFirstOrdersInfo:
       - OrderConsumable: {fileID: 11400000, guid: dc2ba81e05bc9ea41b25eda3c50b20d2, type: 2}
-    CustomerOrderBundles: []
+    CustomerOrderBundles:
+    - CustomerOrdersInfo:
+      - OrdersConsumable:
+        - {fileID: 11400000, guid: d4de9131a4289714882889955441805e, type: 2}
+        - {fileID: 11400000, guid: d4de9131a4289714882889955441805e, type: 2}
   - Customer: 0
     CustomerSalonPrefab: {fileID: 7961904783899314037, guid: 1f103d84115bb124d93c2a5b3c51bf66, type: 3}
     CustomerCafePrefab: {fileID: 0}
@@ -264,5 +270,9 @@ MonoBehaviour:
     CustomerFirstOrdersInfoHolder:
       CustomerFirstOrdersInfo:
       - OrderConsumable: {fileID: 11400000, guid: 1c72e6026cde40b408af547afdd7dad0, type: 2}
-    CustomerOrderBundles: []
+    CustomerOrderBundles:
+    - CustomerOrdersInfo:
+      - OrdersConsumable:
+        - {fileID: 11400000, guid: 71beead9baa04b54ba495ef2431b351c, type: 2}
+        - {fileID: 11400000, guid: 71beead9baa04b54ba495ef2431b351c, type: 2}
   m_PatienceWeatherData: []

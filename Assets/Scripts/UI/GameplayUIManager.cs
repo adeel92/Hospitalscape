@@ -52,6 +52,14 @@ namespace Isometric.UI
             public GameObject Key2TargetMarkOff;
             public GameObject Key2TargetMarkOn;
 
+            [Header("-Min fill gap between star, key1 and key2")]
+            public bool UseMinRatioGap;
+            [AllowNesting, NaughtyAttributes.ShowIf(nameof(UseMinRatioGap))]
+            public float MinRatioGap = 0.12f;
+
+            [HideInInspector] public float StarVisualRatio;
+            [HideInInspector] public float Key1VisualRatio;
+
             [Header("---Constraint---")]
             public Image ConstraintFillBar;
             [Space]
@@ -226,13 +234,44 @@ namespace Isometric.UI
                     int firstStarTarget = dataLevel.Key1TargetValue;
                     int secondStarTarget = dataLevel.Key2TargetValue;
 
+                    float minRatioGap = m_GameplayGoalInfo.MinRatioGap; // 18% of the bar width minimum between icons
 
-                    m_GameplayGoalInfo.BarFill.fillAmount = ((float)targetValue / (float)secondStarTarget);
+                    float rawStarRatio = (float)targetValue / secondStarTarget;
+                    float rawKey1Ratio = (float)firstStarTarget / secondStarTarget;
+
+                    if (m_GameplayGoalInfo.UseMinRatioGap)
+                    {
+                        // Assuming targetValue <= firstStarTarget <= secondStarTarget:
+                        float clampedKey1Ratio = Mathf.Min(rawKey1Ratio, 1f - minRatioGap);
+                        float clampedStarRatio = Mathf.Min(rawStarRatio, clampedKey1Ratio - minRatioGap);
+                        clampedStarRatio = Mathf.Max(0.1f, clampedStarRatio); // Keep away from 0
+
+                        m_GameplayGoalInfo.StarVisualRatio = clampedStarRatio;
+                        m_GameplayGoalInfo.Key1VisualRatio = clampedKey1Ratio;
+
+                        m_GameplayGoalInfo.BarFill.fillAmount = clampedStarRatio;
+                        m_GameplayGoalInfo.StarTargetMarkHolder.anchoredPosition = GlobalFunctions.GetImageFillEndLocalPosition(m_GameplayGoalInfo.BarFill);
+
+                        m_GameplayGoalInfo.BarFill.fillAmount = clampedKey1Ratio;
+                        m_GameplayGoalInfo.Key1TargetMarkHolder.anchoredPosition = GlobalFunctions.GetImageFillEndLocalPosition(m_GameplayGoalInfo.BarFill);
+
+                    }
+                    else
+                    {
+                        m_GameplayGoalInfo.BarFill.fillAmount = rawStarRatio;
+                        m_GameplayGoalInfo.StarTargetMarkHolder.anchoredPosition = GlobalFunctions.GetImageFillEndLocalPosition(m_GameplayGoalInfo.BarFill);
+
+                        m_GameplayGoalInfo.BarFill.fillAmount = rawKey1Ratio;
+                        m_GameplayGoalInfo.Key1TargetMarkHolder.anchoredPosition = GlobalFunctions.GetImageFillEndLocalPosition(m_GameplayGoalInfo.BarFill);
+                    }
+
+
+                    /* m_GameplayGoalInfo.BarFill.fillAmount = ((float)targetValue / (float)secondStarTarget);
                     m_GameplayGoalInfo.StarTargetMarkHolder.anchoredPosition = GlobalFunctions.GetImageFillEndLocalPosition(m_GameplayGoalInfo.BarFill);
 
 
                     m_GameplayGoalInfo.BarFill.fillAmount = ((float)firstStarTarget / (float)secondStarTarget);
-                    m_GameplayGoalInfo.Key1TargetMarkHolder.anchoredPosition = GlobalFunctions.GetImageFillEndLocalPosition(m_GameplayGoalInfo.BarFill);
+                    m_GameplayGoalInfo.Key1TargetMarkHolder.anchoredPosition = GlobalFunctions.GetImageFillEndLocalPosition(m_GameplayGoalInfo.BarFill); */
 
 
                     m_GameplayGoalInfo.Key1TargetMarkHolder.gameObject.SetActive(true);
@@ -375,6 +414,25 @@ namespace Isometric.UI
                 int key2TargetValue = LevelManager.GetTargetKey2Value();
 
                 float fill = (float)currentValue / (float)key2TargetValue;
+                
+                if (m_GameplayGoalInfo.UseMinRatioGap)
+                {
+                    if (currentValue <= targetValue)
+                    {
+                        float t = Mathf.InverseLerp(0, targetValue, currentValue);
+                        fill = Mathf.Lerp(0f, m_GameplayGoalInfo.StarVisualRatio, t);
+                    }
+                    else if (currentValue <= key1TargetValue)
+                    {
+                        float t = Mathf.InverseLerp(targetValue, key1TargetValue, currentValue);
+                        fill = Mathf.Lerp(m_GameplayGoalInfo.StarVisualRatio, m_GameplayGoalInfo.Key1VisualRatio, t);
+                    }
+                    else
+                    {
+                        float t = Mathf.InverseLerp(key1TargetValue, key2TargetValue, currentValue);
+                        fill = Mathf.Lerp(m_GameplayGoalInfo.Key1VisualRatio, 1f, t);
+                    }
+                }
 
                 if (m_GameplayGoalInfo.BarFill.fillAmount < 1)
                 {
@@ -453,6 +511,7 @@ namespace Isometric.UI
         public void OnStopPlayerTasks()
         {
             GlobalEventHolder.OnCurrentTaskTargetCancle?.Invoke();
+            // GlobalEventHolder.OnCurrentTaskTargetCancleImmediately?.Invoke();
         }
 
         public void OnRestartButton()

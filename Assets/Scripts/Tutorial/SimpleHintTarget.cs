@@ -35,14 +35,18 @@ namespace Isometric.Tutorial
         protected bool m_IsHiding;
 
 
-        /* private void OnEnable()
+        protected virtual void OnEnable()
         {
-            m_TargetTaskTrigger.OnTriggerClicked += DisableTargetHint;
+            // m_TargetTaskTrigger.OnTriggerClicked += DisableTargetHint;
+            GlobalEventHolder.OnGameWon += HideHint;
+            GlobalEventHolder.OnGameLost += HideHint;
         }
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
-            m_TargetTaskTrigger.OnTriggerClicked -= DisableTargetHint;
-        } */
+            // m_TargetTaskTrigger.OnTriggerClicked -= DisableTargetHint;
+            GlobalEventHolder.OnGameWon -= HideHint;
+            GlobalEventHolder.OnGameLost -= HideHint;
+        }
 
         public virtual void ShowHint(DataConsumable dataConsumable)
         {

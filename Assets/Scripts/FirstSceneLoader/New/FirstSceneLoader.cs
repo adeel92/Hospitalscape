@@ -11,12 +11,15 @@ namespace Arc
 {
     public class FirstSceneLoader : MonoBehaviour
     {
+        [SerializeField] bool m_StartAutomatically = true;
+
         [Header("---Loading Settings---")]
         [SerializeField] float m_Delay = 2f;
         [SerializeField] float m_MinimumLoadingDuration = 3f;
         [SerializeField] float m_LoadingScreenCloseDelay = 1f;
         [SerializeField] string m_NextSceneName = "NextScene";
         [SerializeField] bool m_IsLogsEnabled;
+        [SerializeField] UnityEvent m_OnLoadingStart;
 
         [Header("---Loading UI---")]
         [SerializeField] GameObject m_LoadingScreen;
@@ -27,12 +30,25 @@ namespace Arc
         private bool m_IsLoading;
         private Coroutine m_LoadingCoroutine;
 
-        private void Start()
+
+        private void Awake()
         {
             Debug.unityLogger.logEnabled = m_IsLogsEnabled;
+            Application.targetFrameRate = 60;
+        }
 
+        private void Start()
+        {
             DontDestroyOnLoad(gameObject);
 
+            if (m_StartAutomatically)
+            {
+                Setup();
+            }
+        }
+
+        public void Setup()
+        {
             m_LoadingCoroutine = StartCoroutine(LoadSceneAfterDelay(m_Delay));
         }
 
@@ -41,7 +57,6 @@ namespace Arc
             yield return new WaitForSecondsRealtime(delay);
 
             m_LoadingCoroutine = null;
-
             CheckInternetAndAct();
         }
 
@@ -53,6 +68,7 @@ namespace Arc
             if (InternetUIManager.IsInternetAvailable())
             {
                 m_IsLoading = true;
+                m_OnLoadingStart?.Invoke();
                 m_LoadingCoroutine = StartCoroutine(LoadSceneRoutine());
             }
         }
@@ -108,12 +124,6 @@ namespace Arc
 
             m_LoadingPercentage.text =
                 Mathf.RoundToInt(progress * 100f) + "%";
-        }
-
-        private bool IsInternetAvailable()
-        {
-            return Application.internetReachability !=
-                   NetworkReachability.NotReachable;
         }
 
         private void OnApplicationFocus(bool hasFocus)

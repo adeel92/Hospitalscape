@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using NaughtyAttributes;
+using Arc;
 using Isometric.Data;
-
+using Isometric.UI;
 
 namespace Isometric
 {
@@ -12,7 +13,7 @@ namespace Isometric
     {
         private static HeartTimeCurrencyCounter s_Instance;
 
-        public const string LastTimeKey = "HeartTimeCurrency_LastTime";
+        public const string c_LastTimeKey = "HeartTimeCurrency_LastTime";
 
         [SerializeField, ReadOnly] bool m_HasHeartTimeCurrency = false;
         [SerializeField,
@@ -58,9 +59,13 @@ namespace Isometric
                 s_Instance.StopTimer();
 
                 s_Instance.m_LastTime = DateTime.UtcNow;
-                if (DateTime.TryParse(DataManager.GetString(LastTimeKey, DateTime.UtcNow.ToString()), out DateTime savedTime))
+                if (DateTime.TryParse(DataManager.GetString(c_LastTimeKey, 
+                    DateTime.UtcNow.ToString("o")),
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.RoundtripKind,
+                    out DateTime savedTime))
                 {
-                    s_Instance.m_LastTime = savedTime;
+                    s_Instance.m_LastTime = savedTime.ToUniversalTime(); ;
                 }
                 TimeSpan timePassed = DateTime.UtcNow - (DateTime)s_Instance.m_LastTime;
                 Debug.Log("TotalSeconds TotalSeconds " + timePassed.TotalSeconds);
@@ -133,7 +138,7 @@ namespace Isometric
 
         private void SaveData()
         {
-            DataManager.SetString(LastTimeKey, DateTime.UtcNow.ToString());
+            DataManager.SetString(c_LastTimeKey, DateTime.UtcNow.ToString("o"));
             DataManager.HeartTimeCurrency = DataManager.HeartTimeCurrency - m_TimeCounter;
             DataManager.SaveData();
         }
@@ -158,6 +163,8 @@ namespace Isometric
                     SaveData();
                     m_LastTime = null;
                 }
+
+                SendNotification();
             }
         }
 
@@ -172,11 +179,31 @@ namespace Isometric
             }
         }
 
+        private void SendNotification()
+        {
+            if (HasHeartTimeCurrency() == false)
+            {
+                /* Debug.Log("SendNotification");
+                int heartsToFill = DataManager.HeartCurrencyMaxValue - DataManager.HeartCurrency;
+                bool shouldBeMenusOne = DataManager.GetBool(HeartCurrencyUIController.c_HeartCurrencyMinus, false);
+                if (shouldBeMenusOne)
+                {
+                    heartsToFill++;
+                }
+
+                if (heartsToFill > 0)
+                {
+                    int minutes = (heartsToFill * Mathf.RoundToInt(DataManager.HeartCurrencyRefillTime / 60));
+                    MobileNotificationManager.SendAndroidNotification(AndroidMobileNotificationType.MobileLivesFullNotification, "Lives Restored!", "Lives are full! Come back and serve your customers!", minutes);
+                } */
+            }
+        }
+
         private void OnHeartTimeCurrencyUpdate(double value)
         {
             if (m_LastTime == null)
             {
-                DataManager.SetString(LastTimeKey, DateTime.UtcNow.ToString());
+                DataManager.SetString(c_LastTimeKey, DateTime.UtcNow.ToString("o"));
                 DataManager.SaveData();
             }
         }

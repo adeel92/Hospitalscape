@@ -42,6 +42,16 @@ namespace Isometric.TaskSystem
         /// returns the delay to execuate the next task
         /// </summary>
         public event Func<TaskResult, float> OnTaskComplete;
+        
+        /// <summary>
+        /// On All tasks canceled from queue
+        /// </summary>
+        public event Action OnTaskCancled;
+
+        /// <summary>
+        /// On All tasks canceled from queue Immediately
+        /// </summary>
+        public event Action OnTaskImmediatelyCancled;
 
         /// <summary>
         /// On no more taks left
@@ -219,6 +229,8 @@ namespace Isometric.TaskSystem
             m_Tasks.Clear();
             UpdateTasksNumber();
             PathTraverserExtension.StopTarget(transform);
+            
+            OnTaskCancled?.Invoke();
         }
 
         public void DeleteAllTasksImmediately()
@@ -229,6 +241,8 @@ namespace Isometric.TaskSystem
             m_Tasks.Clear();
             UpdateTasksNumber();
             PathTraverserExtension.StopTargetImmediately(transform);
+
+            OnTaskImmediatelyCancled?.Invoke();
         }
 
         private void OnDeleteCurrentAllTasks()

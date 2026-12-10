@@ -25,6 +25,7 @@ MonoBehaviour:
     TimeConstraints: 0
     NumberOfCustomers: 16
   m_LevelDifficulty: 8
+  m_LevelDifficultyType: 0
   m_HasNewCustomer: 0
   m_NewCustomersInfo:
     NewCustomersInfo: 
@@ -314,5 +315,10 @@ MonoBehaviour:
     CustomerFirstOrdersInfoHolder:
       CustomerFirstOrdersInfo:
       - OrderConsumable: {fileID: 11400000, guid: 1c72e6026cde40b408af547afdd7dad0, type: 2}
-    CustomerOrderBundles: []
+    CustomerOrderBundles:
+    - CustomerOrdersInfo:
+      - OrdersConsumable:
+        - {fileID: 11400000, guid: 891b872600e266740a317feab3143659, type: 2}
+      - OrdersConsumable:
+        - {fileID: 11400000, guid: f10e568f7a80e6347b13ab3189b7a8a4, type: 2}
   m_PatienceWeatherData: []

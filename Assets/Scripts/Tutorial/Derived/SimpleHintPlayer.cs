@@ -3,13 +3,15 @@ using Isometric.Tutorial;
 
 public class SimpleHintPlayer : SimpleHintTarget
 {
-    private void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         GlobalEventHolder.OnPlayerStartedMoving += HideHint;
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
+        base.OnDisable();
         GlobalEventHolder.OnPlayerStartedMoving -= HideHint;
     }
 }

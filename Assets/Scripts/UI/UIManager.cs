@@ -797,7 +797,7 @@ namespace Isometric.UI
             ShopUIManager shopUIManager = GetPopup<ShopUIManager>();
             if (shopUIManager != null)
             {
-                OpenPopup<ShopUIManager>(isOnMenu, true);
+                OpenPopup<ShopUIManager>(isOnMenu, isOnMenu);
             }
             else
             {

@@ -1148,6 +1148,8 @@ namespace Isometric.Customer
             m_WaitingUIController.StopVibrating();
             m_WaitingUIController.SetActiveState(false);
 
+            transform.position = m_CurrentNode.transform.position;
+          
             PathNode startNode = CustomerManager.GetExitNode();
             PathTraverserExtension.StopTargetImmediately(transform);
             PathTraverserExtension.MoveTarget(transform, m_CurrentNode, startNode, m_WalkSpeed, OnGoingToNodeLeavingImmediately, OnReachedNodeLeftImmediately);

@@ -5,6 +5,7 @@ using Arc;
 using Isometric.Sound;
 using Isometric.Tutorial;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace Isometric.UI
@@ -22,20 +23,19 @@ namespace Isometric.UI
         [SerializeField] PlayDoTweenSequence m_ClosingSequence;
         [SerializeField] GameObject m_InternetPopup;
 
+        [SerializeField] UnityEvent m_OnInternetAvailable;
+        [SerializeField] UnityEvent m_OnInternetNotAvailable;
+
         private bool m_IsPopupOpened;
+        private bool m_IsInternetStatusInitialized;
         private bool m_IsInternetAvailable;
         private Coroutine m_InternetCheckRoutine;
 
         private void Awake()
         {
-            if (s_Instance == null)
+            if (s_Instance != this)
             {
                 s_Instance = this;
-                DontDestroyOnLoad(gameObject);
-            }
-            else if (s_Instance != this)
-            {
-                Destroy(gameObject);
             }
         }
 
@@ -79,20 +79,23 @@ namespace Isometric.UI
         {
             bool isAvailable = IsInternetAvailable();
 
-            if (m_IsInternetAvailable == isAvailable)
+            if (m_IsInternetStatusInitialized && m_IsInternetAvailable == isAvailable)
                 return;
 
+            m_IsInternetStatusInitialized = true;
             m_IsInternetAvailable = isAvailable;
 
             if (m_IsInternetAvailable)
             {
                 ClosePopup(null);
                 Time.timeScale = 1f;
+                m_OnInternetAvailable?.Invoke();
             }
             else
             {
                 OpenPopup(null);
                 Time.timeScale = 0f;
+                m_OnInternetNotAvailable?.Invoke();
             }
         }
 

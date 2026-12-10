@@ -21,7 +21,7 @@ namespace Isometric.PathSystem
 
         private static List<TargetData> s_Targets = new List<TargetData>();
 
-        /// <summary>
+        /*/// <summary>
         /// Move target from nodeA to nodeB (Shortest Path)
         /// </summary>
         /// <param name="onTravelToNode"> Called when traveling to from node to next node
@@ -162,6 +162,109 @@ namespace Isometric.PathSystem
                         onComplete?.Invoke(nodeB);
                     });
 
+                }
+                else
+                {
+                    Debug.LogWarning("Target is already traversing path");
+                }
+            }
+            else
+            {
+                Debug.LogError("The nodes do not have the same PathController!");
+            }
+        }*/
+
+
+
+        public static void MoveTarget(Transform target, PathNode nodeA, PathNode nodeB, float speed,
+                                Action<PathNode, PathNode> onTravelToNode,
+                                Action<PathNode> onComplete)
+        {
+            // Forward to the full overload to avoid duplicate code
+            MoveTarget(target, nodeA, nodeB, speed, onTravelToNode, null, onComplete);
+        }
+
+        public static void MoveTarget(Transform target, PathNode nodeA, PathNode nodeB, float speed,
+                                        Action<PathNode, PathNode> onTravelToNode,
+                                        Action<float> onTravelToNodeDistance,
+                                        Action<PathNode> onComplete)
+        {
+            if (nodeA.PathController == nodeB.PathController)
+            {
+                if (s_Targets.Find((x) => x.Target == target) == null)
+                {
+                    Sequence moveSequence = DOTween.Sequence();
+
+                    TargetData targetData = new TargetData();
+                    targetData.Target = target;
+                    targetData.Sequence = moveSequence;
+                    targetData.ShouldStop = false;
+                    targetData.BaseSpeed = speed;
+                    s_Targets.Add(targetData);
+
+                    PathController pathController = nodeA.PathController;
+                    List<PathNode> pathNodes = pathController.GetPath(nodeA, nodeB);
+
+                    if (pathNodes.Count > 1)
+                    {
+                        for (int i = 1; i < pathNodes.Count; i++)
+                        {
+                            int temI = i;
+
+                            // Use target.position for the first segment, and node positions for the rest
+                            Vector2 node1Position = (i == 1)
+                                ? (Vector2)target.position
+                                : (Vector2)pathNodes[i - 1].transform.position;
+                            Vector2 node2Position = pathNodes[i].transform.position;
+
+                            float distance = Vector2.Distance(node1Position, node2Position);
+                            float duration = distance / speed;
+
+                            moveSequence.Append(
+                                targetData.Target.DOMove(node2Position, duration)
+                                .SetEase(Ease.Linear)
+                                .OnStart(() =>
+                                {
+                                    onTravelToNode?.Invoke(pathNodes[temI - 1], pathNodes[temI]);
+                                    onTravelToNodeDistance?.Invoke(distance);
+                                })
+                                .OnComplete(() =>
+                                {
+                                    if (targetData.ShouldStop)
+                                    {
+                                        s_Targets.Remove(targetData);
+                                        moveSequence.Kill();
+                                        onComplete?.Invoke(pathNodes[temI]);
+                                    }
+                                }));
+                        }
+                    }
+                    else if (pathNodes.Count == 1)
+                    {
+                        // Optional: If target is between nodes and moving to the single node in the path (nodeA == nodeB)
+                        Vector2 startPos = target.position;
+                        Vector2 endPos = pathNodes[0].transform.position;
+                        float distance = Vector2.Distance(startPos, endPos);
+
+                        if (distance > Mathf.Epsilon)
+                        {
+                            float duration = distance / speed;
+                            moveSequence.Append(
+                                targetData.Target.DOMove(endPos, duration)
+                                .SetEase(Ease.Linear)
+                                .OnStart(() =>
+                                {
+                                    onTravelToNode?.Invoke(pathNodes[0], pathNodes[0]);
+                                    onTravelToNodeDistance?.Invoke(distance);
+                                }));
+                        }
+                    }
+
+                    moveSequence.OnComplete(() =>
+                    {
+                        s_Targets.Remove(targetData);
+                        onComplete?.Invoke(nodeB);
+                    });
                 }
                 else
                 {

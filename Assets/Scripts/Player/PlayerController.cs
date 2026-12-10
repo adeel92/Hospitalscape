@@ -25,6 +25,7 @@ namespace Isometric.Player
         [SerializeField] SortingGroup m_SortingGroup;
         [SerializeField] float m_TaskFailureDelay = 1.5f;
         public UnityEvent OnPropertyUpgraded;
+        public UnityEvent OnPlayerTasksCanceled;
         public UnityEvent OnSpeedBoosterActivated;
         public UnityEvent OnSpeedBoosterDectivated;
         private string m_DefaultSortingLayer;
@@ -40,6 +41,8 @@ namespace Isometric.Player
         [SerializeField] float m_WalkBoosterSpeed;
         [SerializeField] List<float> m_GreetingReactionDelays = new();
         [SerializeField] float m_NoTaskReactionDelay = 10f;
+
+        private bool m_IsGameEnding = false;
 
         public void SetupForMenu()
         {
@@ -91,6 +94,8 @@ namespace Isometric.Player
             m_TaskTarget.OnReachedTargetNode += OnReachedTargetNode;
             m_TaskTarget.OnGoingToNodeDistance += OnGoingToNodeDistance;
             m_TaskTarget.OnTaskComplete += OnTaskComplete;
+            m_TaskTarget.OnTaskCancled += OnTaskCancled;
+            m_TaskTarget.OnTaskImmediatelyCancled += OnTaskCancledImmediately;
             m_TaskTarget.OnNoMoreTasks += OnNoMoreTasks;
 
             GlobalEventHolder.OnWaitressSpeedBooster += OnManagerSpeedBooster;
@@ -107,6 +112,8 @@ namespace Isometric.Player
             m_TaskTarget.OnReachedTargetNode -= OnReachedTargetNode;
             m_TaskTarget.OnGoingToNodeDistance -= OnGoingToNodeDistance;
             m_TaskTarget.OnTaskComplete -= OnTaskComplete;
+            m_TaskTarget.OnTaskCancled -= OnTaskCancled;
+            m_TaskTarget.OnTaskImmediatelyCancled -= OnTaskCancledImmediately;
             m_TaskTarget.OnNoMoreTasks -= OnNoMoreTasks;
 
             GlobalEventHolder.OnWaitressSpeedBooster -= OnManagerSpeedBooster;
@@ -219,6 +226,28 @@ namespace Isometric.Player
             }
         }
 
+        private void OnTaskCancled()
+        {
+            OnPlayerTasksCanceled?.Invoke();
+        }
+
+        private void OnTaskCancledImmediately()
+        {
+            if (m_IsGameEnding == false)
+            {
+                OnPlayerTasksCanceled?.Invoke();
+                m_AnimatorController.PlayIdle();
+                /* if (m_TaskTarget.GetCurrentNode() != null && m_TaskTarget.GetCurrentNode().TryGetComponent(out PlayerIdleMarker idleMarker))
+                {
+                    m_AnimatorController.PlayIdleRight();
+                }
+                else
+                {
+                    m_AnimatorController.PlayIdle();
+                } */
+            }
+        }
+
 
         private void OnNoMoreTasks()
         {
@@ -264,6 +293,8 @@ namespace Isometric.Player
 
         private void OnGameWon()
         {
+            m_IsGameEnding = true;
+
             GlobalEventHolder.OnCurrentTaskTargetCancleImmediately?.Invoke();
             if(WaitForGreetingReactionCoroutine != null)
             {
@@ -283,6 +314,8 @@ namespace Isometric.Player
 
         private void OnGameLost()
         {
+            m_IsGameEnding = true;
+
             GlobalEventHolder.OnCurrentTaskTargetCancleImmediately?.Invoke();
             if(WaitForGreetingReactionCoroutine != null)
             {

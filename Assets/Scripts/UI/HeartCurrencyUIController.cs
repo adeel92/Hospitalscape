@@ -245,7 +245,8 @@ namespace Isometric.UI
                 }
 
                 TimeSpan time = TimeSpan.FromSeconds(seconds);
-                m_FillTimerText.text = string.Format("{0:D2}:{1:D2}", time.Minutes, time.Seconds);
+                // m_FillTimerText.text = string.Format("{0:D2}:{1:D2}", time.Minutes, time.Seconds);
+                m_FillTimerText.text = $"{time.Minutes}m {time.Seconds:D2}s";
             }
             else
             {
