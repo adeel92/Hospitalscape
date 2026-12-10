@@ -40,7 +40,7 @@ namespace Isometric.UI
         {
             m_IsSoundOn = DataManager.GetBool(SoundCategroy.Sound.ToString(), true);   //mrcHefF
             m_IsMusicOn = DataManager.GetBool(SoundCategroy.Music.ToString(), true);   //mrcHefF
-            m_IsVibrationOn = DataManager.GetBool(VibrationCategory.Vibration.ToString(), false);   //mrcHefF
+            m_IsVibrationOn = DataManager.GetBool(VibrationCategory.Vibration.ToString(), true);   //mrcHefF
 
             if(m_IsSoundOn)
             {

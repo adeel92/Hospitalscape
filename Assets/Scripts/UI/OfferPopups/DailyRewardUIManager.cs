@@ -8,6 +8,7 @@ using NaughtyAttributes;
 using Arc;
 using Isometric.Data;
 using Isometric.Sound;
+using UnityEngine.Events;
 
 namespace Isometric.UI
 {
@@ -30,7 +31,12 @@ namespace Isometric.UI
         /* [SerializeField] ParticleSystem m_AuraEffect;
         [SerializeField] ParticleSystem m_CollectRewardEffect; */
         [SerializeField] int m_PopupEnableAfterLevelIndex;
-
+        
+        [Space]
+        [SerializeField] UnityEvent m_OnRewardClaimed;
+        [SerializeField] UnityEvent m_OnRewardShown;
+        [SerializeField] UnityEvent m_OnRewardCollected;
+        
         [Space]
         [SerializeField] PlayDoTweenSequence m_OpeningSequence;
         [SerializeField] PlayDoTweenSequence m_ClosingSequence;
@@ -277,6 +283,7 @@ namespace Isometric.UI
                 UIManager.UIInteractionOff();
 
                 SoundManager.PlaySound(SoundType.MediumReward);
+                m_OnRewardClaimed?.Invoke();
                 // SoundManager.PlaySound(SoundType.TrumpetReward);
 
                 // m_PopupGiftAnimator.Play(m_PopupGiftAnimatorRewardState);
@@ -289,6 +296,7 @@ namespace Isometric.UI
                 {
                     // m_CollectRewardEffect.Play();
                     SoundManager.PlaySound(SoundType.Reward);
+                    m_OnRewardShown?.Invoke();
 
                     UIManager.SetRewardCollectionPopupMessage("Tap to Collect!", RewardCollectionTextPoistion.FarDownMiddle);
                     UIManager.OpenRewardCollectionPopup(m_CoinFirstReward, null,
@@ -302,6 +310,7 @@ namespace Isometric.UI
                         () =>
                         {
                             // m_PopupGiftAnimator.SetTrigger(m_PopupGiftAnimatorIdleTrigger);
+                            m_OnRewardCollected?.Invoke();
                             Setup();
                         });
                 }, m_GiftOpenRewardDelay);
@@ -354,6 +363,7 @@ namespace Isometric.UI
                 DataManager.SaveData();
 
                 SoundManager.PlaySound(SoundType.MediumReward);
+                m_OnRewardClaimed?.Invoke();
                 // SoundManager.PlaySound(SoundType.TrumpetReward);
                 // m_PopupGiftAnimator.Play(m_PopupGiftAnimatorRewardState);
                 // m_PopupBackgroundAnimator.Play(m_PopupBackgroundAnimatorRewardState);
@@ -363,6 +373,7 @@ namespace Isometric.UI
                 {
                     // m_CollectRewardEffect.Play();
                     SoundManager.PlaySound(SoundType.Reward);
+                    m_OnRewardShown?.Invoke();
 
                     UIManager.SetRewardCollectionPopupMessage("Tap to Collect!", RewardCollectionTextPoistion.FarDownMiddle);
                     UIManager.OpenRewardCollectionPopup(coins, gems,
@@ -376,6 +387,7 @@ namespace Isometric.UI
                         () =>
                         {
                             // m_PopupGiftAnimator.SetTrigger(m_PopupGiftAnimatorIdleTrigger);
+                            m_OnRewardCollected?.Invoke();
                             Setup();
                         });
                 }, m_GiftOpenRewardDelay);

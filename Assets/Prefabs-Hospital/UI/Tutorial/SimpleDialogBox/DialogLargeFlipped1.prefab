@@ -157,6 +157,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7874600000954412548}
   - component: {fileID: 9058151973814943541}
+  - component: {fileID: 2666765804143715597}
   m_Layer: 5
   m_Name: DialogLargeFlipped1
   m_TagString: Untagged
@@ -281,6 +282,76 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2666765804143715597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7236399667326520687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2de2c303a052f4c9e3581db95f187c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  callType: 2
+  ignoreTimeScale: 1
+  killOnDisable: 0
+  shouldLoop: 0
+  loopType: 0
+  loopCount: -1
+  tweensInfo:
+  - insertionType: 0
+    insertPostion: 0
+    tweenType: 2
+    targetTransform: {fileID: 5765167095005062503}
+    targetRectTransform: {fileID: 0}
+    easeType: 27
+    duration: 0.25
+    delay: 0
+    useStartTransformTweenValue: 1
+    startTransformTweenValue: {x: 0.7, y: 0.7, z: 0.7}
+    endTransformTweenValue: {x: 1, y: 1, z: 1}
+    isLocal: 0
+    useStartFadeTweenValue: 0
+    startFadeTweenValue: 0
+    endFadeTweenValue: 0
+    useForAllChilds: 0
+    useForAllInactiveChilds: 0
+    tweenCallBacksContainer:
+      CallBacksInfo: []
+    callback:
+      m_PersistentCalls:
+        m_Calls: []
+    interval: 0
+  - insertionType: 0
+    insertPostion: 0.1
+    tweenType: 2
+    targetTransform: {fileID: 4828894601272358805}
+    targetRectTransform: {fileID: 0}
+    easeType: 27
+    duration: 0.35
+    delay: 0
+    useStartTransformTweenValue: 1
+    startTransformTweenValue: {x: 0, y: 0, z: 0}
+    endTransformTweenValue: {x: 1, y: 1, z: 1}
+    isLocal: 0
+    useStartFadeTweenValue: 0
+    startFadeTweenValue: 0
+    endFadeTweenValue: 0
+    useForAllChilds: 0
+    useForAllInactiveChilds: 0
+    tweenCallBacksContainer:
+      CallBacksInfo: []
+    callback:
+      m_PersistentCalls:
+        m_Calls: []
+    interval: 0
+  SequenceCallBacksInfo:
+    CallBacksInfo: []
+  editorPreviewInvokeCallbacks: 0
+  editorPreviewSpeed: 1
+  editorPreviewLoop: 0
 --- !u!1 &8591527221762804026
 GameObject:
   m_ObjectHideFlags: 0

@@ -242,9 +242,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -430, y: 8}
+  m_AnchoredPosition: {x: -536, y: -190}
   m_SizeDelta: {x: 408.59, y: 408.59}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!1 &7556393884781502016
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,7 +255,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1430145450582522076}
   - component: {fileID: 4784494201688134130}
-  - component: {fileID: 6712677074941813018}
+  - component: {fileID: 5585827319584311143}
   - component: {fileID: 8631919611326124970}
   m_Layer: 5
   m_Name: DialogSmallFlipped1
@@ -295,7 +295,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7556393884781502016}
   m_CullTransparentMesh: 1
---- !u!114 &6712677074941813018
+--- !u!114 &5585827319584311143
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -304,31 +304,67 @@ MonoBehaviour:
   m_GameObject: {fileID: 7556393884781502016}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2588865075a82b34aa29c2c2ac92d946, type: 3}
+  m_Script: {fileID: 11500000, guid: da2de2c303a052f4c9e3581db95f187c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  editComment: 0
-  comment: 
-  callType: 1
-  tweens:
-  - tweenType: 3
-    easeType: 27
-    playFromStartValue: 1
-    startTransformTweenValue: {x: -0.4, y: 0.4, z: 0.4}
-    endTransformTweenValue: {x: -0.5, y: 0.5, z: 0.5}
-    isLocal: 0
-  useFade: 0
-  fadeTween: 0
-  startFadeTweenValue: 0
-  endFadeTweenValue: 1
-  useForAllChilds: 0
-  durationType: 0
-  duration: 0.3
-  delay: 0
+  callType: 2
+  ignoreTimeScale: 1
+  killOnDisable: 0
   shouldLoop: 0
   loopType: 0
-  ignoreTimeScale: 0
-  callbacks: []
+  loopCount: -1
+  tweensInfo:
+  - insertionType: 0
+    insertPostion: 0
+    tweenType: 2
+    targetTransform: {fileID: 1430145450582522076}
+    targetRectTransform: {fileID: 0}
+    easeType: 27
+    duration: 0.25
+    delay: 0
+    useStartTransformTweenValue: 1
+    startTransformTweenValue: {x: 0, y: 0, z: 0}
+    endTransformTweenValue: {x: 0.5, y: 0.5, z: 0.5}
+    isLocal: 0
+    useStartFadeTweenValue: 0
+    startFadeTweenValue: 0
+    endFadeTweenValue: 0
+    useForAllChilds: 0
+    useForAllInactiveChilds: 0
+    tweenCallBacksContainer:
+      CallBacksInfo: []
+    callback:
+      m_PersistentCalls:
+        m_Calls: []
+    interval: 0
+  - insertionType: 0
+    insertPostion: 0.1
+    tweenType: 2
+    targetTransform: {fileID: 8025861021187635079}
+    targetRectTransform: {fileID: 0}
+    easeType: 27
+    duration: 0.35
+    delay: 0
+    useStartTransformTweenValue: 1
+    startTransformTweenValue: {x: 0, y: 0, z: 0}
+    endTransformTweenValue: {x: 1, y: 1, z: 1}
+    isLocal: 0
+    useStartFadeTweenValue: 0
+    startFadeTweenValue: 0
+    endFadeTweenValue: 0
+    useForAllChilds: 0
+    useForAllInactiveChilds: 0
+    tweenCallBacksContainer:
+      CallBacksInfo: []
+    callback:
+      m_PersistentCalls:
+        m_Calls: []
+    interval: 0
+  SequenceCallBacksInfo:
+    CallBacksInfo: []
+  editorPreviewInvokeCallbacks: 0
+  editorPreviewSpeed: 1
+  editorPreviewLoop: 0
 --- !u!82 &8631919611326124970
 AudioSource:
   m_ObjectHideFlags: 0
@@ -609,15 +645,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3893693068467626459, guid: b1ce9052bea267e43b2604bcc9f87300, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -107
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3893693068467626459, guid: b1ce9052bea267e43b2604bcc9f87300, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -53
+      value: 148
       objectReference: {fileID: 0}
     - target: {fileID: 3893693068467626459, guid: b1ce9052bea267e43b2604bcc9f87300, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 50
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3893693068467626459, guid: b1ce9052bea267e43b2604bcc9f87300, type: 3}
       propertyPath: m_LocalRotation.w
