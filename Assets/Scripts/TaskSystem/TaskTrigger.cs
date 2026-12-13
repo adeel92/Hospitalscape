@@ -109,7 +109,7 @@ namespace Isometric.TaskSystem
             m_TasksNumberData.RemoveAll((x ) => x.TaskTargetType == taskTargetType);
         }
 
-        public void AddTaskNumber(TaskTargetType taskTargetType, int taskNumber)
+        public void AddTaskNumber(TaskTargetType taskTargetType, int taskNumber, bool isLatestTask)
         {
             TaskNumberPrefabData prefabData = m_TaskNumberPrefabs.Find((x) => x.TaskTargetType == taskTargetType);
             if (prefabData != null)
@@ -125,6 +125,11 @@ namespace Isometric.TaskSystem
                 taskNumberData.TaskPrefab = taskNumberPrefab.gameObject;
 
                 m_TasksNumberData.Add(taskNumberData);
+
+                if(taskNumberPrefab.TryGetComponent(out TaskNumberCarrier taskNumberCarrier))
+                {
+                    taskNumberCarrier.Setup(isLatestTask);
+                }
             }
             else
             {

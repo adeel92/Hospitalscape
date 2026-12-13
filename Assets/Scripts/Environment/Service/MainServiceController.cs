@@ -359,8 +359,8 @@ namespace Isometric.Environment
                         m_CurrentOrderItems.Add(order);
                     }
 
-                    m_OrderUIController.CleanPreviousOrders();
-                    List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrder.OrdersConsumable, currentCustomer.GetSalonFirstOrder());
+                    m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.None);
+                    List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrder.OrdersConsumable, currentCustomer.GetSalonFirstOrder(), MainServiceOrderUIController.OrderStatus.New);
 
                     for (int i = 0; i < m_CurrentOrdersInfo.Count && i < uiOrderPositions.Count; i++)
                     {
@@ -428,7 +428,7 @@ namespace Isometric.Environment
 
                     if (m_CurrentOrdersInfo.TrueForAll((x) => x.HasBeenServed))
                     {
-                        m_OrderUIController.CleanPreviousOrders();
+                        m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.Complete);
                         m_IsCustomerWaitingToBeServed = false;
 
                         float fillFrom = m_TotalCurrentOrders == 0 ? 0 : (float)(m_OrderIndexNumber - 1) / (float)m_TotalCurrentOrders;
@@ -458,8 +458,8 @@ namespace Isometric.Environment
                     }
                     else if (hasBeenServedSomething == true)
                     {
-                        m_OrderUIController.CleanPreviousOrders();
-                        List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrders, m_CustomerHandler.GetCurrentCustomer().GetSalonFirstOrder());
+                        m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.None);
+                        List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrders, m_CustomerHandler.GetCurrentCustomer().GetSalonFirstOrder(), MainServiceOrderUIController.OrderStatus.Update);
 
                         int uiOrderCount = 0;
                         for (int i = 0; i < m_CurrentOrdersInfo.Count && uiOrderCount < uiOrderPositions.Count; i++)
@@ -693,7 +693,7 @@ namespace Isometric.Environment
 
         public void CleanPreviousOrders()
         {
-            m_OrderUIController.CleanPreviousOrders();
+            m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.Complete);
         }
 
         public void AddToRevenue(int revenue)
@@ -751,7 +751,7 @@ namespace Isometric.Environment
 
                 if (m_CurrentOrdersInfo.TrueForAll((x) => x.HasBeenServed))
                 {
-                    m_OrderUIController.CleanPreviousOrders();
+                    m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.Complete);
                     m_IsCustomerWaitingToBeServed = false;
 
                     float fillFrom = m_TotalCurrentOrders == 0 ? 0 : (float)(m_OrderIndexNumber - 1) / (float)m_TotalCurrentOrders;
@@ -775,8 +775,8 @@ namespace Isometric.Environment
                 }
                 else if (hasBeenServedSomething == true)
                 {
-                    m_OrderUIController.CleanPreviousOrders();
-                    List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrders, m_CustomerHandler.GetCurrentCustomer().GetSalonFirstOrder());
+                    m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.None);
+                    List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrders, m_CustomerHandler.GetCurrentCustomer().GetSalonFirstOrder(), MainServiceOrderUIController.OrderStatus.Update);
 
                     int uiOrderCount = 0;
                     for (int i = 0; i < m_CurrentOrdersInfo.Count && uiOrderCount < uiOrderPositions.Count; i++)

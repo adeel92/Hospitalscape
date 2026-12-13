@@ -164,7 +164,7 @@ namespace Isometric.TaskSystem
                 task.TaskOrder = 0;
                 taskTarget.m_Tasks.Add(task);
                 s_CurrentTaskTarget.ClearTasksNumber();
-                s_CurrentTaskTarget.UpdateTasksNumber();
+                s_CurrentTaskTarget.UpdateTasksNumber(true);
 
                 s_CurrentTaskTarget.PlayTask();
             }
@@ -182,7 +182,7 @@ namespace Isometric.TaskSystem
                 Task task = tasks[0];
                 ClearTasksNumber();
                 tasks.RemoveAt(0);
-                UpdateTasksNumber();
+                UpdateTasksNumber(false);
                 m_IsRunningTask = false;
 
                 // mrcHefF
@@ -205,13 +205,19 @@ namespace Isometric.TaskSystem
             }
         }
 
-        public void UpdateTasksNumber()
+        public void UpdateTasksNumber(bool hasNewTask)
         {
             int i = 1;
             foreach (var task in m_Tasks)
             {
+                bool isLatestTask = false;
+                if(i == m_Tasks.Count && hasNewTask)
+                {
+                    isLatestTask = true;
+                }
+
                 task.TaskOrder = i;
-                task.TaskTrigger.AddTaskNumber(m_Type, task.TaskOrder);
+                task.TaskTrigger.AddTaskNumber(m_Type, task.TaskOrder, isLatestTask);
                 i++;
             }
         }
@@ -227,7 +233,7 @@ namespace Isometric.TaskSystem
             m_HasStartedFirstTask = false;
             ClearTasksNumber();
             m_Tasks.Clear();
-            UpdateTasksNumber();
+            UpdateTasksNumber(false);
             PathTraverserExtension.StopTarget(transform);
             
             OnTaskCancled?.Invoke();
@@ -239,7 +245,7 @@ namespace Isometric.TaskSystem
             m_HasStartedFirstTask = false;
             ClearTasksNumber();
             m_Tasks.Clear();
-            UpdateTasksNumber();
+            UpdateTasksNumber(false);
             PathTraverserExtension.StopTargetImmediately(transform);
 
             OnTaskImmediatelyCancled?.Invoke();

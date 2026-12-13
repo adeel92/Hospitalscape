@@ -1,3 +1,4 @@
+using Isometric;
 using NaughtyAttributes;
 using UnityEngine;
 
@@ -10,6 +11,12 @@ public class AnimatorStatePlayer : MonoBehaviour
 
     public void PlayTrigger(string triggerName)
     {
+        if (!gameObject.activeInHierarchy || !enabled)
+        {
+            Debug.LogWarning($"Either gameobj is inactive in the hierachy or its {nameof(AnimatorStatePlayer)} component!", this);
+            return;
+        }
+
         if (!HasParameter(triggerName, AnimatorControllerParameterType.Trigger))
         {
             Debug.LogWarning($"Animator '{animator.name}' does not contain Trigger parameter '{triggerName}'.", this);
@@ -20,8 +27,29 @@ public class AnimatorStatePlayer : MonoBehaviour
         currentState = triggerName;
     }
 
+    /* public void PlayTriggerAfterDelay(string triggerName)
+    {
+        CoroutineManager.LateAction(() =>
+        {
+            if (!HasParameter(triggerName, AnimatorControllerParameterType.Trigger))
+            {
+                Debug.LogWarning($"Animator '{animator.name}' does not contain Trigger parameter '{triggerName}'.", this);
+                return;
+            }
+
+            animator.SetTrigger(triggerName);
+            currentState = triggerName;
+        }, 0.01f);
+    } */
+
     public void PlayBool(string parameterName)
     {
+        if (!gameObject.activeInHierarchy || !enabled)
+        {
+            Debug.LogWarning($"Either gameobj is inactive in the hierachy or its {nameof(AnimatorStatePlayer)} component!", this);
+            return;
+        }
+
         if (!HasParameter(parameterName, AnimatorControllerParameterType.Bool))
         {
             Debug.LogWarning($"Animator '{animator.name}' does not contain Bool parameter '{parameterName}'.", this);
@@ -68,6 +96,12 @@ public class AnimatorStatePlayer : MonoBehaviour
 
     public void PlayState(string stateName)
     {
+        if (!gameObject.activeInHierarchy || !enabled)
+        {
+            Debug.LogWarning($"Either gameobj is inactive in the hierachy or its {nameof(AnimatorStatePlayer)} component!", this);
+            return;
+        }
+
         if (!TryGetState(stateName, out int stateHash, out int layer))
         {
             Debug.LogWarning($"Animator '{animator.name}' does not contain state '{stateName}'.", this);

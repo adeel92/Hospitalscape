@@ -28,6 +28,7 @@ namespace Isometric.Customer
         public UnityEvent OnHappySurvedState;
         public UnityEvent OnEntered;
         public UnityEvent OnFirstOrderCounselingDone;
+        public UnityEvent OnLeave;
 
         [Header("---Apron---")]
         [SerializeField] CustomerApronController m_ApronController;

@@ -60,17 +60,23 @@ namespace Isometric.UI
         [SerializeField] Vector3 m_CollectableEndSize;
 
         [Header("---Key Collection---")]
-        [SerializeField] Image m_RequiredKeysFillImage;
+        // [SerializeField] Image m_RequiredKeysFillImage;
         [SerializeField] int m_RequiredKeysToOpenChestBoxReward;
         [SerializeField] TextMeshProUGUI m_NumberOfKeysText;
+        [SerializeField] TextMeshProUGUI m_RequiredNumberOfKeysText;
         [SerializeField] string m_OneKeyCollectionAnimatorState;
         [SerializeField] string m_TwoKeyCollectionAnimatorState;
         [SerializeField] string m_TransitionToCollectAnimatorState;
-        [SerializeField] string m_CollectChestRewardAnimatorState;
+        [SerializeField] string m_CollectGiftboxRewardAnimatorState;
+        [SerializeField] string m_GiftboxRewardAvailableAnimatorState;
+        [SerializeField] string m_CloseGiftboxAnimatorState;
         [SerializeField] GameObject m_KeyRewardCollectionButton;
         [SerializeField] GameObject m_TapToCollectText;
-        [SerializeField] ParticleSystem m_ChestBoxAuraEffect;
+        // [SerializeField] ParticleSystem m_ChestBoxAuraEffect;
         [SerializeField] List<KeyCollectionReward> m_KeyCollectionRewards;
+
+        [SerializeField] UnityEvent m_OnGiftboxClosingStart;
+        [SerializeField] UnityEvent m_OnKeyRewardScreenDisabled;
 
 
         int m_VideoCoins = 0;
@@ -302,25 +308,36 @@ namespace Isometric.UI
         {
             if (m_HasKey1 && m_HasKey2)
             {
-                m_NumberOfKeysText.text = (DataManager.KeyCurrency - 2) + "/" + m_RequiredKeysToOpenChestBoxReward;
+                m_NumberOfKeysText.text = (DataManager.KeyCurrency - 2).ToString();
+                m_RequiredNumberOfKeysText.text = "/" + m_RequiredKeysToOpenChestBoxReward;
                 SetChsetSettings();
-                GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_TwoKeyCollectionAnimatorState, () =>
+                SoundManager.PlaySound(SoundType.CameraWhoosh);
+                GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_TransitionToCollectAnimatorState, () =>
                 {
-                    SetForCollection();
+                    GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_TwoKeyCollectionAnimatorState, () =>
+                    {
+                        SetForCollection();
+                    });
                 });
             }
             else if (m_HasKey1)
             {
-                m_NumberOfKeysText.text = (DataManager.KeyCurrency - 1) + "/" + m_RequiredKeysToOpenChestBoxReward;
+                m_NumberOfKeysText.text = (DataManager.KeyCurrency - 1).ToString();
+                m_RequiredNumberOfKeysText.text = "/" + m_RequiredKeysToOpenChestBoxReward;
                 SetChsetSettings();
-                GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_OneKeyCollectionAnimatorState, () =>
+                SoundManager.PlaySound(SoundType.CameraWhoosh);
+                GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_TransitionToCollectAnimatorState, () =>
                 {
-                    SetForCollection();
+                    GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_OneKeyCollectionAnimatorState, () =>
+                    {
+                        SetForCollection();
+                    });
                 });
             }
             else if (DataManager.KeyCurrency >= m_RequiredKeysToOpenChestBoxReward)
             {
                 SetChsetSettings();
+                SoundManager.PlaySound(SoundType.CameraWhoosh);
                 GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_TransitionToCollectAnimatorState, () =>
                 {
                     SetForCollection();
@@ -338,16 +355,17 @@ namespace Isometric.UI
             m_WonPanel.SetActive(false);
             m_CharacterPanel.SetActive(false);
             m_OuterParticles.SetActive(false);
-            float factor = (float)DataManager.KeyCurrency / m_RequiredKeysToOpenChestBoxReward;
+            /* float factor = (float)DataManager.KeyCurrency / m_RequiredKeysToOpenChestBoxReward;
             float fillAmount = Mathf.Clamp(factor, 0f, 1f);
-            m_RequiredKeysFillImage.fillAmount = fillAmount;
+            m_RequiredKeysFillImage.fillAmount = fillAmount; */
         }
 
         private void SetForCollection()
         {
             if (DataManager.KeyCurrency >= m_RequiredKeysToOpenChestBoxReward)
             {
-                m_ChestBoxAuraEffect.Play();
+                m_OpeningAnimator.Play(m_GiftboxRewardAvailableAnimatorState);
+                // m_ChestBoxAuraEffect.Play();
                 UIManager.UIInteractionOn();
                 m_TapToCollectText.SetActive(true);
                 m_KeyRewardCollectionButton.SetActive(true);
@@ -357,6 +375,7 @@ namespace Isometric.UI
             {
                 CoroutineManager.LateActionRealTime(() =>
                 {
+                    m_OnKeyRewardScreenDisabled?.Invoke();
                     UIManager.RestartGame();
                 }, 1);
             }
@@ -395,11 +414,12 @@ namespace Isometric.UI
                 DataManager.KeyCurrency -= m_RequiredKeysToOpenChestBoxReward;
                 DataManager.SaveData();
 
-                SoundManager.PlaySound(SoundType.MediumReward);
+                SoundManager.PlaySound(SoundType.ButtonDown);
 
                 UIManager.UIInteractionOff();
-                GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_CollectChestRewardAnimatorState, () =>
+                GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_CollectGiftboxRewardAnimatorState, () =>
                 {
+                    SoundManager.PlaySound(SoundType.MediumReward);
                     UIManager.SetRewardCollectionPopupMessage("Tap to Collect!", RewardCollectionTextPoistion.FarDownMiddle);
                     UIManager.OpenRewardCollectionPopup(coins, gems,
                         null, null, null, speedBooster, null,
@@ -409,10 +429,16 @@ namespace Isometric.UI
                         },
                         () =>
                         {
-                            CoroutineManager.LateActionRealTime(() =>
+                            m_OnGiftboxClosingStart?.Invoke();
+                            GlobalFunctions.PlayAnimationWithCallbackUpdate(this, m_OpeningAnimator, m_CloseGiftboxAnimatorState, () =>
+                            {
+                                m_OnKeyRewardScreenDisabled?.Invoke();
+                                UIManager.RestartGame();
+                            });
+                            /* CoroutineManager.LateActionRealTime(() =>
                             {
                                 UIManager.RestartGame();
-                            },1);
+                            },1); */
                         });
                 });
             }
@@ -420,6 +446,7 @@ namespace Isometric.UI
             {
                 CoroutineManager.LateActionRealTime(() =>
                 {
+                    m_OnKeyRewardScreenDisabled?.Invoke();
                     UIManager.RestartGame();
                 }, 1);
             }
@@ -427,19 +454,22 @@ namespace Isometric.UI
 
         public void OnAnimationCallbackOneKey()
         {
-            m_NumberOfKeysText.text = (DataManager.KeyCurrency) + "/" + m_RequiredKeysToOpenChestBoxReward;
+            m_NumberOfKeysText.text = (DataManager.KeyCurrency).ToString();
+            m_RequiredNumberOfKeysText.text = "/" + m_RequiredKeysToOpenChestBoxReward;
             SoundManager.PlaySound(SoundType.Coin);
         }
 
         public void OnAnimationCallbackTwoKey_FirstKeyCollection()
         {
-            m_NumberOfKeysText.text = (DataManager.KeyCurrency - 1) + "/" + m_RequiredKeysToOpenChestBoxReward;
+            m_NumberOfKeysText.text = (DataManager.KeyCurrency - 1).ToString();
+            m_RequiredNumberOfKeysText.text = "/" + m_RequiredKeysToOpenChestBoxReward;
             SoundManager.PlaySound(SoundType.Coin);
         }
 
         public void OnAnimationCallbackTwoKey_SecondKeyCollection()
         {
-            m_NumberOfKeysText.text = (DataManager.KeyCurrency) + "/" + m_RequiredKeysToOpenChestBoxReward;
+            m_NumberOfKeysText.text = (DataManager.KeyCurrency).ToString();
+            m_RequiredNumberOfKeysText.text = "/" + m_RequiredKeysToOpenChestBoxReward;
             SoundManager.PlaySound(SoundType.Coin);
         }
 

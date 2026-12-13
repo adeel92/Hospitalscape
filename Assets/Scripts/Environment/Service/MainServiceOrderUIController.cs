@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using Isometric.Data;
+using UnityEngine.Events;
 
 namespace Isometric.Environment
 {
@@ -14,13 +15,18 @@ namespace Isometric.Environment
             public int Quantity;
             public GameObject Holder;
             public List<Transform> HoldingTransfroms;
+
+            public UnityEvent OnNewOrder;
+            public UnityEvent OnOrderUpdate;
+            public UnityEvent OnOrderClose;
         }
 
 
         [SerializeField] List<OrderHolderInfo> m_OrderHoldersInfo;
+        [SerializeField] float m_CleanPreviousOrderDelay;
 
         //Returns the positions of the UI orders
-        public List<Vector3> SetOrders(List<DataConsumable> ordersConsumable, CustomerFirstOrderInfo firstOrder)
+        public List<Vector3> SetOrders(List<DataConsumable> ordersConsumable, CustomerFirstOrderInfo firstOrder, OrderStatus orderStatus)
         {
             OrderHolderInfo orderHolderInfo = m_OrderHoldersInfo.Find((x) => x.Quantity == ordersConsumable.Count);
             if (orderHolderInfo != null)
@@ -44,6 +50,19 @@ namespace Isometric.Environment
                 }
 
                 orderHolderInfo.Holder.SetActive(true);
+
+                switch (orderStatus)
+                {
+                    case OrderStatus.New:
+                    Debug.Log($"ADEEL SETORDERS 1");
+                    orderHolderInfo.OnNewOrder?.Invoke();
+                    break;
+
+                    case OrderStatus.Update:
+                    Debug.Log($"ADEEL SETORDERS 2");
+                    orderHolderInfo.OnOrderUpdate?.Invoke();
+                    break;
+                }
 
                 return positions;
             }
@@ -78,20 +97,45 @@ namespace Isometric.Environment
             return null;
         } */
 
-        public void CleanPreviousOrders()
+        public void CleanPreviousOrders(OrderStatus orderStatus)
         {
             foreach (var holderInfo in m_OrderHoldersInfo)
             {
-                foreach (var holdingTransform in holderInfo.HoldingTransfroms)
+                if(orderStatus == OrderStatus.Complete)
                 {
-                    for (int i = holdingTransform.childCount - 1; i >= 0; i--)
+                    holderInfo.OnOrderClose?.Invoke();
+                    CoroutineManager.LateAction(() =>
                     {
-                        Destroy(holdingTransform.GetChild(i).gameObject);
-                    }
-                }
+                        foreach (var holdingTransform in holderInfo.HoldingTransfroms)
+                        {
+                            for (int i = holdingTransform.childCount - 1; i >= 0; i--)
+                            {
+                                Destroy(holdingTransform.GetChild(i).gameObject);
+                            }
+                        }
 
-                holderInfo.Holder.SetActive(false);
+                        holderInfo.Holder.SetActive(false); 
+                    }, m_CleanPreviousOrderDelay);
+                }
+                else
+                {
+                    foreach (var holdingTransform in holderInfo.HoldingTransfroms)
+                    {
+                        for (int i = holdingTransform.childCount - 1; i >= 0; i--)
+                        {
+                            Destroy(holdingTransform.GetChild(i).gameObject);
+                        }
+                    }
+
+                    holderInfo.Holder.SetActive(false);   
+                }
             }
+        }
+
+        public enum OrderStatus
+        {
+            None,
+            New, Update, Complete
         }
     }
 }

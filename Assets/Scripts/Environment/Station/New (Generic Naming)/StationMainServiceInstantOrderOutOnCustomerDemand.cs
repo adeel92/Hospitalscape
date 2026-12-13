@@ -174,9 +174,11 @@ namespace Isometric.Environment
         {
             m_IsStationOpen = true;
             // m_TaskTrigger.enabled = true;
-            ShowCustomerDemandedOrdersUI();
-            DisplayOutputOrders();
             OnStationOpen?.Invoke();
+            DisplayOutputOrders();
+
+            // Must put below snippet after OnStationOpen invoking
+            ShowCustomerDemandedOrdersUI(MainServiceOrderUIController.OrderStatus.New);
         }
         private void CloseStation()
         {
@@ -187,7 +189,7 @@ namespace Isometric.Environment
             OnStationClose?.Invoke();
         }
 
-        private void ShowCustomerDemandedOrdersUI()
+        private void ShowCustomerDemandedOrdersUI(MainServiceOrderUIController.OrderStatus orderStatus)
         {
             if (m_CurrentCustomer != null)
             {
@@ -197,13 +199,29 @@ namespace Isometric.Environment
                     currentOrders.Add(outputOrderInfo.CustomerDemandedOrderType);
                 }
 
-                m_OrderUIController.CleanPreviousOrders();
-                m_OrderUIController.SetOrders(currentOrders, m_CurrentCustomerFirstOrderInfo);
+                MainServiceOrderUIController.OrderStatus cleanOrderStatus = MainServiceOrderUIController.OrderStatus.None;
+                MainServiceOrderUIController.OrderStatus setOrderStatus = MainServiceOrderUIController.OrderStatus.None;
+
+                switch (orderStatus)
+                {
+                    case MainServiceOrderUIController.OrderStatus.New:
+                    cleanOrderStatus = MainServiceOrderUIController.OrderStatus.None;
+                    setOrderStatus = MainServiceOrderUIController.OrderStatus.New;
+                    break;
+
+                    case MainServiceOrderUIController.OrderStatus.Update:
+                    cleanOrderStatus = MainServiceOrderUIController.OrderStatus.None;
+                    setOrderStatus = MainServiceOrderUIController.OrderStatus.Update;
+                    break;
+                }
+
+                m_OrderUIController.CleanPreviousOrders(cleanOrderStatus);
+                m_OrderUIController.SetOrders(currentOrders, m_CurrentCustomerFirstOrderInfo, setOrderStatus);
             }
         }
         private void HideCustomerDemandedOrdersUI()
         {
-            m_OrderUIController.CleanPreviousOrders();
+            m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.Complete);
         }
 
         private void DisplayOutputOrders()
@@ -282,7 +300,7 @@ namespace Isometric.Environment
                 if (HasAnyDemandedCustomer())
                 {
                     DisplayOutputOrders();
-                    ShowCustomerDemandedOrdersUI();
+                    ShowCustomerDemandedOrdersUI(MainServiceOrderUIController.OrderStatus.Update);
                 }
                 else
                 {

@@ -333,8 +333,8 @@ namespace Isometric.Environment
                         m_CurrentOrdersInfo.Add(info);
                     }
 
-                    m_OrderUIController.CleanPreviousOrders();
-                    List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(customerOrders.OrdersConsumable, m_CurrentSalonCustomer.GetSalonFirstOrder());
+                    m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.None);
+                    List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(customerOrders.OrdersConsumable, m_CurrentSalonCustomer.GetSalonFirstOrder(), MainServiceOrderUIController.OrderStatus.New);
 
                     for (int i = 0; i < m_CurrentOrdersInfo.Count && i < uiOrderPositions.Count; i++)
                     {
@@ -437,7 +437,7 @@ namespace Isometric.Environment
             {
                 CoroutineManager.LateAction(() =>
                 {
-                    m_OrderUIController.CleanPreviousOrders();
+                    m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.Complete);
                     m_IsCustomerWaitingToBeServed = false;
                     StartDecidingFirstOrder(m_OnFirstOrderDecided);
                 }, m_InstantOrderCompleteDelay);
@@ -472,15 +472,15 @@ namespace Isometric.Environment
 
                     if (m_CurrentOrdersInfo.TrueForAll((x) => x.HasBeenServed))
                     {
-                        m_OrderUIController.CleanPreviousOrders();
+                        m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.Complete);
                         m_IsCustomerWaitingToBeServed = false;
                         StartDecidingFirstOrder(m_OnFirstOrderDecided);
                         m_TaskTrigger.SendTaskResult(TaskResult.Success);
                     }
                     else if (hasBeenServedSomething == true)
                     {
-                        m_OrderUIController.CleanPreviousOrders();
-                        List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrders, m_CurrentSalonCustomer.GetSalonFirstOrder());
+                        m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.None);
+                        List<Vector3> uiOrderPositions = m_OrderUIController.SetOrders(currentOrders, m_CurrentSalonCustomer.GetSalonFirstOrder(), MainServiceOrderUIController.OrderStatus.Update);
 
                         int uiOrderCount = 0;
                         for (int i = 0; i < m_CurrentOrdersInfo.Count && uiOrderCount < uiOrderPositions.Count; i++)

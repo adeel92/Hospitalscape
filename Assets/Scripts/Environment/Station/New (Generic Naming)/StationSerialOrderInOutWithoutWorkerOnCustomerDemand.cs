@@ -236,8 +236,8 @@ namespace Isometric.Environment
                 {
                     m_CurrentRequiredInputOrderInfo.Add(inputOrderInfo);
                     List<DataConsumable> requiredInputOrderTypes = m_CurrentRequiredInputOrderInfo.Select(x => x.InputOrderType).ToList();
-                    m_OrderUIController.CleanPreviousOrders();
-                    m_OrderUIController.SetOrders(requiredInputOrderTypes, null);
+                    m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.None);
+                    m_OrderUIController.SetOrders(requiredInputOrderTypes, null, MainServiceOrderUIController.OrderStatus.New);
                     break;
                 }
             }
@@ -304,7 +304,7 @@ namespace Isometric.Environment
         private void ResetRequiredInputOrders()
         {
             m_CurrentRequiredInputOrderInfo.Clear();
-            m_OrderUIController.CleanPreviousOrders();
+            m_OrderUIController.CleanPreviousOrders(MainServiceOrderUIController.OrderStatus.Complete);
         }        
         private void ResetPendingToProcessInputOrderInfo(PendingInputOrderInfo pendingInputOrderInfo)
         {

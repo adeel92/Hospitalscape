@@ -16,11 +16,11 @@ MonoBehaviour:
   m_EditKey: 0
   m_GameData:
     EditValues: 1
-    CoinCurrency: 62
+    CoinCurrency: 16400
     GemCurrency: 0
-    StarCurrency: 1
-    KeyCurrency: 2
-    HeartCurrency: 4
+    StarCurrency: 0
+    KeyCurrency: 0
+    HeartCurrency: 5
     HeartTimeCurrency: 0
     HeartRefillTime: 5
     CurrentMapType: 0
@@ -38,16 +38,16 @@ MonoBehaviour:
     EditGeneralData: 0
     GeneralData:
       GeneralInfo:
+      - Key: HeartTimeCurrency_LastTime
+        Value: 2026-12-11T18:56:40.5810357Z
       - Key: HeartCurrency_LastTime
-        Value: 2026-11-27T18:34:12.9122387Z
+        Value: 2026-12-11T18:56:41.8023550Z
       - Key: HeartCurrency_ShouldBeMinusOne
-        Value: False
-      - Key: NewCustomer1
         Value: True
       - Key: Notification_Upgrade_Player_0
-        Value: False
+        Value: True
       - Key: Notification_Upgrade_Player_1
-        Value: False
+        Value: True
       - Key: Notification_Upgrade_Hospital_Bed_0
         Value: False
       - Key: Notification_Upgrade_Worker_1
@@ -96,82 +96,32 @@ MonoBehaviour:
         Value: False
       - Key: Notification_Upgrade_Station_ECG_1
         Value: False
-      - Key: Notification_Upgrade_Station_Chair_0
-        Value: False
-      - Key: Notification_Upgrade_Station_Television_0
-        Value: False
-      - Key: Notification_Upgrade_Station_BookShelf_0
-        Value: False
       - Key: Sound
         Value: True
       - Key: Music
         Value: True
       - Key: Vibration
         Value: True
-      - Key: Map1-Achievement1RecordKey
-        Value: 0
-      - Key: Map1-Achievement1CollectionKey
-        Value: False
-      - Key: Map1-Achievement2RecordKey
-        Value: 0
-      - Key: Map1-Achievement2CollectionKey
-        Value: False
-      - Key: Map1-Achievement3RecordKey
-        Value: 0
-      - Key: Map1-Achievement3CollectionKey
-        Value: False
-      - Key: Map1-Achievement4RecordKey
-        Value: 0
-      - Key: Map1-Achievement4CollectionKey
-        Value: False
-      - Key: Map1-Achievement5RecordKey
-        Value: 0
-      - Key: Map1-Achievement5CollectionKey
-        Value: False
-      - Key: Map1-Achievement6RecordKey
-        Value: 0
-      - Key: Map1-Achievement6CollectionKey
-        Value: False
-      - Key: Map1-Achievement7RecordKey
-        Value: 0
-      - Key: Map1-Achievement7CollectionKey
-        Value: False
-      - Key: Map1-Achievement8RecordKey
-        Value: 0
-      - Key: Map1-Achievement8CollectionKey
-        Value: False
-      - Key: Map1-Achievement9RecordKey
-        Value: 0
-      - Key: Map1-Achievement9CollectionKey
-        Value: False
-      - Key: Map1-Achievement10RecordKey
-        Value: 0
-      - Key: Map1-Achievement10CollectionKey
-        Value: False
-      - Key: Map1-Achievement11RecordKey
-        Value: 0
-      - Key: Map1-Achievement11CollectionKey
+      - Key: DR_DailyReward_FirstRewardKey
         Value: False
       - Key: Map1-Achievement12RecordKey
         Value: 0
-      - Key: Map1-Achievement12CollectionKey
-        Value: False
-      - Key: Map1-Achievement13RecordKey
+      - Key: 'Ads_FinalPopupRewardAdsCounting '
         Value: 0
-      - Key: Map1-Achievement13CollectionKey
-        Value: False
-      - Key: Map1-Achievement14RecordKey
-        Value: 0
-      - Key: Map1-Achievement14CollectionKey
-        Value: False
+      - Key: Map1-Achievement11RecordKey
+        Value: 3600
+      - Key: Map1-Achievement4RecordKey
+        Value: 525
+      - Key: Map1-Achievement7RecordKey
+        Value: 9
       - Key: Map1-Achievement15RecordKey
-        Value: 0
-      - Key: Map1-Achievement15CollectionKey
-        Value: False
-      - Key: Map1-Achievement16RecordKey
-        Value: 0
-      - Key: Map1-Achievement16CollectionKey
-        Value: False
+        Value: 17
+      - Key: Map1-Achievement8RecordKey
+        Value: 8
+      - Key: Map1-Achievement6RecordKey
+        Value: 1
+      - Key: Map1-Achievement13RecordKey
+        Value: 60
     EditDefaultValues: 0
     CoinCurrencyDefaultValue: 0
     GemCurrencyDefaultValue: 0

@@ -175,6 +175,7 @@ namespace Isometric.Environment
             m_CurrentCustomer.SetSortingLayer(m_SittingSortingLayer, m_SittingSortingOrderLeave);
             GameObject customer = m_CurrentCustomer.gameObject;
             CustomerManager.RemoveFromQueue(m_CurrentCustomer);
+            m_CurrentCustomer.OnLeave?.Invoke();
 
             m_DirtyBlanketAnimationHandler.PlayDirty(() =>
             {

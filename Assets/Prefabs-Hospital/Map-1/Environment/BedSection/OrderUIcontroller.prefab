@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6788366898267105275}
   m_Layer: 0
-  m_Name: Holder
+  m_Name: Holder (1)
   m_TagString: Untagged
   m_Icon: {fileID: 7422848464349959988, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -165,8 +165,10 @@ GameObject:
   m_Component:
   - component: {fileID: 5603193451632359549}
   - component: {fileID: 3574012169851539227}
+  - component: {fileID: 4319158906116475494}
+  - component: {fileID: 7936950463093092458}
   m_Layer: 0
-  m_Name: OrderHolder (2)
+  m_Name: OrderHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -241,6 +243,41 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &4319158906116475494
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3019814628780448459}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2de34049c07ee8d41899f336b3a47132, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7936950463093092458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3019814628780448459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 901cacd88d348cb488d46ea8343c046f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentState: 
+  animator: {fileID: 4319158906116475494}
 --- !u!1 &3910809882604167105
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,8 +288,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4112609953786821599}
   - component: {fileID: 4217691880349322156}
+  - component: {fileID: 9019427474060481640}
+  - component: {fileID: 3210131047982393723}
   m_Layer: 0
-  m_Name: OrderHolder (1)
+  m_Name: OrderHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -326,6 +365,41 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &9019427474060481640
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3910809882604167105}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2de34049c07ee8d41899f336b3a47132, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3210131047982393723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3910809882604167105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 901cacd88d348cb488d46ea8343c046f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentState: 
+  animator: {fileID: 9019427474060481640}
 --- !u!1 &3972602056586466956
 GameObject:
   m_ObjectHideFlags: 0
@@ -429,8 +503,10 @@ GameObject:
   m_Component:
   - component: {fileID: 5195379404223517526}
   - component: {fileID: 6351787175014617545}
+  - component: {fileID: 3222952114349735809}
+  - component: {fileID: 5165296652789416508}
   m_Layer: 0
-  m_Name: OrderHolder (4)
+  m_Name: OrderHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -507,6 +583,41 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &3222952114349735809
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919874075276840794}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2de34049c07ee8d41899f336b3a47132, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5165296652789416508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919874075276840794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 901cacd88d348cb488d46ea8343c046f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentState: 
+  animator: {fileID: 3222952114349735809}
 --- !u!1 &6587399677248935990
 GameObject:
   m_ObjectHideFlags: 0
@@ -560,17 +671,152 @@ MonoBehaviour:
     Holder: {fileID: 3910809882604167105}
     HoldingTransfroms:
     - {fileID: 6788366898267105275}
+    OnNewOrder:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3210131047982393723}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: NewOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderUpdate:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3210131047982393723}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: UpdateOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderClose:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3210131047982393723}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: CompleteOrder
+            m_BoolArgument: 0
+          m_CallState: 2
   - Quantity: 2
     Holder: {fileID: 3019814628780448459}
     HoldingTransfroms:
     - {fileID: 3078463018781520853}
     - {fileID: 3657210203422109787}
+    OnNewOrder:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7936950463093092458}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: NewOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderUpdate:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7936950463093092458}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: UpdateOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderClose:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7936950463093092458}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: CompleteOrder
+            m_BoolArgument: 0
+          m_CallState: 2
   - Quantity: 3
     Holder: {fileID: 8960075358691052287}
     HoldingTransfroms:
     - {fileID: 6774253250491072547}
     - {fileID: 3876725046376903969}
     - {fileID: 8637488367287445647}
+    OnNewOrder:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7945140961019537497}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: NewOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderUpdate:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7945140961019537497}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: UpdateOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderClose:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7945140961019537497}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: CompleteOrder
+            m_BoolArgument: 0
+          m_CallState: 2
   - Quantity: 4
     Holder: {fileID: 5919874075276840794}
     HoldingTransfroms:
@@ -578,6 +824,52 @@ MonoBehaviour:
     - {fileID: 2347435407591636836}
     - {fileID: 2399365954843332237}
     - {fileID: 3441480707994441003}
+    OnNewOrder:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5165296652789416508}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: NewOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderUpdate:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5165296652789416508}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: UpdateOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnOrderClose:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5165296652789416508}
+          m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+          m_MethodName: PlayState
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: CompleteOrder
+            m_BoolArgument: 0
+          m_CallState: 2
+  m_CleanPreviousOrderDelay: 0.25
 --- !u!1 &7396893014574081571
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,8 +911,10 @@ GameObject:
   m_Component:
   - component: {fileID: 5319686499369703846}
   - component: {fileID: 1700013512981961847}
+  - component: {fileID: 5054906590937205467}
+  - component: {fileID: 7945140961019537497}
   m_Layer: 0
-  m_Name: OrderHolder (3)
+  m_Name: OrderHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -696,6 +990,41 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &5054906590937205467
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8960075358691052287}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2de34049c07ee8d41899f336b3a47132, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7945140961019537497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8960075358691052287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 901cacd88d348cb488d46ea8343c046f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentState: 
+  animator: {fileID: 5054906590937205467}
 --- !u!1 &9096047063176148934
 GameObject:
   m_ObjectHideFlags: 0
