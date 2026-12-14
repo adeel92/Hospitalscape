@@ -19,29 +19,38 @@ namespace Isometric.Sound
 
         public void PlayRandomHappyReactionAudio()
         {
-            ClipInfo clipInfo = m_HappyAudioClips[Random.Range(0, m_HappyAudioClips.Count)];
-            m_AudioSource.Stop();
-            m_AudioSource.clip = clipInfo.Clip;
-            m_AudioSource.volume = clipInfo.Volume;
-            m_AudioSource.Play();
+            if (SoundManager.IsSoundOn)
+            {
+                ClipInfo clipInfo = m_HappyAudioClips[Random.Range(0, m_HappyAudioClips.Count)];
+                m_AudioSource.Stop();
+                m_AudioSource.clip = clipInfo.Clip;
+                m_AudioSource.volume = clipInfo.Volume;
+                m_AudioSource.Play();
+            }
         }
 
         public void PlayRandomSadReactionAudio()
         {
-            ClipInfo clipInfo = m_SadAudioClips[Random.Range(0, m_SadAudioClips.Count)];
-            m_AudioSource.Stop();
-            m_AudioSource.clip = clipInfo.Clip;
-            m_AudioSource.volume = clipInfo.Volume;
-            m_AudioSource.Play();
+            if (SoundManager.IsSoundOn)
+            {
+                ClipInfo clipInfo = m_SadAudioClips[Random.Range(0, m_SadAudioClips.Count)];
+                m_AudioSource.Stop();
+                m_AudioSource.clip = clipInfo.Clip;
+                m_AudioSource.volume = clipInfo.Volume;
+                m_AudioSource.Play();
+            }
         }
 
         public void PlayRandomAngryReactionAudio()
         {
-            ClipInfo clipInfo = m_AngryAudioClips[Random.Range(0, m_AngryAudioClips.Count)];
-            m_AudioSource.Stop();
-            m_AudioSource.clip = clipInfo.Clip;
-            m_AudioSource.volume = clipInfo.Volume;
-            m_AudioSource.Play();
+            if (SoundManager.IsSoundOn)
+            {
+                ClipInfo clipInfo = m_AngryAudioClips[Random.Range(0, m_AngryAudioClips.Count)];
+                m_AudioSource.Stop();
+                m_AudioSource.clip = clipInfo.Clip;
+                m_AudioSource.volume = clipInfo.Volume;
+                m_AudioSource.Play();
+            }
         }
 
         [System.Serializable]

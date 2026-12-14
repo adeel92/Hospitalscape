@@ -12,6 +12,7 @@ using Isometric.Data;
 using Isometric.Sound;
 using Isometric.Tutorial;
 using Isometric.Environment.Worker;
+using CustomVibrations;
 
 namespace Isometric
 {
@@ -67,6 +68,7 @@ namespace Isometric
 
             SoundManager.SetMusic(DataManager.GetBool(SoundCategroy.Music.ToString(), true));
             SoundManager.SetSound(DataManager.GetBool(SoundCategroy.Sound.ToString(), true));
+            VibrationManager.SetVibration(DataManager.GetBool(VibrationCategory.Vibration.ToString(), true));
 
             if (IsLoadingGameDirecltyViaRestart)
             {

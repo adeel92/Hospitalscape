@@ -7192,9 +7192,9 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 1c1c8033b514bf74f8fc34a87ff7e5b1, type: 3}
+  m_audioClip: {fileID: 8300000, guid: c7460b92da8a1394aa1e6a37a9001c5d, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.15
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -8103,7 +8103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_AudioSource:
-  - DefaultVolume: 0.8
+  - DefaultVolume: 0.4
     AudioSource: {fileID: 3562203048768743272}
 --- !u!82 &3562203048768743272
 AudioSource:
@@ -8117,7 +8117,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 1c1c8033b514bf74f8fc34a87ff7e5b1, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.8
+  m_Volume: 0.4
   m_Pitch: 0.8
   Loop: 0
   Mute: 0
@@ -8543,6 +8543,7 @@ GameObject:
   - component: {fileID: 1412133284037953150}
   - component: {fileID: 8900539019985643728}
   - component: {fileID: 3254130027779564486}
+  - component: {fileID: 7725446903908251951}
   m_Layer: 0
   m_Name: Bed
   m_TagString: Untagged
@@ -9058,6 +9059,21 @@ MonoBehaviour:
   - {fileID: 31814563633649739}
   - {fileID: 3562203048768743272}
   - {fileID: 2358761973956658828}
+--- !u!114 &7725446903908251951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8824529228914093679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49707ce2e190843459023a29f8358dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AudioSource:
+  - DefaultVolume: 0.8
+    AudioSource: {fileID: 1808641135330583623}
 --- !u!1 &8959151064843439332
 GameObject:
   m_ObjectHideFlags: 0
