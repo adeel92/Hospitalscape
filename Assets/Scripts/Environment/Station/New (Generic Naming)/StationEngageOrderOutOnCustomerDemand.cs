@@ -8,8 +8,6 @@ using Isometric.TaskSystem;
 using Isometric.PathSystem;
 using Isometric.Cam;
 using Isometric.UI;
-using Unity.VisualScripting;
-using UnityEngine.Profiling;
 using Isometric.Customer;
 using System;
 using Isometric.Player;
@@ -63,6 +61,7 @@ namespace Isometric.Environment
         [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent<int> OnDurationSetup;
         [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent<float> OnDurationStart;
         [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent OnDurationComplete;
+        [SerializeField, Foldout(MetaUpgradePropertiesFoldOut)] UnityEvent OnInstantBoosterUse;
         private bool m_IsProcessing;
 
         public float DurationProperty => m_DurationProperty;
@@ -313,6 +312,7 @@ namespace Isometric.Environment
 
         private IEnumerator TaskProcess(IEnvironmentInteractable interactable)
         {
+            m_TaskTrigger.SendTaskResult(TaskResult.Process);
             m_IsProcessing = true;
             interactable.EngageInteractable(m_EngageDirection);
             OnProcessStart?.Invoke();
@@ -348,6 +348,7 @@ namespace Isometric.Environment
             m_TaskTrigger.SendTaskResult(TaskResult.Failed);
             m_IsProcessing = false;
             OnInstantProcessComplete?.Invoke();
+            OnInstantBoosterUse?.Invoke();
         }
 
         public class DemandedCustomerInfo

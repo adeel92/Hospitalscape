@@ -21,7 +21,6 @@ extern "C" {
     UIWindow* UnityGetMainWindow(void);
     
     // life cycle management
-    int UnityIsPaused(void);
     void UnityPause(int pause);
     
     void max_unity_dispatch_on_main_thread(dispatch_block_t block)
@@ -1023,7 +1022,7 @@ static ALUnityBackgroundCallback backgroundCallback;
         }
         else if ( MAAdFormat.rewarded == adFormat )
         {
-            name = @"OnExpiredRewardedAdReloadedEvent ";
+            name = @"OnExpiredRewardedAdReloadedEvent";
         }
         else
         {
@@ -1987,6 +1986,8 @@ static ALUnityBackgroundCallback backgroundCallback;
 
 - (NSString *)requestLatencyMillisFromRequestLatency:(NSTimeInterval)requestLatency
 {
+    if ( requestLatency == -1 ) return @"-1";
+    
     // Convert latency from seconds to milliseconds to match Android.
     long requestLatencyMillis = requestLatency * 1000;
     return @(requestLatencyMillis).stringValue;

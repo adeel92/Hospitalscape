@@ -1352,6 +1352,8 @@ GameObject:
   - component: {fileID: 7736014408048369083}
   - component: {fileID: 4478069231460598801}
   - component: {fileID: 5148525395230280814}
+  - component: {fileID: 3544771952085960255}
+  - component: {fileID: 4816130124407455886}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -1485,6 +1487,41 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!95 &3544771952085960255
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3428778514130657026}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 807178e513d49714db703ba010283895, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4816130124407455886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3428778514130657026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 901cacd88d348cb488d46ea8343c046f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentState: 
+  animator: {fileID: 3544771952085960255}
 --- !u!1 &3704856477122666070
 GameObject:
   m_ObjectHideFlags: 0
@@ -2197,6 +2234,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4816130124407455886}
+        m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+        m_MethodName: PlayState
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Recommend
+          m_BoolArgument: 0
+        m_CallState: 2
   OnRecommendationOff:
     m_PersistentCalls:
       m_Calls:
@@ -2222,6 +2271,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4816130124407455886}
+        m_TargetAssemblyTypeName: AnimatorStatePlayer, Assembly-CSharp
+        m_MethodName: PlayTrigger
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: DisableRecommend
           m_BoolArgument: 0
         m_CallState: 2
   IsRecommended: 0

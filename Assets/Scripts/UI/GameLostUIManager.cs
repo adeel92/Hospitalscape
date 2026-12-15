@@ -290,9 +290,9 @@ namespace Isometric.UI
             int totalCount = 4;
             int counter = 0;
 
-            Collection collection = CollectionUIManager.CollectCurve(totalCount,
+            Collection collection = CollectionUIManager.CollectDoubleCurve(totalCount,
                 m_CollectionDuration,
-                CurveType.CurveLeft,
+                /* CurveType.CurveLeft, */
                 m_CoinCollectabePrefab,
                 m_CollectableStartSize,
                 m_CollectableEndSize,

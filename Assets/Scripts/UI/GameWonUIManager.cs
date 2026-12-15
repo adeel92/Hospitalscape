@@ -487,14 +487,20 @@ namespace Isometric.UI
             CoinCollection(Vector3.zero, 100, 300, null);
         }
 
+        [NaughtyAttributes.Button("CoinCollectionTest")]
+        public void CoinCollectionTest()
+        {
+            CoinCollection(m_CoinCollectabeStartPosition.position, 50, 100, null);
+        }
+
         public void CoinCollection(Vector3 startPositino, int currencyCurrent, int currencyFinalAmmount, Action onCompete)
         {
-            int totalCount = 4;
+            int totalCount = 6;
             int counter = 0;
 
-            Collection collection = CollectionUIManager.CollectCurve(totalCount,
+            Collection collection = CollectionUIManager.CollectDoubleCurve(totalCount,
                 m_CollectionDuration,
-                CurveType.CurveLeft,
+                /* CurveType.CurveLeft, */
                 m_CoinCollectabePrefab,
                 m_CollectableStartSize,
                 m_CollectableEndSize,

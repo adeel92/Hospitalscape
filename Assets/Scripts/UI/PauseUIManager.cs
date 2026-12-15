@@ -255,6 +255,7 @@ namespace Isometric.UI
             {
                 EnvironmentItemsDisabler.DisableItemsForGameplay();
                 CameraController.SetupForGameplay(null);
+                CameraController.Interactability(false);
             });
         }
 

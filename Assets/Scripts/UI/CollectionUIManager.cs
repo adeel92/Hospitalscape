@@ -31,6 +31,9 @@ namespace Isometric.UI
         [SerializeField] Transform m_CurveEndPosition;
         private Collection m_CurveCollection = null;
 
+        [Header("---Curve Double---")]
+        [SerializeField] float m_MirroedDoubleCurvedDisplacment;
+
         [Header("---Explosion Parameters---")]
         [SerializeField] Ease m_ExplosionEase = Ease.Linear;
         [SerializeField] Ease m_ExplosionCollectionEase = Ease.InOutQuad;
@@ -605,7 +608,217 @@ namespace Isometric.UI
             list.Add(controlIn);  // IN control point
             list.Add(controlOut); // OUT control point
         }
+        #endregion
 
+        #region Double Curve
+        public static Collection CollectDoubleCurve(
+            int count,
+            float totalDuration,
+            GameObject collectPrefab,
+            Vector3 collectableStartSize,
+            Vector3 collectableEndSize,
+            Transform holder,
+            Vector3 startPosition,
+            Vector3 endPosition,
+            bool isTimeScaleDependent,
+            Action onCollect,
+            Action onComplete)
+        {
+            if (s_Instance != null)
+            {
+                return AnimateDoubleCurveCollectables(count, totalDuration, collectPrefab, collectableStartSize, collectableEndSize, holder, startPosition, endPosition, isTimeScaleDependent, onCollect, onComplete);
+            }
+            else
+            {
+                PrintInstanceNullError();
+            }
+
+            return null;
+        }
+
+        private static Collection AnimateDoubleCurveCollectables(
+            int count,
+            float totalDuration,
+            GameObject collectPrefab,
+            Vector3 collectableStartSize,
+            Vector3 collectableEndSize,
+            Transform canvas,
+            Vector3 startPosition,
+            Vector3 endPosition,
+            bool timeScaleDependent,
+            Action onCollect,
+            Action onComplete)
+        {
+            if (count <= 0) count = 1;
+
+            float delay = (totalDuration * 0.3f) / count;
+            float duration = totalDuration * 0.7f;
+            float delayCounter = 0;
+
+            Sequence sequence = DOTween.Sequence();
+            List<GameObject> collectables = new List<GameObject>();
+
+            for (int i = 0; i < count; i++)
+            {
+                GameObject collect = Instantiate(collectPrefab, canvas);
+                collectables.Add(collect);
+                collect.transform.position = startPosition;
+                collect.transform.localScale = collectableStartSize;
+
+                bool curveLeft = (i % 2 == 0);
+                Vector3[] path = GenerateMirroredBezierPath(startPosition, endPosition, curveLeft);
+
+                sequence.Insert(delayCounter, collect.transform.DOScale(Vector3.one, duration * 0.1f));
+
+                sequence.Insert(delayCounter, collect.transform.DOPath(path, duration, PathType.CatmullRom, PathMode.Sidescroller2D)
+                    .SetEase(Ease.Linear));
+
+                sequence.Insert(delayCounter, collect.transform.DOScale(collectableEndSize, duration).SetEase(Ease.Linear));
+
+                float shrinkStartTime = delayCounter + duration;
+                sequence.Insert(shrinkStartTime, collect.transform.DOScale(Vector3.zero, duration * 0.1f));
+
+                sequence.InsertCallback(shrinkStartTime + (duration * 0.1f), () =>
+                {
+                    if (collect != null)
+                        collect.SetActive(false);
+
+                    onCollect?.Invoke();
+                });
+
+                delayCounter += delay;
+            }
+
+            sequence.SetUpdate(!timeScaleDependent);
+
+            Action OnCompleteClean = () =>
+            {
+                foreach (var collectable in collectables)
+                {
+                    if (collectable != null)
+                        UnityEngine.Object.Destroy(collectable);
+                }
+            };
+
+            Collection collection = new Collection(sequence, OnCompleteClean);
+            sequence.OnComplete(() => { collection.IsStoped = true; onComplete?.Invoke(); OnCompleteClean?.Invoke(); });
+
+            return collection;
+        }
+
+        public static Collection CollectDoubleCurve(
+            int count,
+            float totalDuration,
+            GameObject collectPrefab,
+            Vector3 collectableStartSize,
+            Vector3 collectableEndSize,
+            Transform holder,
+            Vector3 startPosition,
+            Vector3 endPosition,
+            bool isTimeScaleDependent,
+            Action<GameObject> onAboutToCollect,
+            Action onCollect,
+            Action onComplete)
+        {
+            if (s_Instance != null)
+            {
+                return AnimateDoubleCurveCollectables(count, totalDuration, collectPrefab, collectableStartSize, collectableEndSize, holder, startPosition, endPosition, isTimeScaleDependent, onAboutToCollect, onCollect, onComplete);
+            }
+            else
+            {
+                PrintInstanceNullError();
+            }
+
+            return null;
+        }
+
+        private static Collection AnimateDoubleCurveCollectables(
+            int count,
+            float totalDuration,
+            GameObject collectPrefab,
+            Vector3 collectableStartSize,
+            Vector3 collectableEndSize,
+            Transform canvas,
+            Vector3 startPosition,
+            Vector3 endPosition,
+            bool timeScaleDependent,
+            Action<GameObject> onAboutToCollect,
+            Action onCollect,
+            Action onComplete)
+        {
+            if (count <= 0) count = 1;
+
+            float delay = (totalDuration * 0.3f) / count;
+            float duration = totalDuration * 0.7f;
+            float delayCounter = 0;
+
+            Sequence sequence = DOTween.Sequence();
+            List<GameObject> collectables = new List<GameObject>();
+
+            for (int i = 0; i < count; i++)
+            {
+                GameObject collect = Instantiate(collectPrefab, canvas);
+                collectables.Add(collect);
+                collect.transform.position = startPosition;
+                collect.transform.localScale = collectableStartSize;
+
+                bool curveLeft = (i % 2 == 0);
+                Vector3[] path = GenerateMirroredBezierPath(startPosition, endPosition, curveLeft);
+
+                sequence.Insert(delayCounter, collect.transform.DOScale(Vector3.one, duration * 0.1f));
+
+                sequence.Insert(delayCounter, collect.transform.DOPath(path, duration, PathType.CatmullRom, PathMode.Sidescroller2D)
+                    .SetEase(Ease.Linear));
+
+                sequence.Insert(delayCounter, collect.transform.DOScale(collectableEndSize, duration).SetEase(Ease.Linear));
+
+
+                float shrinkStartTime = delayCounter + duration;
+                sequence.InsertCallback(shrinkStartTime, () => onAboutToCollect?.Invoke(collect));
+
+                sequence.Insert(shrinkStartTime, collect.transform.DOScale(Vector3.zero, duration * 0.1f));
+
+                sequence.InsertCallback(shrinkStartTime + (duration * 0.1f), () =>
+                {
+                    if (collect != null)
+                        collect.SetActive(false);
+
+                    onCollect?.Invoke();
+                });
+
+                delayCounter += delay;
+            }
+
+            sequence.SetUpdate(!timeScaleDependent);
+
+            Action OnCompleteClean = () =>
+            {
+                foreach (var collectable in collectables)
+                {
+                    if (collectable != null)
+                        UnityEngine.Object.Destroy(collectable);
+                }
+            };
+
+            Collection collection = new Collection(sequence, OnCompleteClean);
+            sequence.OnComplete(() => { collection.IsStoped = true; onComplete?.Invoke(); OnCompleteClean?.Invoke(); });
+
+            return collection;
+        }
+
+        private static Vector3[] GenerateMirroredBezierPath(Vector3 start, Vector3 end, bool curveLeft)
+        {
+            Vector3 direction = end - start;
+            Vector3 midPoint = start + direction * 0.5f;
+
+            Vector3 normal = new Vector3(-direction.y, direction.x, 0f).normalized;
+
+            float displacement = s_Instance.m_MirroedDoubleCurvedDisplacment;
+
+            Vector3 controlPoint = midPoint + (normal * (curveLeft ? displacement : -displacement));
+
+            return new Vector3[] { start, controlPoint, end };
+        }
 
         #endregion
 

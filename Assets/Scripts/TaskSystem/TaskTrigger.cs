@@ -4,6 +4,7 @@ using UnityEngine;
 using Isometric.PathSystem;
 using System;
 using TMPro;
+using NaughtyAttributes;
 
 namespace Isometric.TaskSystem
 {
@@ -21,6 +22,8 @@ namespace Isometric.TaskSystem
 
         private bool m_IsRunningTask = false;
         public Action<TaskResult> OnCompleteTask;
+
+        [SerializeField, ReadOnly] bool m_IsInProcessState = false;
 
         [Serializable]
         private class TaskNumberData
@@ -88,8 +91,18 @@ namespace Isometric.TaskSystem
 
         public void SendTaskResult(TaskResult taskResult)
         {
-            if (m_IsRunningTask)
+            if(taskResult == TaskResult.Process)
             {
+                m_IsInProcessState = true;
+                TaskNumberData firstTaskNumberData = m_TasksNumberData[0];
+                if(firstTaskNumberData.TaskNumber == 1)
+                {
+                    firstTaskNumberData.TaskPrefab.SetActive(false);                    
+                }
+            }
+            else if (m_IsRunningTask)
+            {
+                m_IsInProcessState = false;
                 m_IsRunningTask = false;
                 OnCompleteTask?.Invoke(taskResult);
                 OnCompleteTask = null;
@@ -130,6 +143,11 @@ namespace Isometric.TaskSystem
                 {
                     taskNumberCarrier.Setup(isLatestTask);
                 }
+
+                if(m_IsInProcessState && taskNumber == 1)
+                {
+                    taskNumberPrefab.gameObject.SetActive(false);
+                }
             }
             else
             {
@@ -141,6 +159,6 @@ namespace Isometric.TaskSystem
 
     public enum TaskResult
     {
-        Failed, Success
+        Failed, Success, Process
     }
 }

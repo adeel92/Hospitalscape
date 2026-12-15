@@ -282,7 +282,6 @@ namespace Isometric.UI
 
                 UIManager.UIInteractionOff();
 
-                SoundManager.PlaySound(SoundType.MediumReward);
                 m_OnRewardClaimed?.Invoke();
                 // SoundManager.PlaySound(SoundType.TrumpetReward);
 
@@ -295,9 +294,9 @@ namespace Isometric.UI
                 CoroutineManager.LateActionRealTime(() =>
                 {
                     // m_CollectRewardEffect.Play();
-                    SoundManager.PlaySound(SoundType.Reward);
                     m_OnRewardShown?.Invoke();
 
+                    SoundManager.PlaySound(SoundType.MediumReward);
                     UIManager.SetRewardCollectionPopupMessage("Tap to Collect!", RewardCollectionTextPoistion.FarDownMiddle);
                     UIManager.OpenRewardCollectionPopup(m_CoinFirstReward, null,
                         null, null, null, null,
@@ -306,7 +305,10 @@ namespace Isometric.UI
                         RewardCollectionTextStyle.Orange1,
                         true,
                         null,
-                        null,
+                        () =>
+                        {
+                            SoundManager.PlaySound(SoundType.Reward);
+                        },
                         () =>
                         {
                             // m_PopupGiftAnimator.SetTrigger(m_PopupGiftAnimatorIdleTrigger);
@@ -362,7 +364,6 @@ namespace Isometric.UI
 
                 DataManager.SaveData();
 
-                SoundManager.PlaySound(SoundType.MediumReward);
                 m_OnRewardClaimed?.Invoke();
                 // SoundManager.PlaySound(SoundType.TrumpetReward);
                 // m_PopupGiftAnimator.Play(m_PopupGiftAnimatorRewardState);
@@ -372,9 +373,9 @@ namespace Isometric.UI
                 CoroutineManager.LateActionRealTime(() =>
                 {
                     // m_CollectRewardEffect.Play();
-                    SoundManager.PlaySound(SoundType.Reward);
                     m_OnRewardShown?.Invoke();
 
+                    SoundManager.PlaySound(SoundType.MediumReward);
                     UIManager.SetRewardCollectionPopupMessage("Tap to Collect!", RewardCollectionTextPoistion.FarDownMiddle);
                     UIManager.OpenRewardCollectionPopup(coins, gems,
                         null, null, null, null,
@@ -383,7 +384,10 @@ namespace Isometric.UI
                         RewardCollectionTextStyle.Orange1,
                         true,
                         null,
-                        null,
+                        () =>
+                        {
+                            SoundManager.PlaySound(SoundType.Reward);
+                        },
                         () =>
                         {
                             // m_PopupGiftAnimator.SetTrigger(m_PopupGiftAnimatorIdleTrigger);

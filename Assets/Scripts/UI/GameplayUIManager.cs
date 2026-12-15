@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +9,7 @@ using Arc;
 using Isometric.Data;
 using Isometric.Reward;
 using Isometric.Sound;
+using System.Collections.Generic;
 
 namespace Isometric.UI
 {
@@ -85,6 +84,18 @@ namespace Isometric.UI
             [Space]
             public GameObject DontLostCustomerConstraintHolder;
 
+            [Header("---Item (Target + Constrain animation)---")]
+            public Transform CoinItemTarget;
+            public Transform CoinItemEndPointTarget;
+            public Transform CustomerItemTarget;
+            public Transform CustomerItemEndPointTarget;
+            public Transform TimeConstraintItemTarget;
+            public Transform TimeConstraintItemEndPointTarget;
+            public Transform CustomerConstraintItemTarget;
+            public Transform CustomerConstraintItemEndPointTarget;
+            public Transform DontLoseCustomerConstraintItemTarget;
+            public Transform DontLoseCustomerConstraintItemEndPointTarget;
+
             [Header("---Weather Symbol---")]
             public GameObject WeatherSymbol;
         }
@@ -122,9 +133,30 @@ namespace Isometric.UI
 
             [Header("---Do not Lose Cusomter Constraint---")]
             public GameObject DontLoseCustomerConstraintHolder;
+
+            [Header("---Item (Target + Constrain animation)---")]
+            public float ItemMoveDuration;
+            public Ease ItemEase;
+            public PathType ItemPathType;
+            public Transform CoinItem;
+            public List<Transform> CoinItemPath;
+            public Transform CustomerItem;
+            public List<Transform> CustomerItemPath;
+            public Transform TimeItem;
+            public List<Transform> TimeItemPath;
+            public Transform CustomerConstraintItem;
+            public List<Transform> CustomerConstraintItemPath;
+            public Transform DontLoseCustomerConstraintItem;
+            public List<Transform> DontLoseCustomerConstraintItemPath;
         }
 
         [SerializeField] GoalPopupInfo m_GoalPopupInfo;
+
+        private Vector3 OrginalCoinTargetPostion;
+        private Vector3 OrginalCustomerTargetPostion;
+        private Vector3 OrginalTimeConstrainPostion;
+        private Vector3 OrginalCustomerConstraintPostion;
+        private Vector3 OrginalDoNotLoseCustomerConstraintPostion;
         #endregion
 
 
@@ -340,11 +372,129 @@ namespace Isometric.UI
                     }
                 }
 
+                m_GameplayGoalInfo.CoinItemTarget.gameObject.SetActive(false);
+                m_GameplayGoalInfo.CustomerItemTarget.gameObject.SetActive(false);
+                m_GameplayGoalInfo.CustomerConstraintItemTarget.gameObject.SetActive(false);
+                m_GameplayGoalInfo.TimeConstraintItemTarget.gameObject.SetActive(false);
+                m_GameplayGoalInfo.DontLoseCustomerConstraintItemTarget.gameObject.SetActive(false);
+
+                OrginalCoinTargetPostion = m_GoalPopupInfo.CoinItem.position;
+                OrginalCustomerTargetPostion = m_GoalPopupInfo.CustomerItem.position;
+                OrginalTimeConstrainPostion= m_GoalPopupInfo.TimeItem.position;
+                OrginalCustomerConstraintPostion = m_GoalPopupInfo.CustomerConstraintItem.position;
+                OrginalDoNotLoseCustomerConstraintPostion = m_GoalPopupInfo.DontLoseCustomerConstraintItem.position;
+
                 m_GoalPopupInfo.m_GoalChildResizer.Resize();
             }
         }
 
         public void CloseGoalPopup(Action onComplete)
+        {
+            Sequence itemMoveSequence = DOTween.Sequence();
+            DataLevel dataLevel = DataManager.GetCurrentDataLevel();
+            itemMoveSequence.SetUpdate(true);
+
+            /*m_GoalPopupInfo.CoinItem.position = OrginalCoinTargetPostion;
+            m_GoalPopupInfo.CustomerItem.position = OrginalCustomerTargetPostion;
+            m_GoalPopupInfo.TimeItem.position = OrginalTimeConstrainPostion;
+            m_GoalPopupInfo.CustomerConstraintItem.position = OrginalCustomerConstraintPostion;
+            m_GoalPopupInfo.DontLoseCustomerConstraintItem.position = OrginalDoNotLoseCustomerConstraintPostion;*/
+
+            if (dataLevel.LevelGoal.GoalType == LevelGoalType.CollectCoins)
+            {
+                itemMoveSequence.Insert(0,
+                 m_GoalPopupInfo.CoinItem.DOPath(GetPath(m_GoalPopupInfo.CoinItem, m_GoalPopupInfo.CoinItemPath, m_GameplayGoalInfo.CoinItemEndPointTarget), m_GoalPopupInfo.ItemMoveDuration, m_GoalPopupInfo.ItemPathType).SetEase(m_GoalPopupInfo.ItemEase)
+                );
+            }
+            else if (dataLevel.LevelGoal.GoalType == LevelGoalType.ServeCustomers)
+            {
+                itemMoveSequence.Insert(0,
+                    m_GoalPopupInfo.CustomerItem.DOPath(GetPath(m_GoalPopupInfo.CustomerItem, m_GoalPopupInfo.CustomerItemPath, m_GameplayGoalInfo.CustomerItemEndPointTarget), m_GoalPopupInfo.ItemMoveDuration, m_GoalPopupInfo.ItemPathType).SetEase(m_GoalPopupInfo.ItemEase)
+                );
+            }
+
+            List<LevelConstraintType> handled = new List<LevelConstraintType>();
+            foreach (var levelConstraintInfo in dataLevel.LevelConstraintInfos)
+            {
+                if (levelConstraintInfo.ConstraintType == LevelConstraintType.TimeConstraint
+                    && !handled.Contains(LevelConstraintType.TimeConstraint))
+                {
+                    handled.Add(LevelConstraintType.TimeConstraint);
+                    itemMoveSequence.Insert(0,
+                        m_GoalPopupInfo.TimeItem.DOPath(GetPath(m_GoalPopupInfo.TimeItem, m_GoalPopupInfo.TimeItemPath, m_GameplayGoalInfo.TimeConstraintItemEndPointTarget), m_GoalPopupInfo.ItemMoveDuration, m_GoalPopupInfo.ItemPathType).SetEase(m_GoalPopupInfo.ItemEase)
+                    );
+                }
+                else if (levelConstraintInfo.ConstraintType == LevelConstraintType.NumberOfCustomers
+                    && !handled.Contains(LevelConstraintType.NumberOfCustomers))
+                {
+                    handled.Add(LevelConstraintType.NumberOfCustomers);
+                    itemMoveSequence.Insert(0,
+                        m_GoalPopupInfo.CustomerConstraintItem.DOPath(GetPath(m_GoalPopupInfo.CustomerConstraintItem, m_GoalPopupInfo.CustomerConstraintItemPath, m_GameplayGoalInfo.CustomerConstraintItemEndPointTarget), m_GoalPopupInfo.ItemMoveDuration, m_GoalPopupInfo.ItemPathType).SetEase(m_GoalPopupInfo.ItemEase)
+                    );
+                }
+                else if (levelConstraintInfo.ConstraintType == LevelConstraintType.DoNotLoseCustomer
+                    && !handled.Contains(LevelConstraintType.DoNotLoseCustomer))
+                {
+                    handled.Add(LevelConstraintType.DoNotLoseCustomer);
+                    itemMoveSequence.Insert(0,
+                        m_GoalPopupInfo.DontLoseCustomerConstraintItem.DOPath(GetPath(m_GoalPopupInfo.DontLoseCustomerConstraintItem, m_GoalPopupInfo.DontLoseCustomerConstraintItemPath, m_GameplayGoalInfo.DontLoseCustomerConstraintItemEndPointTarget), m_GoalPopupInfo.ItemMoveDuration, m_GoalPopupInfo.ItemPathType).SetEase(m_GoalPopupInfo.ItemEase)
+                    );
+                }
+            }
+
+            itemMoveSequence.OnComplete(() =>
+            {
+                SoundManager.PlaySound(SoundType.SmallWin);
+
+                m_GoalPopupInfo.CoinItem.gameObject.SetActive(false);
+                m_GoalPopupInfo.CustomerItem.gameObject.SetActive(false);
+                m_GoalPopupInfo.TimeItem.gameObject.SetActive(false);
+                m_GoalPopupInfo.CustomerConstraintItem.gameObject.SetActive(false);
+                m_GoalPopupInfo.DontLoseCustomerConstraintItem.gameObject.SetActive(false);
+
+                if (dataLevel.LevelGoal.GoalType == LevelGoalType.CollectCoins)
+                {
+                    m_GameplayGoalInfo.CoinItemTarget.gameObject.SetActive(true);
+                }
+                else if (dataLevel.LevelGoal.GoalType == LevelGoalType.ServeCustomers)
+                {
+                    m_GameplayGoalInfo.CustomerItemTarget.gameObject.SetActive(true);
+                }
+
+                handled.Clear();
+                foreach (var levelConstraintInfo in dataLevel.LevelConstraintInfos)
+                {
+                    if (levelConstraintInfo.ConstraintType == LevelConstraintType.TimeConstraint
+                        && !handled.Contains(LevelConstraintType.TimeConstraint))
+                    {
+                        handled.Add(LevelConstraintType.TimeConstraint);
+                        m_GameplayGoalInfo.TimeConstraintItemTarget.gameObject.SetActive(true);
+                    }
+                    else if (levelConstraintInfo.ConstraintType == LevelConstraintType.NumberOfCustomers
+                        && !handled.Contains(LevelConstraintType.NumberOfCustomers))
+                    {
+                        handled.Add(LevelConstraintType.NumberOfCustomers);
+                        m_GameplayGoalInfo.CustomerConstraintItemTarget.gameObject.SetActive(true);
+                    }
+                    else if (levelConstraintInfo.ConstraintType == LevelConstraintType.DoNotLoseCustomer
+                        && !handled.Contains(LevelConstraintType.DoNotLoseCustomer))
+                    {
+                        handled.Add(LevelConstraintType.DoNotLoseCustomer);
+                        m_GameplayGoalInfo.DontLoseCustomerConstraintItemTarget.gameObject.SetActive(true);
+                    }
+                }
+
+                SoundManager.PlaySound(SoundType.PopupWhoosh);
+                m_GoalPopupInfo.GoalClosingSequence.PlaySequence(() =>
+                {
+                    m_GoalPopupInfo.GoalPopup.SetActive(false);
+                    m_GoalCanvas.SetActive(false);
+                    onComplete?.Invoke();
+                });
+            });
+        }
+
+        /* public void CloseGoalPopup(Action onComplete)
         {
             SoundManager.PlaySound(SoundType.PopupWhoosh);
             m_GoalPopupInfo.GoalClosingSequence.PlaySequence(() =>
@@ -353,7 +503,7 @@ namespace Isometric.UI
                 m_GoalCanvas.SetActive(false);
                 onComplete?.Invoke();
             });
-        }
+        } */
 
         public void OpenGameplayUI(Action onStart, Action onComplete)
         {
@@ -519,6 +669,22 @@ namespace Isometric.UI
             DOTween.KillAll();
             CoroutineManager.StopAllCoroutine();
             SceneManager.LoadScene(m_SceneName);
+        }
+
+        public Vector3[] GetPath(Transform startPoint, List<Transform> path, Transform endPoint)
+        {
+            List<Vector3> result = new();
+
+            //result.Add(new Vector3(startPoint.position.x, startPoint.position.y, 0));
+
+            foreach (Transform point in path)
+            {
+                result.Add(new Vector3(point.position.x, point.position.y, 0));
+            }
+
+            result.Add(new Vector3(endPoint.position.x, endPoint.position.y, 0));
+
+            return result.ToArray();
         }
     }
 }
