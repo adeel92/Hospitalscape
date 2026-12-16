@@ -5,6 +5,7 @@ using NaughtyAttributes;
 using Isometric.Data;
 using Isometric.UI;
 using Isometric.Cam;
+using Isometric.Environment;
 
 namespace Isometric
 { 
@@ -208,14 +209,14 @@ namespace Isometric
         }
 
         #region Goal/Target Related
-        private void OnCoinsCollected(int collectedCoinsTarget)
+        private void OnCoinsCollected(int collectedCoinsTarget, MainServiceController targetMainServiceController)
         {
             if (m_HasGameLost == false && m_HasGameWon == false)
             {
                 if (m_GoalType == LevelGoalType.CollectCoins)
                 {
                     m_TargetValueCounter += collectedCoinsTarget;
-                    GlobalEventHolder.OnTargetValueUpdate?.Invoke(m_TargetValueCounter, m_TargetValue);
+                    GlobalEventHolder.OnTargetValueUpdate?.Invoke(m_TargetValueCounter, m_TargetValue, targetMainServiceController);
                 }
 
                 m_CoinsCollectedCounter += collectedCoinsTarget;
@@ -243,14 +244,14 @@ namespace Isometric
             }
         }
 
-        private void OnCustomerServed()
+        private void OnCustomerServed(MainServiceController targetMainServiceController)
         {
             if (m_HasGameLost == false && m_HasGameWon == false)
             {
                 if (m_GoalType == LevelGoalType.ServeCustomers)
                 {
                     m_TargetValueCounter += 1;
-                    GlobalEventHolder.OnTargetValueUpdate?.Invoke(m_TargetValueCounter, m_TargetValue);
+                    GlobalEventHolder.OnTargetValueUpdate?.Invoke(m_TargetValueCounter, m_TargetValue, targetMainServiceController);
                 }
 
                 m_CustomerServedCounter += 1;

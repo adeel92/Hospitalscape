@@ -10,6 +10,8 @@ using Isometric.Data;
 using Isometric.Reward;
 using Isometric.Sound;
 using System.Collections.Generic;
+using UnityEngine.Events;
+using Isometric.Environment;
 
 namespace Isometric.UI
 {
@@ -51,6 +53,16 @@ namespace Isometric.UI
             public GameObject Key2TargetMarkOff;
             public GameObject Key2TargetMarkOn;
 
+            [Space]
+            public UnityEvent<MainServiceController> OnStarCollected;
+            public UnityEvent<MainServiceController> OnKey1Collected;
+            public UnityEvent<MainServiceController> OnKey2Collected;
+
+            [Space]
+            [ReadOnly, AllowNesting] public bool HasStarCollected;
+            [ReadOnly, AllowNesting] public bool HasKey1Collected;
+            [ReadOnly, AllowNesting] public bool HasKey2Collected;
+
             [Header("-Min fill gap between star, key1 and key2")]
             public bool UseMinRatioGap;
             [AllowNesting, NaughtyAttributes.ShowIf(nameof(UseMinRatioGap))]
@@ -66,21 +78,40 @@ namespace Isometric.UI
             public TextMeshProUGUI TimeConstraintText;
             public float TimeConstraintFillBarAlarmingValue;
             public float TimeConstraintFillBarCriticalValue;
-            public Color TimeConstraintFillBarNormalColor;
-            public Color TimeConstraintFillBarAlarmingColor;
-            public Color TimeConstraintFillBarCriticalColor;
-            public float ColorChangeDuration = 0.25f;
+
+            [Space]
+            public UnityEvent OnTimeConstraintNeutralValueReached;
+            public UnityEvent OnTimeConstraintAlarmingValueReached;
+            public UnityEvent OnTimeConstraintCriticalValueReached;
+            public UnityEvent OnTimeConstraintZeroValueReached;
+
+            [ReadOnly, AllowNesting] public bool HasReachedTimeConstraintAlarmingValue = false;
+            [ReadOnly, AllowNesting] public bool HasReachedTimeConstraintCriticalValue = false;
+            
             [Space]
             public AudioSource TimeConstraintHolderAudioSource;
             public AudioClip TimeConstraintCriticalValueAudioClip;
+
             [Space]
             public GameObject CustomerConstraintHolder;
-            public Animator CustomerConstraintHolderAnimator;
-            public string CustomerConstraintHolderActiveState, CustomerConstraintHolderInactiveState;
+            // public Animator CustomerConstraintHolderAnimator;
+            // public string CustomerConstraintHolderActiveState, CustomerConstraintHolderInactiveState;
             public TextMeshProUGUI CustomerConstraintText;
+            public float CustomerConstraintFillBarAlarmingValue;
+            public float CustomerConstraintFillBarCriticalValue;
             public int TotalCustomersConstraint;
             public Image CustomerAvailableIcon;
             public Sprite CustomerAvailableSprite, CustomerUnavailableSprite;
+
+            [Space]
+            public UnityEvent OnCustomerConstraintNeutralValueReached;
+            public UnityEvent OnCustomerConstraintAlarmingValueReached;
+            public UnityEvent OnCustomerConstraintCriticalValueReached;
+            public UnityEvent OnCustomerConstraintZeroValueReached;
+
+            [ReadOnly, AllowNesting] public bool HasReachedCustomerConstraintAlarmingValue = false;
+            [ReadOnly, AllowNesting] public bool HasReachedCustomerConstraintCriticalValue = false;
+
             [Space]
             public GameObject DontLostCustomerConstraintHolder;
 
@@ -250,7 +281,7 @@ namespace Isometric.UI
                         m_GameplayGoalInfo.CustomerAvailableIcon.sprite = m_GameplayGoalInfo.CustomerAvailableSprite;
                         m_GameplayGoalInfo.TotalCustomersConstraint = levelConstraintInfo.NumberOfCustomers;
                         m_GameplayGoalInfo.CustomerConstraintText.text = levelConstraintInfo.NumberOfCustomers.FormatNumberMB();
-                        m_GameplayGoalInfo.CustomerConstraintHolderAnimator.SetTrigger(m_GameplayGoalInfo.CustomerConstraintHolderActiveState);
+                        // m_GameplayGoalInfo.CustomerConstraintHolderAnimator.SetTrigger(m_GameplayGoalInfo.CustomerConstraintHolderActiveState);
                     }
                     else if (levelConstraintInfo.ConstraintType == LevelConstraintType.DoNotLoseCustomer
                         && m_GameplayGoalInfo.DontLostCustomerConstraintHolder.activeSelf == false)
@@ -259,7 +290,7 @@ namespace Isometric.UI
                     }
                 }
                 m_GameplayGoalInfo.ConstraintFillBar.fillAmount = 1;
-                m_GameplayGoalInfo.ConstraintFillBar.color = m_GameplayGoalInfo.TimeConstraintFillBarNormalColor;
+                // m_GameplayGoalInfo.ConstraintFillBar.color = m_GameplayGoalInfo.TimeConstraintFillBarNormalColor;
 
                 if (KeyRewardManager.IsUsingKeyReward())
                 {
@@ -322,6 +353,15 @@ namespace Isometric.UI
 
                 m_GameplayGoalInfo.BarFill.fillAmount = 0;
                 m_GameplayGoalInfo.TargetText.text = "0";
+
+                m_GameplayGoalInfo.HasReachedTimeConstraintAlarmingValue = false;
+                m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue = false;
+                m_GameplayGoalInfo.HasReachedCustomerConstraintAlarmingValue = false;
+                m_GameplayGoalInfo.HasReachedCustomerConstraintCriticalValue = false;
+
+                m_GameplayGoalInfo.HasStarCollected = false;
+                m_GameplayGoalInfo.HasKey1Collected = false;
+                m_GameplayGoalInfo.HasKey2Collected = false;
             }
 
         }
@@ -512,7 +552,7 @@ namespace Isometric.UI
                 m_GameplayCanvas.SetActive(true);
                 m_GameplayGoalInfo.GameplayUIOpeningSequence.PlaySequence(onStart, () =>
                 {
-                    m_GameplayGoalInfo.CustomerConstraintHolderAnimator.SetTrigger(m_GameplayGoalInfo.CustomerConstraintHolderActiveState);
+                    // m_GameplayGoalInfo.CustomerConstraintHolderAnimator.SetTrigger(m_GameplayGoalInfo.CustomerConstraintHolderActiveState);
                     onComplete?.Invoke();
                 });
             }
@@ -537,7 +577,7 @@ namespace Isometric.UI
         }
 
         #region Goal Related
-        private void OnTargetValueUpdate(int currentValue, int targetValue)
+        private void OnTargetValueUpdate(int currentValue, int targetValue, MainServiceController targetMainServiceController)
         {
             m_GameplayGoalInfo.TargetText.text = currentValue.ToString();
 
@@ -551,11 +591,13 @@ namespace Isometric.UI
                 }
             }   
 
-            if (currentValue >= targetValue && !m_GameplayGoalInfo.StarTargetMarkOn.activeSelf)
+            if (currentValue >= targetValue && !m_GameplayGoalInfo.HasStarCollected)
             {
-                m_GameplayGoalInfo.StarTargetMarkOn.SetActive(true);
+                m_GameplayGoalInfo.HasStarCollected = true;
+                m_GameplayGoalInfo.OnStarCollected?.Invoke(targetMainServiceController);
+                /* m_GameplayGoalInfo.StarTargetMarkOn.SetActive(true);
                 m_GameplayGoalInfo.StarAnimator.SetTrigger(m_GameplayGoalInfo.StarEnableState);
-                SoundManager.PlaySound(SoundType.GameplayStarAchieved);
+                SoundManager.PlaySound(SoundType.GameplayStarAchieved); */
             }
 
             if (KeyRewardManager.IsUsingKeyReward())
@@ -590,16 +632,20 @@ namespace Isometric.UI
                     m_GameplayGoalInfo.BarFill.DOFillAmount(fill, m_GameplayGoalInfo.BarFillDuration);
                 }
 
-                if (key1TargetValue <= currentValue && !m_GameplayGoalInfo.Key1TargetMarkOn.activeSelf)
+                if (key1TargetValue <= currentValue && !m_GameplayGoalInfo.HasKey1Collected)
                 {
-                    m_GameplayGoalInfo.Key1TargetMarkOn.SetActive(true);
-                    m_GameplayGoalInfo.Key1Animator.SetTrigger(m_GameplayGoalInfo.Key1EnableState);
+                    m_GameplayGoalInfo.HasKey1Collected = true;
+                    m_GameplayGoalInfo.OnKey1Collected?.Invoke(targetMainServiceController);
+                    /* m_GameplayGoalInfo.Key1TargetMarkOn.SetActive(true);
+                    m_GameplayGoalInfo.Key1Animator.SetTrigger(m_GameplayGoalInfo.Key1EnableState); */
                 }
 
-                if (key2TargetValue <= currentValue && !m_GameplayGoalInfo.Key2TargetMarkOn.activeSelf)
+                if (key2TargetValue <= currentValue && !m_GameplayGoalInfo.HasKey2Collected)
                 {
-                    m_GameplayGoalInfo.Key2TargetMarkOn.SetActive(true);
-                    m_GameplayGoalInfo.Key2Animator.SetTrigger(m_GameplayGoalInfo.Key2EnableState);
+                    m_GameplayGoalInfo.HasKey2Collected = true;
+                    m_GameplayGoalInfo.OnKey2Collected?.Invoke(targetMainServiceController);
+                    /* m_GameplayGoalInfo.Key2TargetMarkOn.SetActive(true);
+                    m_GameplayGoalInfo.Key2Animator.SetTrigger(m_GameplayGoalInfo.Key2EnableState); */
                 }
             }
         }
@@ -609,8 +655,15 @@ namespace Isometric.UI
         private void OnTimeConstraintValueUpdate(float timeConstraintCurrentValue, int timeConstraintValue)
         {
             float fillAmount = timeConstraintCurrentValue / (float) timeConstraintValue;
-            if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue)
+
+            if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue)     // CRITICAL
             {
+                if (!m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue)
+                {
+                    m_GameplayGoalInfo.HasReachedTimeConstraintAlarmingValue = false;
+                    m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue = true;
+                    m_GameplayGoalInfo.OnTimeConstraintCriticalValueReached?.Invoke();
+                }
                 // m_GameplayGoalInfo.ConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarCriticalColor, m_GameplayGoalInfo.ColorChangeDuration);
                 if(m_GameplayGoalInfo.TimeConstraintHolderAudioSource != null)
                 {
@@ -628,10 +681,45 @@ namespace Isometric.UI
                     }
                 }
             }
-            /* else if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarAlarmingValue)
+            else if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarAlarmingValue)    // ALARMING
             {
-                m_GameplayGoalInfo.TimeConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarAlarmingColor, m_GameplayGoalInfo.ColorChangeDuration);
-            } */
+                if (!m_GameplayGoalInfo.HasReachedTimeConstraintAlarmingValue)
+                {
+                    AudioSource audioSource = m_GameplayGoalInfo.TimeConstraintHolderAudioSource;
+                    if (audioSource.isPlaying)
+                    {
+                        audioSource.Stop();
+                    }
+
+                    m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue = false;
+                    m_GameplayGoalInfo.HasReachedTimeConstraintAlarmingValue = true;
+                    m_GameplayGoalInfo.OnTimeConstraintAlarmingValueReached?.Invoke();
+                }
+                // m_GameplayGoalInfo.TimeConstraintFillBar.DOColor(m_GameplayGoalInfo.TimeConstraintFillBarAlarmingColor, m_GameplayGoalInfo.ColorChangeDuration);
+            }
+            else    // NEUTRAL
+            {
+                if (m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue || m_GameplayGoalInfo.HasReachedTimeConstraintAlarmingValue)
+                {
+                    AudioSource audioSource = m_GameplayGoalInfo.TimeConstraintHolderAudioSource;
+                    if (audioSource.isPlaying)
+                    {
+                        audioSource.Stop();
+                    }
+
+                    m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue = false;
+                    m_GameplayGoalInfo.HasReachedTimeConstraintAlarmingValue = false;
+                    m_GameplayGoalInfo.OnTimeConstraintNeutralValueReached?.Invoke();
+                }
+            }
+
+            if(timeConstraintCurrentValue <= 0)
+            {
+                m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue = false;
+                m_GameplayGoalInfo.HasReachedTimeConstraintAlarmingValue = false;
+                m_GameplayGoalInfo.OnTimeConstraintZeroValueReached?.Invoke();
+            }
+
             m_GameplayGoalInfo.ConstraintFillBar.fillAmount = fillAmount;
             
             int timeConstraint = Mathf.RoundToInt(timeConstraintCurrentValue);
@@ -643,11 +731,41 @@ namespace Isometric.UI
             float fillAmount = customerConstraintValue / (float) m_GameplayGoalInfo.TotalCustomersConstraint;
             m_GameplayGoalInfo.ConstraintFillBar.fillAmount = fillAmount;
             m_GameplayGoalInfo.CustomerConstraintText.text = customerConstraintValue.ToString();
+           
+            if (fillAmount < m_GameplayGoalInfo.CustomerConstraintFillBarCriticalValue)     // CRITICAL
+            {
+                if (!m_GameplayGoalInfo.HasReachedCustomerConstraintCriticalValue)
+                {
+                    m_GameplayGoalInfo.HasReachedCustomerConstraintAlarmingValue = false;
+                    m_GameplayGoalInfo.HasReachedCustomerConstraintCriticalValue = true;
+                    m_GameplayGoalInfo.OnCustomerConstraintCriticalValueReached?.Invoke();
+                }
+            }
+            else if (fillAmount < m_GameplayGoalInfo.CustomerConstraintFillBarAlarmingValue)    // ALARMING
+            {
+                if (!m_GameplayGoalInfo.HasReachedCustomerConstraintAlarmingValue)
+                {
+                    m_GameplayGoalInfo.HasReachedCustomerConstraintCriticalValue = false;
+                    m_GameplayGoalInfo.HasReachedCustomerConstraintAlarmingValue = true;
+                    m_GameplayGoalInfo.OnCustomerConstraintAlarmingValueReached?.Invoke();
+                }
+            }
+            else    // NEUTRAL
+            {
+                if (m_GameplayGoalInfo.HasReachedCustomerConstraintCriticalValue || m_GameplayGoalInfo.HasReachedCustomerConstraintAlarmingValue)
+                {
+                    m_GameplayGoalInfo.HasReachedCustomerConstraintCriticalValue = false;
+                    m_GameplayGoalInfo.HasReachedCustomerConstraintAlarmingValue = false;
+                    m_GameplayGoalInfo.OnCustomerConstraintNeutralValueReached?.Invoke();
+                }
+            }
+            
             if(customerConstraintValue == 0)
             {
+                m_GameplayGoalInfo.HasReachedCustomerConstraintCriticalValue = false;
+                m_GameplayGoalInfo.HasReachedCustomerConstraintAlarmingValue = false;
                 m_GameplayGoalInfo.CustomerAvailableIcon.sprite = m_GameplayGoalInfo.CustomerUnavailableSprite;
-                // m_GameplayGoalInfo.CustomerConstraintText.DOColor(Color.red, m_GameplayGoalInfo.ColorChangeDuration);
-                m_GameplayGoalInfo.CustomerConstraintHolderAnimator.SetTrigger(m_GameplayGoalInfo.CustomerConstraintHolderInactiveState);
+                m_GameplayGoalInfo.OnCustomerConstraintZeroValueReached?.Invoke();
             }
         }
         #endregion

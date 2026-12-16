@@ -244,9 +244,8 @@ namespace Isometric.Environment
                     m_LastTipVIP = commonSettings.GetLastOrderTipVIP();
                 }
 
-                GlobalEventHolder.OnCoinsCollected?.Invoke(tipVaue);
+                GlobalEventHolder.OnCoinsCollected?.Invoke(tipVaue, this);
                 GlobalEventHolder.OnTipCoinsCollected?.Invoke(tipVaue);
-
 
                 OnCustomerSits?.Invoke();
             }
@@ -444,7 +443,7 @@ namespace Isometric.Environment
                         if (m_IsCustomerVIP)
                         {
                             m_RevenuUIController.ShowReveneu(m_PerOrderTipVIP);
-                            GlobalEventHolder.OnCoinsCollected?.Invoke(m_PerOrderTipVIP);
+                            GlobalEventHolder.OnCoinsCollected?.Invoke(m_PerOrderTipVIP, this);
                         }
 
                         m_MainServiceCleanSpriteFillController.StartFill(fillFrom, fillTo, m_WaitDuration);
@@ -602,9 +601,9 @@ namespace Isometric.Environment
 
             m_RevenuUIController.ShowReveneu(m_TotalRevenue);
 
-            GlobalEventHolder.OnCoinsCollected?.Invoke(m_TotalRevenue);
+            GlobalEventHolder.OnCoinsCollected?.Invoke(m_TotalRevenue, this);
 
-            GlobalEventHolder.OnCustomerServed?.Invoke();
+            GlobalEventHolder.OnCustomerServed?.Invoke(this);
 
             m_TotalRevenue = 0;
             m_IsCustomerSitting = false;
@@ -767,7 +766,7 @@ namespace Isometric.Environment
                     if (m_IsCustomerVIP)
                     {
                         m_RevenuUIController.ShowReveneu(m_PerOrderTipVIP);
-                        GlobalEventHolder.OnCoinsCollected?.Invoke(m_PerOrderTipVIP);
+                        GlobalEventHolder.OnCoinsCollected?.Invoke(m_PerOrderTipVIP, this);
                     }
 
                     m_MainServiceCleanSpriteFillController.StartFill(fillFrom, fillTo, m_WaitDuration);

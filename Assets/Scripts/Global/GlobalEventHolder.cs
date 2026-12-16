@@ -4,6 +4,7 @@ using UnityEngine;
 using System;
 using Isometric.Data;
 using Isometric.Tutorial;
+using Isometric.Environment;
 
 namespace Isometric
 {
@@ -21,17 +22,19 @@ namespace Isometric
         public static Action OnMenuEnvironmentShown;
         public static Action OnMenuEnvironmentHidden;
         
-        public static Action<int> OnCoinsCollected;
+        public static Action<int, MainServiceController> OnCoinsCollected;
         public static Action<int> OnServiceCoinsCollected;
         public static Action<int> OnOrderCoinsCollected;
         public static Action<int> OnTipCoinsCollected;
 
         public static Action OnCustomerEntered;
-        public static Action OnCustomerServed;
+        public static Action<MainServiceController> OnCustomerServed;
         public static Action OnCustomerLost;
 
+        //Sends current value and the target value along with the controller that updates the current value
+        public static Action<int, int, MainServiceController> OnTargetValueUpdate;
+
         //Sends current value and the target value
-        public static Action<int, int> OnTargetValueUpdate;
         public static Action<float, int> OnTimeConstraintValueUpdate;
         public static Action<int> OnCustomerConstraintValueUpdate;
 

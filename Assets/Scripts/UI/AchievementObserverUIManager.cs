@@ -7,6 +7,7 @@ using DG.Tweening;
 using NaughtyAttributes;
 using Arc;
 using Isometric.Data;
+using Isometric.Environment;
 
 namespace Isometric.UI
 {
@@ -232,7 +233,7 @@ namespace Isometric.UI
             m_CustomerNotLostPerLevelCounter = achievementUpdate.GetAchievementRecord(AchievementType.AchievementNotLostACustomer);
         }
 
-        private void OnCustomerServed()
+        private void OnCustomerServed(MainServiceController mainServiceController)
         {
             DataMapAchievementUpdate achievementUpdate = m_DataMapUpdate.GetMapAchievementUpdate();
             bool hasJustAchieved = achievementUpdate.SetAchievementRecord(AchievementType.AchievementCustomersServed, 1);
