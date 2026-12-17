@@ -4,6 +4,7 @@ using DG.Tweening;
 using Isometric.Environment;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace Isometric.UI
 {
@@ -99,6 +100,8 @@ namespace Isometric.UI
             m_CollectedKey1Transform.gameObject.SetActive(false);
             m_CollectedKey1Transform.position = targetMainServiceController.transform.position;
             m_CollectedKey1Transform.gameObject.SetActive(true);
+
+            Debug.Log($"ADEEL StartKey1Collection: {m_CollectedKey1Transform.GetChild(0).GetComponent<Image>().sprite.name}");
             
             if(m_Key1EnablingSequence != null)
             {
@@ -138,6 +141,8 @@ namespace Isometric.UI
             m_CollectedKey2Transform.position = targetMainServiceController.transform.position;
             m_CollectedKey2Transform.gameObject.SetActive(true);
             
+            Debug.Log($"ADEEL StartKey2Collection: {m_CollectedKey2Transform.GetChild(0).GetComponent<Image>().sprite.name}");
+          
             if(m_Key2EnablingSequence != null)
             {
                 m_Key2EnablingSequence.PlaySequence(StartKey2Traverse);

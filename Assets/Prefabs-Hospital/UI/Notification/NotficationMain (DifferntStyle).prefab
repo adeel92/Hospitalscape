@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2588794434852297134}
   - component: {fileID: 198642905664913207}
+  - component: {fileID: 8330073439204062014}
   m_Layer: 5
   m_Name: NotficationMain (DifferntStyle)
   m_TagString: Untagged
@@ -83,6 +84,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!95 &8330073439204062014
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2291100145123964806}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 68821bfa383c7f842945968a2c3b14c2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2690975761839820612
 GameObject:
   m_ObjectHideFlags: 0
@@ -437,7 +459,6 @@ GameObject:
   - component: {fileID: 4869839919991954555}
   - component: {fileID: 522897251068820013}
   - component: {fileID: 3206402490053219283}
-  - component: {fileID: 1162166951104512224}
   m_Layer: 5
   m_Name: Notification
   m_TagString: Untagged
@@ -506,40 +527,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1162166951104512224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4671014364732916464}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2588865075a82b34aa29c2c2ac92d946, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  editComment: 0
-  comment: 
-  callType: 1
-  tweens:
-  - tweenType: 3
-    easeType: 23
-    playFromStartValue: 1
-    startTransformTweenValue: {x: 1, y: 1, z: 1}
-    endTransformTweenValue: {x: 0.76666, y: 1.2, z: 1}
-    isLocal: 0
-  useFade: 0
-  fadeTween: 0
-  startFadeTweenValue: 0
-  endFadeTweenValue: 1
-  useForAllChilds: 0
-  durationType: 0
-  duration: 0.6
-  delay: 0.5
-  shouldLoop: 1
-  loopType: 1
-  ignoreTimeScale: 1
-  callbacks: []
 --- !u!1 &4801374828032318899
 GameObject:
   m_ObjectHideFlags: 0

@@ -36,20 +36,20 @@ namespace Isometric.UI
             public Image BarFill;
             public TextMeshProUGUI TargetText;
             public RectTransform StarTargetMarkHolder;
-            public Animator StarAnimator;
-            public string StarEnableState;
+            // public Animator StarAnimator;
+            // public string StarEnableState;
             public GameObject StarTargetArrow;
             public GameObject StarTargetMarkOff;
             public GameObject StarTargetMarkOn;
 
             public RectTransform Key1TargetMarkHolder;
-            public Animator Key1Animator;
-            public string Key1EnableState;
+            // public Animator Key1Animator;
+            // public string Key1EnableState;
             public GameObject Key1TargetMarkOff;
             public GameObject Key1TargetMarkOn;
             public RectTransform Key2TargetMarkHolder;
-            public Animator Key2Animator;
-            public string Key2EnableState;
+            // public Animator Key2Animator;
+            // public string Key2EnableState;
             public GameObject Key2TargetMarkOff;
             public GameObject Key2TargetMarkOn;
 
@@ -78,6 +78,7 @@ namespace Isometric.UI
             public TextMeshProUGUI TimeConstraintText;
             public float TimeConstraintFillBarAlarmingValue;
             public float TimeConstraintFillBarCriticalValue;
+            public float TimeConstraintCriticalValue = 15f;
 
             [Space]
             public UnityEvent OnTimeConstraintNeutralValueReached;
@@ -656,7 +657,7 @@ namespace Isometric.UI
         {
             float fillAmount = timeConstraintCurrentValue / (float) timeConstraintValue;
 
-            if (fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue)     // CRITICAL
+            if (timeConstraintCurrentValue <= m_GameplayGoalInfo.TimeConstraintCriticalValue/* fillAmount < m_GameplayGoalInfo.TimeConstraintFillBarCriticalValue */)     // CRITICAL
             {
                 if (!m_GameplayGoalInfo.HasReachedTimeConstraintCriticalValue)
                 {

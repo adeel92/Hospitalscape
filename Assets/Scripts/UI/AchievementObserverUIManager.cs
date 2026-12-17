@@ -8,6 +8,7 @@ using NaughtyAttributes;
 using Arc;
 using Isometric.Data;
 using Isometric.Environment;
+using UnityEngine.Events;
 
 namespace Isometric.UI
 {
@@ -25,6 +26,8 @@ namespace Isometric.UI
         [SerializeField] Vector2 m_NotificationShowPosition;
         [SerializeField] float m_NotficationShowingDelay;
         [SerializeField] TextMeshProUGUI m_NotificationText;
+        [SerializeField] UnityEvent m_OnNotificationShowingStart;
+        [SerializeField] UnityEvent m_OnNotificationHidingEnd;
         Queue<string> m_NotificationQueue = new Queue<string>();
         private bool m_IsShowingNotification = false;
 
@@ -449,9 +452,11 @@ namespace Isometric.UI
         #region Menual Movment
         private IEnumerator ShoingNotification(Action action)
         {
+            m_OnNotificationShowingStart?.Invoke();
             yield return MoveToPosition(m_Notification, m_NotificationShowPosition, m_NotificationMovmentDuration);
             yield return new WaitForSecondsRealtime(m_NotficationShowingDelay);
             yield return MoveToPosition(m_Notification, m_NotificationHidePosition, m_NotificationMovmentDuration);
+            m_OnNotificationHidingEnd?.Invoke();
 
             action?.Invoke();
         }

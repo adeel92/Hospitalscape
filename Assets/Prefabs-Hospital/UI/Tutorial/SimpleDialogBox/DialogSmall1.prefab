@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 148.379, y: -13.62}
-  m_SizeDelta: {x: -576.887, y: -206.986}
+  m_AnchoredPosition: {x: 128, y: -13.62}
+  m_SizeDelta: {x: -576.88, y: -148.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2108132601754336099
 CanvasRenderer:
@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: Drag the customer to the table
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 885b8046864cfd547a0b6853ade017a0, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 88fa5b42dc2fa49499a8b95b8a1d180c, type: 2}
+  m_sharedMaterial: {fileID: -6567572313279048931, guid: 885b8046864cfd547a0b6853ade017a0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,19 +92,19 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 93.5
+  m_fontSize: 103.39
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 40
-  m_fontSizeMax: 93.5
+  m_fontSizeMax: 103.39
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
-  m_lineSpacing: -8.8
+  m_lineSpacing: -4.4
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -168,8 +168,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1422.387, y: 598.469}
+  m_AnchoredPosition: {x: 46.17, y: 0}
+  m_SizeDelta: {x: 1514.73, y: 666.36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7969885375931788449
 CanvasRenderer:
@@ -200,7 +200,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 39b8226400921e44c8f959d40ca169be, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -208,7 +208,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.6
 --- !u!1 &4059509714010271388
 GameObject:
   m_ObjectHideFlags: 0
@@ -649,7 +649,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3893693068467626459, guid: b1ce9052bea267e43b2604bcc9f87300, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 148
+      value: 106
       objectReference: {fileID: 0}
     - target: {fileID: 3893693068467626459, guid: b1ce9052bea267e43b2604bcc9f87300, type: 3}
       propertyPath: m_LocalPosition.z

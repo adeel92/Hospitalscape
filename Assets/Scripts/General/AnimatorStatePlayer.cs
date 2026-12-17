@@ -9,6 +9,16 @@ public class AnimatorStatePlayer : MonoBehaviour
 
     public string CurrentState => currentState;
 
+
+    public void EnableAnimator()
+    {
+        animator.enabled = true;
+    }
+    public void DisableAnimator()
+    {
+        animator.enabled = false;
+    }
+
     public void PlayTrigger(string triggerName)
     {
         if (!gameObject.activeInHierarchy || !enabled)
